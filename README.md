@@ -50,6 +50,13 @@ Abra `http://localhost:8000`. Os caminhos começam com `/`, então abrir o `inde
 3. Framework preset: **None**. Build command: vazio. Build output directory: `/`.
 4. **Save and Deploy**. Cada push na `main` publica de novo.
 
+### Link de teste
+
+O `wrangler.jsonc` tem o bloco `previews`: cada branch enviada ganha um link próprio, que o Google não indexa.
+A branch `teste` fica sempre em <https://teste-yachts.misael-serafim95.workers.dev>.
+
+Os arquivos listados no `.assetsignore` não vão para o site.
+
 ## Regras de design
 
 - Nada arredondado, só os botões (pílula e círculo). O raio fica em `--r-btn` no `base.css`.
