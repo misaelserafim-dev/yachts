@@ -745,7 +745,7 @@ body > footer {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 20px;
   padding: clamp(24px, 3vw, 40px);
 }
 
@@ -763,13 +763,6 @@ body > footer {
 
 .tile--small .tile__title {
   font-size: clamp(26px, 2.4vw, 34px);
-}
-
-.tile__text {
-  max-width: 420px;
-  margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
 }
 
 /* ---------- Seminovos e defesa (antigo, mantido para outras páginas) ---------- */
@@ -989,17 +982,6 @@ body > footer {
       animation-timeline: --card;
     }
 
-    .tile__title,
-    .tile__text,
-    .tile .btn {
-      animation: sy-tile-item linear both;
-      animation-timeline: --card;
-    }
-
-    .tile__title { --desce: 70px; }
-    .tile__text { --desce: 120px; }
-    .tile .btn { --desce: 180px; }
-
     .tile__media img {
       animation: sy-card-photo linear both;
       animation-timeline: --card;
@@ -1101,19 +1083,6 @@ body > footer {
   }
   100% {
     transform: translateY(0) scale(1.04);
-  }
-}
-
-/* Textos dos cards de "Encontre o seu Schaefer" */
-@keyframes sy-tile-item {
-  0% {
-    transform: translateY(var(--desce));
-  }
-  50% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(calc(var(--desce) * -0.35));
   }
 }
 
