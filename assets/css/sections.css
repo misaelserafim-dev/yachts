@@ -546,8 +546,8 @@ body > footer {
   left: 50%;
   z-index: 1;
   translate: -50% 0;
-  font: 700 clamp(64px, 10.5vw, 168px) / 0.82 var(--f-title);
-  font-size: 33cqw;
+  font: 700 clamp(43px, 7vw, 112px) / 0.82 var(--f-title);
+  font-size: 22cqw;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -561,7 +561,7 @@ body > footer {
 }
 
 .model-card__name--long {
-  font-size: 21cqw;
+  font-size: 14cqw;
 }
 
 /* Rodapé do card: título do modelo à esquerda, botão Conhecer à direita */
@@ -989,16 +989,6 @@ body > footer {
       animation-timeline: --card;
     }
 
-    .model-card__title {
-      animation: sy-card-title linear both;
-      animation-timeline: --card;
-    }
-
-    .model-card__cta {
-      animation: sy-card-cta linear both;
-      animation-timeline: --card;
-    }
-
     .tile__title,
     .tile__text,
     .tile .btn {
@@ -1091,13 +1081,13 @@ body > footer {
 /* O nome sai de trás da lancha e sobe */
 @keyframes sy-card-name {
   0% {
-    transform: translateY(75%);
+    transform: translateY(120%);
   }
   50% {
-    transform: translateY(5%);
+    transform: translateY(16%);
   }
   100% {
-    transform: translateY(-10%);
+    transform: translateY(0);
   }
 }
 
@@ -1114,31 +1104,7 @@ body > footer {
   }
 }
 
-/* Título e botão: percursos diferentes, alinhados no meio da tela */
-@keyframes sy-card-title {
-  0% {
-    transform: translateY(16cqw);
-  }
-  50% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-7cqw);
-  }
-}
-
-@keyframes sy-card-cta {
-  0% {
-    transform: translateY(30cqw);
-  }
-  50% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-3cqw);
-  }
-}
-
+/* Textos dos cards de "Encontre o seu Schaefer" */
 @keyframes sy-tile-item {
   0% {
     transform: translateY(var(--desce));
