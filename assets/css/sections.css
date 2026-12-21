@@ -180,19 +180,20 @@ body > footer {
   }
 }
 
-/* ---------- Números: faixa azul que sobe por cima do banner ---------- */
+/* ---------- Números: faixa branca que sobe por cima do banner ---------- */
 .highlights {
   position: relative;
   padding-block: clamp(56px, 8vw, 96px);
-  background: var(--c-navy-deep);
-  color: var(--c-white);
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: 0 -24px 48px rgba(10, 22, 56, 0.18);
 }
 
 .highlights__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--c-ink);
+  border-bottom: 1px solid var(--c-line);
 }
 
 .highlights__item {
@@ -203,12 +204,12 @@ body > footer {
 }
 
 .highlights__item + .highlights__item {
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid var(--c-line);
 }
 
 .highlights__item strong {
   font: 600 clamp(44px, 5vw, 68px) / 0.9 var(--f-title);
-  color: var(--c-white);
+  color: var(--c-navy);
   letter-spacing: -0.01em;
 }
 
@@ -216,7 +217,7 @@ body > footer {
   font: 500 12px/1.4 var(--f-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--c-soft);
+  color: var(--c-muted);
 }
 
 /* ---------- Diferenciais ---------- */
@@ -801,7 +802,7 @@ body > footer {
   }
 
   .highlights__item:nth-child(n + 3) {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--c-line);
   }
 }
 
