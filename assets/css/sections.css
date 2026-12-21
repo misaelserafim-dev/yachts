@@ -475,6 +475,7 @@ body > footer {
   position: relative;
   display: block;
   overflow: hidden;
+  container-type: inline-size;
   aspect-ratio: 16 / 9;
   background: var(--c-navy);
   color: var(--c-white);
@@ -520,6 +521,7 @@ body > footer {
   z-index: 1;
   translate: -50% 0;
   font: 700 clamp(64px, 10.5vw, 168px) / 0.82 var(--f-title);
+  font-size: 33cqw;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -529,6 +531,10 @@ body > footer {
   color: transparent;
   filter: drop-shadow(0 6px 14px rgba(10, 22, 56, 0.35));
   pointer-events: none;
+}
+
+.model-card__name--long {
+  font-size: 21cqw;
 }
 
 .model-card__sign {
@@ -555,9 +561,7 @@ body > footer {
     gap: 8px;
   }
 
-  .model-card__name {
-    font-size: clamp(64px, 22vw, 120px);
-  }
+
 }
 
 /* ---------- Galeria: duas faixas de fotos que deslizam ao rolar ---------- */
