@@ -1,12 +1,23 @@
-# Cabeçalhos do Cloudflare Pages
+# Cabeçalhos do Cloudflare (Pages ou Workers com assets)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/assets/*
-  Cache-Control: public, max-age=86400
+# HTML, CSS e JS sempre conferem se há versão nova (mudanças aparecem na hora)
+/
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Imagens podem ficar um dia em cache
+/assets/img/*
+  Cache-Control: public, max-age=86400
