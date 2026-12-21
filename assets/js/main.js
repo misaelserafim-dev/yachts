@@ -182,6 +182,15 @@
       items.push({ panel: panel, name: name, boat: boat });
     });
 
+    var cards = [];
+    document.querySelectorAll(".model-card, .tile").forEach(function (card) {
+      cards.push({
+        card: card,
+        photo: card.querySelector("img"),
+        name: card.querySelector(".model-card__name")
+      });
+    });
+
     var titles = document.querySelectorAll(".js-parallax-title");
     var ticking = false;
 
@@ -217,6 +226,18 @@
         var progress = (vh - rect.top) / (vh + rect.height);
         if (item.name) item.name.style.transform = "translateX(" + (9 - progress * 18) + "%)";
         if (item.boat) item.boat.style.transform = "translateY(" + (60 - progress * 120) + "px)";
+      });
+
+      // Mesmos valores de sy-card-photo e sy-card-name no sections.css
+      cards.forEach(function (item) {
+        var rect = item.card.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        var progress = (vh - rect.top) / (vh + rect.height);
+        if (item.photo) {
+          item.photo.style.transform =
+            "scale(" + (1.24 - progress * 0.16) + ") translateY(" + (-7 + progress * 10) + "%)";
+        }
+        if (item.name) item.name.style.transform = "translateY(" + (34 - progress * 48) + "%)";
       });
 
       titles.forEach(function (title) {

@@ -474,7 +474,10 @@ body > footer {
 .model-card {
   position: relative;
   display: block;
+  /* clip, e não hidden: hidden vira área de rolagem e trava as animações de scroll */
   overflow: hidden;
+  overflow: clip;
+  view-timeline: --card block;
   container-type: inline-size;
   aspect-ratio: 16 / 9;
   background: var(--c-navy);
@@ -495,15 +498,6 @@ body > footer {
   object-fit: cover;
 }
 
-.model-card__media img {
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.model-card:hover .model-card__media img,
-.model-card:focus-visible .model-card__media img {
-  transform: scale(1.05);
-}
-
 /* Sombra leve no rodapé do card para a assinatura */
 .model-card::after {
   content: "";
@@ -511,6 +505,13 @@ body > footer {
   inset: 0;
   background: linear-gradient(180deg, rgba(10, 22, 56, 0.25) 0%, rgba(10, 22, 56, 0) 35%, rgba(10, 22, 56, 0) 70%, rgba(10, 22, 56, 0.45) 100%);
   pointer-events: none;
+}
+
+/* Opacidade da base das letras: registrada para poder ter transição no hover */
+@property --name-base {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
 /* Nome do modelo: prata no topo, sumindo embaixo, para o barco "passar na frente" */
@@ -525,12 +526,13 @@ body > footer {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   white-space: nowrap;
-  background: linear-gradient(180deg, #ffffff 0%, #e6ebf2 38%, rgba(214, 222, 233, 0.75) 62%, rgba(214, 222, 233, 0) 96%);
+  background: linear-gradient(180deg, #ffffff 0%, #e6ebf2 38%, rgba(214, 222, 233, 0.75) 62%, rgba(214, 222, 233, var(--name-base, 0)) 96%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 6px 14px rgba(10, 22, 56, 0.35));
   pointer-events: none;
+  transition: --name-base 0.7s ease, scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .model-card__name--long {
@@ -551,26 +553,75 @@ body > footer {
 }
 
 .model-card__title {
+  position: relative;
+  padding-bottom: 8px;
   font: 700 clamp(22px, 2.4vw, 34px) / 1 var(--f-title);
   text-transform: uppercase;
   text-shadow: 0 2px 12px rgba(10, 22, 56, 0.35);
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.model-card__title::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .model-card__cta {
   flex: none;
-  min-height: 46px;
-  padding-left: 20px;
-  font-size: 14px;
+  min-height: 38px;
+  padding-left: 16px;
+  padding-right: 5px;
+  font-size: 13px;
 }
 
 .model-card__cta .btn__dot {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
 }
 
-.model-card:hover .model-card__cta {
-  color: var(--c-navy);
-  transform: translateY(-1px);
+.model-card__cta .btn__dot svg,
+.tile .btn__dot svg {
+  width: 14px;
+  height: 14px;
+  transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Hover só nos textos: a foto se move com a rolagem, não com o mouse */
+.model-card:focus-visible .model-card__name {
+  --name-base: 0.7;
+  scale: 1.04;
+}
+
+.model-card:focus-visible .model-card__title::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .model-card:hover .model-card__name {
+    --name-base: 0.7;
+    scale: 1.04;
+  }
+
+  .model-card:hover .model-card__title {
+    translate: 0 -4px;
+  }
+
+  .model-card:hover .model-card__title::after {
+    transform: scaleX(1);
+  }
+
+  .model-card:hover .btn__dot svg,
+  .tile:hover .btn__dot svg {
+    translate: 2px 0;
+  }
 }
 
 @media (max-width: 767px) {
@@ -585,17 +636,9 @@ body > footer {
   }
 
   .model-card__cta {
-    min-height: 40px;
-    padding-left: 16px;
-    font-size: 13px;
+    min-height: 36px;
+    padding-left: 14px;
   }
-
-  .model-card__cta .btn__dot {
-    width: 30px;
-    height: 30px;
-  }
-
-
 }
 
 /* ---------- Galeria: duas faixas de fotos que deslizam ao rolar ---------- */
@@ -639,6 +682,8 @@ body > footer {
 .tile {
   position: relative;
   overflow: hidden;
+  overflow: clip;
+  view-timeline: --card block;
   display: flex;
   align-items: flex-end;
   color: var(--c-white);
@@ -662,14 +707,6 @@ body > footer {
   object-fit: cover;
 }
 
-.tile__media img {
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.tile:hover .tile__media img {
-  transform: scale(1.05);
-}
-
 .tile__media::after {
   content: "";
   position: absolute;
@@ -690,6 +727,13 @@ body > footer {
 .tile__title {
   font: 700 clamp(30px, 3.4vw, 48px) / 1 var(--f-title);
   text-transform: uppercase;
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .tile:hover .tile__title {
+    translate: 0 -4px;
+  }
 }
 
 .tile--small .tile__title {
@@ -911,7 +955,13 @@ body > footer {
 
     .model-card__name {
       animation: sy-card-name linear both;
-      animation-timeline: view();
+      animation-timeline: --card;
+    }
+
+    .model-card__media img,
+    .tile__media img {
+      animation: sy-card-photo linear both;
+      animation-timeline: --card;
     }
 
     .showcase__boat {
@@ -989,10 +1039,21 @@ body > footer {
 
 @keyframes sy-card-name {
   from {
-    transform: translateY(18%);
+    transform: translateY(34%);
   }
   to {
-    transform: translateY(-12%);
+    transform: translateY(-14%);
+  }
+}
+
+/* A foto afasta e desliza conforme a página rola. A escala sempre
+   sobra mais que o deslocamento, para nunca aparecer borda. */
+@keyframes sy-card-photo {
+  from {
+    transform: scale(1.24) translateY(-7%);
+  }
+  to {
+    transform: scale(1.08) translateY(3%);
   }
 }
 
@@ -1026,6 +1087,9 @@ body > footer {
     opacity: 1;
     transform: none;
   }
+
+  /* Cards da direita entram um pouco depois dos da esquerda */
+  .js .model-grid li:nth-child(even) .reveal { transition-delay: 0.12s; }
 
   .js .highlights__item.reveal:nth-child(2) { transition-delay: 0.1s; }
   .js .highlights__item.reveal:nth-child(3) { transition-delay: 0.2s; }
