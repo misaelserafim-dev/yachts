@@ -17,8 +17,10 @@ HTML, CSS e JavaScript puros, sem build e sem dependências, pronto para o Cloud
 │   ├── js/
 │   │   └── main.js         Idiomas, menu do celular, pausa do vídeo, parallax
 │   └── img/
+│       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva)
 │       ├── flags/          Bandeiras dos idiomas (SVG)
-│       └── icons/          Favicon
+│       ├── icons/          Favicon
+│       └── logo/           Logo em SVG, branca (cabeçalho) e azul (rodapé)
 ├── _headers                Cabeçalhos de segurança e cache do Cloudflare
 ├── robots.txt
 ├── sitemap.xml
@@ -71,7 +73,9 @@ Abra `http://localhost:8000`. Os caminhos começam com `/`, então abrir o `inde
 
 ## O que falta trocar antes de ir ao ar
 
-- **Imagens e vídeo**: hoje vêm direto do Wix da Schaefer (`static.wixstatic.com` e `video.wixstatic.com`). Pedir os arquivos originais e colocar em `assets/img` e `assets/video`.
+- **Vídeo e foto do 26M**: ainda vêm direto do Wix da Schaefer (`video.wixstatic.com` e `static.wixstatic.com`). Pedir os arquivos originais e colocar em `assets/video` e `assets/img/barcos`.
+- **Logo**: o SVG foi vetorizado a partir de uma imagem pequena. Pedir o arquivo vetorial oficial e trocar em `assets/img/logo`.
+- **Nomes das fotos da galeria**: os textos alternativos descrevem a foto, sem o modelo. Quando a Schaefer confirmar qual barco é cada foto, vale pôr o nome do modelo no `alt`.
 - **Recortes dos barcos**: a vitrine foi pensada com PNG sem fundo. Com o PNG, é só remover a classe `showcase__boat--photo` do `<figure>`.
 - **Fotos do estaleiro e das novidades**: estão como blocos azuis com legenda (classe `.ph`).
 - **Páginas internas**: modelos, seminovos, barcos especiais, novidades e representantes caem na 404 até serem criadas.

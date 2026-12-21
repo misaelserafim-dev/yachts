@@ -89,11 +89,11 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Schaefer Yachts, página inicial">SCHAEFER YACHTS</a>
+    <a class="brand" href="/"><img src="/assets/img/logo/schaefer-yachts-branco.svg" width="123" height="56" alt="Schaefer Yachts, página inicial"></a>
 
     <nav class="main-nav" id="menu-principal" data-nav aria-label="Principal">
       <div class="main-nav__top">
-        <span class="brand" aria-hidden="true">SCHAEFER YACHTS</span>
+        <img class="brand-logo" src="/assets/img/logo/schaefer-yachts-branco.svg" width="123" height="56" alt="">
         <button class="icon-btn" type="button" data-nav-close>
           <span class="sr-only">Fechar menu</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -137,7 +137,7 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-title">
-    <video class="hero__media" data-hero-video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <video class="hero__media" data-hero-video autoplay muted loop playsinline preload="metadata" poster="/assets/img/barcos/imagem-01-1600.jpg" aria-hidden="true">
       <source src="https://video.wixstatic.com/video/96e999_f467c155dd364b47aff0690a3702205f/1080p/mp4/file.mp4" type="video/mp4">
     </video>
     <div class="hero__shade" aria-hidden="true"></div>
@@ -151,11 +151,6 @@
         <a class="btn btn--outline-light hero__cta-mobile" href="#contato">Fazer orçamento</a>
       </div>
 
-      <ul class="stats" aria-label="A Schaefer em números">
-        <li class="stat"><strong>32 anos</strong> <span>de estaleiro</span></li>
-        <li class="stat"><strong>~4 mil</strong> <span>barcos entregues</span></li>
-        <li class="stat"><strong>21 países</strong> <span>com representantes</span></li>
-      </ul>
     </div>
 
     <button class="icon-btn hero__pause" type="button" data-video-toggle aria-pressed="false">
@@ -164,36 +159,44 @@
       <svg data-icon-play viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
     </button>
 
-    <div class="hero__tab">
-      <a class="btn btn--dark btn--icon" href="#modelos">
-        Conheça os modelos
-        <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-      </a>
-    </div>
+    <a class="scroll-cue" href="#numeros">
+      <span class="scroll-cue__text">Role para descobrir</span>
+      <span class="scroll-cue__line" aria-hidden="true"></span>
+    </a>
   </section>
 
   <main id="conteudo">
+
+    <!-- ================= NÚMEROS ================= -->
+    <section class="highlights" id="numeros" aria-label="A Schaefer em números">
+      <ul class="wrap highlights__list">
+        <li class="highlights__item reveal"><strong>32</strong><span>anos de estaleiro</span></li>
+        <li class="highlights__item reveal"><strong>~4 mil</strong><span>barcos entregues</span></li>
+        <li class="highlights__item reveal"><strong>21</strong><span>países com representantes</span></li>
+        <li class="highlights__item reveal"><strong>14</strong><span>modelos de 33 a 86 pés</span></li>
+      </ul>
+    </section>
 
     <!-- ================= DIFERENCIAIS ================= -->
     <section class="section" id="estaleiro" aria-labelledby="estaleiro-title">
       <div class="wrap">
         <div class="section-head">
           <h2 class="title js-parallax-title" id="estaleiro-title">Construído para durar no mar</h2>
-          <p class="lead">Maior estaleiro de iates do Brasil, com produção certificada pela NMMA, órgão de segurança em embarcações dos Estados Unidos.</p>
+          <p class="lead reveal">Maior estaleiro de iates do Brasil, com produção certificada pela NMMA, órgão de segurança em embarcações dos Estados Unidos.</p>
         </div>
 
         <ul class="features">
-          <li class="feature">
+          <li class="feature reveal">
             <div class="feature__media ph" role="img" aria-label="Foto da laminação por infusão no estaleiro">Foto: laminação por infusão</div>
             <h3 class="feature__title">Infusão a vácuo</h3>
             <p>Em todas as peças, processo raro no setor que deixa o barco leve e resistente.</p>
           </li>
-          <li class="feature">
+          <li class="feature reveal">
             <div class="feature__media ph" role="img" aria-label="Foto da CNC de 5 eixos usinando um molde">Foto: CNC de 5 eixos usinando um molde</div>
             <h3 class="feature__title">CNC de 5 eixos</h3>
             <p>Exclusiva no mercado náutico, usina moldes de até 75 pés em um só bloco.</p>
           </li>
-          <li class="feature">
+          <li class="feature reveal">
             <div class="feature__media ph" role="img" aria-label="Foto de interior com acabamento à mão">Foto: interior com acabamento à mão</div>
             <h3 class="feature__title">Feito à mão</h3>
             <p>Marcenaria e estofaria próprias e o design do fundador Marcio Schaefer.</p>
@@ -226,7 +229,7 @@
                 alt="Schaefer 26M visto de cima, com casco azul-marinho e flybridge, ancorado em água azul-turquesa">
             </figure>
           </div>
-          <div class="showcase__info">
+          <div class="showcase__info reveal">
             <div>
               <h3 class="showcase__title" id="m-26m">Schaefer 26M</h3>
               <p class="showcase__desc">Interior totalmente personalizável, que conecta todas as áreas sociais.</p>
@@ -248,16 +251,13 @@
           <div class="showcase__stage">
             <p class="showcase__name" aria-hidden="true">510 GT</p>
             <figure class="showcase__boat showcase__boat--photo">
-              <img
-                src="https://static.wixstatic.com/media/96e999_65e23d408cd241d09ddb395fdc42499f~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/96e999_65e23d408cd241d09ddb395fdc42499f~mv2.jpg"
-                srcset="https://static.wixstatic.com/media/96e999_65e23d408cd241d09ddb395fdc42499f~mv2.jpg/v1/fill/w_800,h_450,al_c,q_85/96e999_65e23d408cd241d09ddb395fdc42499f~mv2.jpg 800w,
-                        https://static.wixstatic.com/media/96e999_65e23d408cd241d09ddb395fdc42499f~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/96e999_65e23d408cd241d09ddb395fdc42499f~mv2.jpg 1600w"
-                sizes="(max-width: 767px) 100vw, 760px"
-                width="1600" height="900" loading="lazy" decoding="async"
-                alt="Schaefer 510 GT navegando em alta velocidade, com casco cinza e flybridge branco">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/barcos/imagem-07-800.webp 800w, /assets/img/barcos/imagem-07-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 760px">
+                <img src="/assets/img/barcos/imagem-07-1600.jpg" width="1600" height="943" loading="lazy" decoding="async" alt="Schaefer 510 GT navegando em alta velocidade, com casco cinza e flybridge branco">
+              </picture>
             </figure>
           </div>
-          <div class="showcase__info">
+          <div class="showcase__info reveal">
             <div>
               <h3 class="showcase__title" id="m-510gt">Schaefer 510 GT</h3>
               <p class="showcase__desc">Único da categoria com três suítes e três opções de layout.</p>
@@ -279,16 +279,13 @@
           <div class="showcase__stage">
             <p class="showcase__name" aria-hidden="true">Phantom</p>
             <figure class="showcase__boat showcase__boat--photo">
-              <img
-                src="https://static.wixstatic.com/media/96e999_528b87fb94144f52b2be5e0fdf547874~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/96e999_528b87fb94144f52b2be5e0fdf547874~mv2.jpg"
-                srcset="https://static.wixstatic.com/media/96e999_528b87fb94144f52b2be5e0fdf547874~mv2.jpg/v1/fill/w_800,h_450,al_c,q_85/96e999_528b87fb94144f52b2be5e0fdf547874~mv2.jpg 800w,
-                        https://static.wixstatic.com/media/96e999_528b87fb94144f52b2be5e0fdf547874~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/96e999_528b87fb94144f52b2be5e0fdf547874~mv2.jpg 1600w"
-                sizes="(max-width: 767px) 100vw, 760px"
-                width="1600" height="900" loading="lazy" decoding="async"
-                alt="Phantom 400 navegando de lado, com casco branco e faixa azul, motores de popa e morros ao fundo">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/barcos/imagem-11-800.webp 800w, /assets/img/barcos/imagem-11-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 760px">
+                <img src="/assets/img/barcos/imagem-11-1600.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Phantom 400 navegando de lado, com casco branco e faixa azul, motores de popa e morros ao fundo">
+              </picture>
             </figure>
           </div>
-          <div class="showcase__info">
+          <div class="showcase__info reveal">
             <div>
               <h3 class="showcase__title" id="m-phantom400">Phantom 400</h3>
               <p class="showcase__desc">Único da categoria com duas suítes, com área gourmet na plataforma de popa.</p>
@@ -306,15 +303,97 @@
       </div>
     </section>
 
+    <!-- ================= GALERIA ================= -->
+    <section class="gallery" aria-labelledby="galeria-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="title js-parallax-title" id="galeria-title">Nossos barcos no mar</h2>
+          <p class="lead reveal">Da lancha de 33 pés ao iate de 86, cada barco sai do estaleiro em Florianópolis.</p>
+        </div>
+      </div>
+      <div class="gallery__track">
+        <ul class="gallery__row gallery__row--a">
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-01-800.webp 800w, /assets/img/barcos/imagem-01-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-01-1600.jpg" width="1600" height="830" loading="lazy" decoding="async" alt="Iate Schaefer com flybridge navegando em mar azul, visto de cima">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-03-800.webp 800w, /assets/img/barcos/imagem-03-1600.webp 1452w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-03-1600.jpg" width="1452" height="903" loading="lazy" decoding="async" alt="Iate Schaefer branco com flybridge navegando de lado em mar aberto">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-05-800.webp 800w, /assets/img/barcos/imagem-05-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-05-1600.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Iate Schaefer com casco cinza navegando e deixando rastro de espuma">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-06-800.webp 800w, /assets/img/barcos/imagem-06-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-06-1600.jpg" width="1600" height="1064" loading="lazy" decoding="async" alt="Iate Schaefer branco com pessoas no flybridge, navegando em mar azul">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-08-800.webp 800w, /assets/img/barcos/imagem-08-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-08-1600.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Iate Schaefer branco com plataforma de popa em madeira, navegando">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-10-800.webp 800w, /assets/img/barcos/imagem-10-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-10-1600.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Iate Schaefer com casco prata navegando em velocidade">
+            </picture>
+          </li>
+        </ul>
+        <ul class="gallery__row gallery__row--b">
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-09-800.webp 800w, /assets/img/barcos/imagem-09-1600.webp 1435w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-09-1600.jpg" width="1435" height="820" loading="lazy" decoding="async" alt="Lancha Schaefer de casco escuro navegando em mar verde">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-12-800.webp 800w, /assets/img/barcos/imagem-12-1600.webp 827w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-12-1600.jpg" width="827" height="346" loading="lazy" decoding="async" alt="Lancha Schaefer com hardtop navegando com pessoas a bordo">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-13-800.webp 800w, /assets/img/barcos/imagem-13-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-13-1600.jpg" width="1600" height="953" loading="lazy" decoding="async" alt="Lancha Schaefer com motores de popa e pessoas na proa, navegando">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-14-800.webp 800w, /assets/img/barcos/imagem-14-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-14-1600.jpg" width="1600" height="884" loading="lazy" decoding="async" alt="Lancha Schaefer de casco prata com motores de popa, perto da costa">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-04-800.webp 800w, /assets/img/barcos/imagem-04-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 520px">
+              <img src="/assets/img/barcos/imagem-04-1600.jpg" width="1600" height="747" loading="lazy" decoding="async" alt="Iate Schaefer com teca na popa navegando em mar azul, visto de cima">
+            </picture>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= SEMINOVOS E DEFESA ================= -->
     <section class="section">
       <div class="wrap duo">
-        <div class="duo__card duo__card--sky" id="seminovos">
+        <div class="reveal duo__card duo__card--sky" id="seminovos">
           <h2 class="title">Seminovos com garantia de fábrica</h2>
           <p class="lead">Barcos revisados pelo próprio estaleiro, com procedência Schaefer.</p>
           <a class="btn btn--dark" href="/seminovos/">Ver seminovos</a>
         </div>
-        <div class="duo__card duo__card--dark" id="defesa">
+        <div class="reveal duo__card duo__card--dark" id="defesa">
           <h2 class="title title--light">Divisão de defesa</h2>
           <p class="lead">V33 Patrol, Interceptor 48 e 510 Patrol. Certificada como Empresa Estratégica de Defesa.</p>
           <a class="btn btn--outline-light" href="/barcos-especiais/">Conheça a divisão</a>
@@ -322,15 +401,6 @@
       </div>
     </section>
 
-    <!-- ================= NÚMEROS ================= -->
-    <section class="numbers" aria-label="O estaleiro em números">
-      <ul class="wrap numbers__list">
-        <li><strong>700+</strong> <span>empregos diretos</span></li>
-        <li><strong>14</strong> <span>modelos de 33 a 86 pés</span></li>
-        <li><strong>51</strong> <span>representantes</span></li>
-        <li><strong>NMMA</strong> <span>certificação dos EUA</span></li>
-      </ul>
-    </section>
 
     <!-- ================= NOVIDADES ================= -->
     <section class="section" id="novidades" aria-labelledby="novidades-title">
@@ -340,15 +410,15 @@
           <a class="btn btn--outline" href="/novidades/">Ver todas</a>
         </div>
         <ul class="news">
-          <li class="news__item">
+          <li class="news__item reveal">
             <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
             <h3 class="news__title">Schaefer Yachts no Cannes Yachting Festival: sofisticação brasileira navegando por águas europeias</h3>
           </li>
-          <li class="news__item">
+          <li class="news__item reveal">
             <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
             <h3 class="news__title">Schaefer Yachts anuncia evento de lançamento da lancha V44 em Florianópolis</h3>
           </li>
-          <li class="news__item">
+          <li class="news__item reveal">
             <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
             <h3 class="news__title">Bruno Fontes, patrocinado pela Schaefer, garante vaga do Brasil na vela nas Olimpíadas</h3>
           </li>
@@ -359,7 +429,7 @@
     <!-- ================= CONTATO ================= -->
     <section class="contact" id="contato" aria-labelledby="contato-title">
       <div class="contact__box">
-        <div class="contact__text">
+        <div class="contact__text reveal">
           <span class="script" aria-hidden="true">Vamos conversar</span>
           <h2 class="title title--light" id="contato-title">Sobre o seu próximo barco?</h2>
           <p class="lead">Fale por WhatsApp com um de nossos especialistas de plantão, ou encontre um dos 51 representantes no Brasil e no exterior.</p>
@@ -378,7 +448,7 @@
   <footer>
     <div class="wrap site-footer">
       <div>
-        <a class="brand" href="/">SCHAEFER YACHTS</a>
+        <a class="brand" href="/"><img src="/assets/img/logo/schaefer-yachts-azul.svg" width="141" height="64" alt="Schaefer Yachts, página inicial"></a>
         <address>
           Rua 14 de Julho, 519 · Estreito<br>
           Florianópolis, SC<br>

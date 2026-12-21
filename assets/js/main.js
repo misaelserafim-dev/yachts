@@ -170,6 +170,8 @@
     if (window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return;
 
     var heroTitles = document.querySelector(".hero__titles");
+    var heroMedia = document.querySelector(".hero__media");
+    var rows = document.querySelectorAll(".gallery__row");
     var items = [];
 
     document.querySelectorAll(".showcase").forEach(function (panel) {
@@ -189,6 +191,19 @@
         heroTitles.style.transform = "translateY(" + p * 160 + "px)";
         heroTitles.style.opacity = String(1 - p * 0.75);
       }
+
+      if (heroMedia) {
+        var m = Math.min(window.scrollY / vh, 1);
+        heroMedia.style.transform = "translateY(" + m * 22 + "%) scale(" + (1.04 + m * 0.14) + ")";
+      }
+
+      rows.forEach(function (row, i) {
+        var rect = row.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        var progress = (vh - rect.top) / (vh + rect.height);
+        var x = i % 2 === 0 ? -22 * progress : -14 + 22 * progress;
+        row.style.transform = "translateX(" + x + "%)";
+      });
 
       items.forEach(function (item) {
         var rect = item.panel.getBoundingClientRect();
@@ -223,6 +238,35 @@
     update();
   }
 
+  /* ---------- Revelação dos textos ao entrar na tela ---------- */
+  function initReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 }
+    );
+
+    items.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
   /* ---------- Ano no rodapé ---------- */
   function initYear() {
     var year = document.querySelector("[data-year]");
@@ -233,5 +277,6 @@
   initMobileMenu();
   initHeroVideo();
   initParallaxFallback();
+  initReveal();
   initYear();
 })();
