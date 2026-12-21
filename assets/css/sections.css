@@ -490,7 +490,8 @@ body > footer {
 }
 
 .model-card__media,
-.model-card__media img {
+.model-card__media img,
+.model-card__boat {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -498,12 +499,36 @@ body > footer {
   object-fit: cover;
 }
 
+/* Camadas do card: foto, nome, recorte da lancha, sombra, textos.
+   O recorte é a mesma foto sem fundo, no mesmo lugar e com a mesma animação. */
+.model-card__boat {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Mostra o topo da foto e cresce a partir dele: a lancha desce e sobra
+   espaço para ler o nome atrás dela */
+.model-card__media img,
+.model-card__boat {
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+}
+
+/* Sombra no topo, só na foto, para destacar o nome */
+.model-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 22, 56, 0.25) 0%, rgba(10, 22, 56, 0) 35%);
+}
+
 /* Sombra leve no rodapé do card para a assinatura */
 .model-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 22, 56, 0.25) 0%, rgba(10, 22, 56, 0) 35%, rgba(10, 22, 56, 0) 70%, rgba(10, 22, 56, 0.45) 100%);
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 22, 56, 0) 70%, rgba(10, 22, 56, 0.45) 100%);
   pointer-events: none;
 }
 
@@ -511,10 +536,10 @@ body > footer {
 @property --name-base {
   syntax: "<number>";
   inherits: false;
-  initial-value: 0;
+  initial-value: 0.6;
 }
 
-/* Nome do modelo: prata no topo, sumindo embaixo, para o barco "passar na frente" */
+/* Nome do modelo: prata, atrás da lancha */
 .model-card__name {
   position: absolute;
   top: 2%;
@@ -526,7 +551,7 @@ body > footer {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   white-space: nowrap;
-  background: linear-gradient(180deg, #ffffff 0%, #e6ebf2 38%, rgba(214, 222, 233, 0.75) 62%, rgba(214, 222, 233, var(--name-base, 0)) 96%);
+  background: linear-gradient(180deg, #ffffff 0%, #e6ebf2 38%, rgba(214, 222, 233, 0.75) 62%, rgba(214, 222, 233, var(--name-base, 0.6)) 96%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -596,7 +621,7 @@ body > footer {
 
 /* Hover só nos textos: a foto se move com a rolagem, não com o mouse */
 .model-card:focus-visible .model-card__name {
-  --name-base: 0.7;
+  --name-base: 0.95;
   scale: 1.04;
 }
 
@@ -606,7 +631,7 @@ body > footer {
 
 @media (hover: hover) {
   .model-card:hover .model-card__name {
-    --name-base: 0.7;
+    --name-base: 0.95;
     scale: 1.04;
   }
 
@@ -959,6 +984,11 @@ body > footer {
     }
 
     .model-card__media img,
+    .model-card__boat {
+      animation: sy-card-boat linear both;
+      animation-timeline: --card;
+    }
+
     .tile__media img {
       animation: sy-card-photo linear both;
       animation-timeline: --card;
@@ -1039,10 +1069,20 @@ body > footer {
 
 @keyframes sy-card-name {
   from {
-    transform: translateY(34%);
+    transform: translateY(14%);
   }
   to {
-    transform: translateY(-14%);
+    transform: translateY(-4%);
+  }
+}
+
+/* Cards de modelo: a lancha vem de baixo e de perto e vai se afastando */
+@keyframes sy-card-boat {
+  from {
+    transform: scale(1.24);
+  }
+  to {
+    transform: scale(1.02);
   }
 }
 

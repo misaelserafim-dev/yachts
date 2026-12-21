@@ -186,7 +186,7 @@
     document.querySelectorAll(".model-card, .tile").forEach(function (card) {
       cards.push({
         card: card,
-        photo: card.querySelector("img"),
+        photos: card.querySelectorAll("img"),
         name: card.querySelector(".model-card__name")
       });
     });
@@ -228,16 +228,18 @@
         if (item.boat) item.boat.style.transform = "translateY(" + (60 - progress * 120) + "px)";
       });
 
-      // Mesmos valores de sy-card-photo e sy-card-name no sections.css
+      // Mesmos valores de sy-card-boat, sy-card-photo e sy-card-name no sections.css
       cards.forEach(function (item) {
         var rect = item.card.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > vh) return;
         var progress = (vh - rect.top) / (vh + rect.height);
-        if (item.photo) {
-          item.photo.style.transform =
-            "scale(" + (1.24 - progress * 0.16) + ") translateY(" + (-7 + progress * 10) + "%)";
-        }
-        if (item.name) item.name.style.transform = "translateY(" + (34 - progress * 48) + "%)";
+        // Foto e recorte da lancha andam juntos
+        item.photos.forEach(function (photo) {
+          photo.style.transform = item.name
+            ? "scale(" + (1.24 - progress * 0.22) + ")"
+            : "scale(" + (1.24 - progress * 0.16) + ") translateY(" + (-7 + progress * 10) + "%)";
+        });
+        if (item.name) item.name.style.transform = "translateY(" + (14 - progress * 18) + "%)";
       });
 
       titles.forEach(function (title) {

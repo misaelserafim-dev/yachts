@@ -17,7 +17,7 @@ HTML, CSS e JavaScript puros, sem build e sem dependências, pronto para o Cloud
 │   ├── js/
 │   │   └── main.js         Idiomas, menu do celular, pausa do vídeo, parallax
 │   └── img/
-│       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva)
+│       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva) e recortes sem fundo (-recorte-)
 │       ├── flags/          Bandeiras dos idiomas (SVG)
 │       ├── icons/          Favicon
 │       └── logo/           Logo oficial em PNG/WebP, branca (cabeçalho) e azul (rodapé)
