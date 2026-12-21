@@ -1081,26 +1081,26 @@ body > footer {
 /* O nome sai de trás da lancha e sobe */
 @keyframes sy-card-name {
   0% {
-    transform: translateY(120%);
+    transform: translateY(135%);
   }
   50% {
-    transform: translateY(16%);
+    transform: translateY(22%);
   }
   100% {
     transform: translateY(0);
   }
 }
 
-/* Cards de modelo: a lancha vem de baixo e de perto e vai se afastando */
+/* Cards de modelo: a foto quase não se move, quem anda é o nome */
 @keyframes sy-card-boat {
   0% {
-    transform: translateY(-14%) scale(1.34);
+    transform: translateY(0) scale(1.08);
   }
   50% {
-    transform: translateY(-1%) scale(1.14);
+    transform: translateY(0) scale(1.06);
   }
   100% {
-    transform: translateY(0) scale(1.02);
+    transform: translateY(0) scale(1.04);
   }
 }
 

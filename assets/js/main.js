@@ -185,8 +185,8 @@
     // Camadas dos cards: posição em 0, 50 e 100% do percurso na tela.
     // Mesmos valores dos @keyframes sy-card-* e sy-tile-item do sections.css
     var layers = {
-      ".model-card__media img, .model-card__boat": { y: [-14, -1, 0], unit: "%", scale: [1.34, 1.14, 1.02] },
-      ".model-card__name": { y: [120, 16, 0], unit: "%" },
+      ".model-card__media img, .model-card__boat": { y: [0, 0, 0], unit: "%", scale: [1.08, 1.06, 1.04] },
+      ".model-card__name": { y: [135, 22, 0], unit: "%" },
       ".tile__media img": { y: [-8.7, -2.3, 3.2], unit: "%", scale: [1.24, 1.16, 1.08] },
       ".tile__title": { y: [70, 0, -24.5], unit: "px" },
       ".tile__text": { y: [120, 0, -42], unit: "px" },
