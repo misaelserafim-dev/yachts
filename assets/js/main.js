@@ -272,6 +272,49 @@
     });
   }
 
+  /* ---------- Cabeçalho: some ao descer, volta ao subir ---------- */
+  function initHeaderScroll() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    var nav = document.querySelector("[data-nav]");
+    var langMenu = document.querySelector("[data-lang-menu]");
+    var lastY = window.scrollY;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY;
+      header.classList.toggle("is-solido", y > window.innerHeight * 0.6);
+
+      var d = y - lastY;
+      if (Math.abs(d) < 6) return;
+      lastY = y;
+
+      var jump = Math.abs(d) > 300; // clique numa âncora: mantém visível
+      var menuOpen = (nav && nav.classList.contains("is-open")) || (langMenu && !langMenu.hidden);
+      var hide = y > 60 && d > 0 && !jump && !menuOpen && !header.contains(document.activeElement);
+      header.classList.toggle("is-escondido", hide);
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    // Sempre aparece quando algo dentro dele recebe foco pelo teclado
+    header.addEventListener("focusin", function () {
+      header.classList.remove("is-escondido");
+    });
+
+    update();
+  }
+
   /* ---------- Ano no rodapé ---------- */
   function initYear() {
     var year = document.querySelector("[data-year]");
@@ -283,5 +326,6 @@
   initHeroVideo();
   initParallaxFallback();
   initReveal();
+  initHeaderScroll();
   initYear();
 })();

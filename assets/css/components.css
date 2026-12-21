@@ -124,15 +124,36 @@
 
 /* ---------- Cabeçalho ---------- */
 .site-header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 20;
+  transition: transform 0.35s ease, background-color 0.3s ease, padding 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 20px var(--gutter);
   color: var(--c-white);
+}
+
+/* Some ao rolar para baixo e volta ao rolar para cima (como no site da agência).
+   Longe do topo, ganha fundo azul-marinho para ser lido sobre o conteúdo claro.
+   Sem backdrop-filter nem transform fixo: os dois quebrariam o menu do celular,
+   que é position: fixed dentro do cabeçalho. */
+.site-header.is-escondido {
+  transform: translateY(calc(-100% - 12px));
+}
+
+.site-header.is-solido {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: rgba(10, 22, 56, 0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .brand {
