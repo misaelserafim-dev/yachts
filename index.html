@@ -89,11 +89,19 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <a class="brand" href="/"><img src="/assets/img/logo/schaefer-yachts-branco.svg" width="123" height="56" alt="Schaefer Yachts, página inicial"></a>
+    <span class="site-header__rule" aria-hidden="true"></span>
+    <a class="brand brand--drafted" href="/">
+    <picture>
+      <source type="image/webp" srcset="/assets/img/logo/schaefer-yachts-horizontal-branco.webp">
+      <img src="/assets/img/logo/schaefer-yachts-horizontal-branco.png" width="640" height="115" alt="Schaefer Yachts, página inicial">
+    </picture>
+    <span class="draft-mark draft-mark--tl" aria-hidden="true"></span>
+    <span class="draft-mark draft-mark--br" aria-hidden="true"></span>
+  </a>
 
-    <nav class="main-nav" id="menu-principal" data-nav aria-label="Principal">
+    <nav class="main-nav main-nav--drafted" id="menu-principal" data-nav aria-label="Principal">
       <div class="main-nav__top">
-        <img class="brand-logo" src="/assets/img/logo/schaefer-yachts-branco.svg" width="123" height="56" alt="">
+        <img class="brand-logo" src="/assets/img/logo/schaefer-yachts-horizontal-branco.png" width="640" height="115" alt="">
         <button class="icon-btn" type="button" data-nav-close>
           <span class="sr-only">Fechar menu</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -126,7 +134,10 @@
         </ul>
       </div>
 
-      <a class="btn btn--light btn--sm btn--header" href="#contato">Fazer orçamento</a>
+      <a class="btn btn--light btn--icon btn--header" href="#contato">
+      Fazer orçamento
+      <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
 
       <button class="icon-btn menu-toggle" type="button" data-nav-open aria-expanded="false" aria-controls="menu-principal">
         <span class="sr-only">Abrir menu</span>
