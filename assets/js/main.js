@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Schaefer Yachts — comportamento da página
+   Sem dependências. Cada bloco é independente e só roda se o
+   elemento existir na página.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Seletor de idioma (padrão disclosure) ---------- */
+  function initLangSelect() {
+    var lang = document.querySelector("[data-lang]");
+    if (!lang) return;
+
+    var button = lang.querySelector("[data-lang-button]");
+    var menu = lang.querySelector("[data-lang-menu]");
+    var links = menu.querySelectorAll("a");
+
+    function open() {
+      menu.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    }
+
+    function close(returnFocus) {
+      menu.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      if (returnFocus) button.focus();
+    }
+
+    button.addEventListener("click", function () {
+      if (menu.hidden) {
+        open();
+        links[0].focus();
+      } else {
+        close(false);
+      }
+    });
+
+    // Setas para navegar, Esc para fechar
+    menu.addEventListener("keydown", function (event) {
+      var items = Array.prototype.slice.call(links);
+      var index = items.indexOf(document.activeElement);
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        items[(index + 1) % items.length].focus();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        items[(index - 1 + items.length) % items.length].focus();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        items[0].focus();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (event.key === "Escape") {
+        close(true);
+      }
+    });
+
+    button.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" && menu.hidden) {
+        event.preventDefault();
+        open();
+        links[0].focus();
+      } else if (event.key === "Escape") {
+        close(false);
+      }
+    });
+
+    // Fecha ao clicar fora ou ao sair com Tab
+    document.addEventListener("click", function (event) {
+      if (!lang.contains(event.target)) close(false);
+    });
+
+    lang.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !lang.contains(event.relatedTarget)) close(false);
+    });
+  }
+
+  /* ---------- Menu do celular ---------- */
+  function initMobileMenu() {
+    var nav = document.querySelector("[data-nav]");
+    var openBtn = document.querySelector("[data-nav-open]");
+    var closeBtn = document.querySelector("[data-nav-close]");
+    if (!nav || !openBtn || !closeBtn) return;
+
+    function setOpen(isOpen) {
+      nav.classList.toggle("is-open", isOpen);
+      openBtn.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+      if (isOpen) {
+        closeBtn.focus();
+      } else {
+        openBtn.focus();
+      }
+    }
+
+    openBtn.addEventListener("click", function () {
+      setOpen(true);
+    });
+
+    closeBtn.addEventListener("click", function () {
+      setOpen(false);
+    });
+
+    nav.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) setOpen(false);
+    });
+
+    // Um link do menu leva a uma âncora: fecha o painel
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a") && nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  /* ---------- Vídeo do hero: pausa e movimento reduzido ---------- */
+  function initHeroVideo() {
+    var video = document.querySelector("[data-hero-video]");
+    var toggle = document.querySelector("[data-video-toggle]");
+    if (!video || !toggle) return;
+
+    var label = toggle.querySelector("[data-video-label]");
+    var iconPause = toggle.querySelector("[data-icon-pause]");
+    var iconPlay = toggle.querySelector("[data-icon-play]");
+
+    function render(isPlaying) {
+      toggle.setAttribute("aria-pressed", String(!isPlaying));
+      label.textContent = isPlaying ? "Pausar vídeo de fundo" : "Reproduzir vídeo de fundo";
+      iconPause.style.display = isPlaying ? "" : "none";
+      iconPlay.style.display = isPlaying ? "none" : "";
+    }
+
+    if (reduceMotion.matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      render(false);
+    } else {
+      var attempt = video.play();
+      if (attempt && attempt.catch) {
+        attempt.catch(function () {
+          render(false);
+        });
+      }
+      render(true);
+    }
+
+    toggle.addEventListener("click", function () {
+      if (video.paused) {
+        video.play();
+        render(true);
+      } else {
+        video.pause();
+        render(false);
+      }
+    });
+  }
+
+  /* ---------- Parallax: fallback para navegadores sem scroll-driven animations ---------- */
+  function initParallaxFallback() {
+    if (reduceMotion.matches) return;
+    if (window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return;
+
+    var heroTitles = document.querySelector(".hero__titles");
+    var items = [];
+
+    document.querySelectorAll(".showcase").forEach(function (panel) {
+      var name = panel.querySelector(".showcase__name");
+      var boat = panel.querySelector(".showcase__boat");
+      items.push({ panel: panel, name: name, boat: boat });
+    });
+
+    var titles = document.querySelectorAll(".js-parallax-title");
+    var ticking = false;
+
+    function update() {
+      var vh = window.innerHeight;
+
+      if (heroTitles) {
+        var p = Math.min(window.scrollY / (vh * 0.8), 1);
+        heroTitles.style.transform = "translateY(" + p * 160 + "px)";
+        heroTitles.style.opacity = String(1 - p * 0.75);
+      }
+
+      items.forEach(function (item) {
+        var rect = item.panel.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        // 0 quando o painel entra por baixo, 1 quando sai por cima
+        var progress = (vh - rect.top) / (vh + rect.height);
+        if (item.name) item.name.style.transform = "translateX(" + (9 - progress * 18) + "%)";
+        if (item.boat) item.boat.style.transform = "translateY(" + (60 - progress * 120) + "px)";
+      });
+
+      titles.forEach(function (title) {
+        var rect = title.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        var progress = (vh - rect.top) / (vh + rect.height);
+        title.style.transform = "translateY(" + (36 - progress * 72) + "px)";
+      });
+
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    update();
+  }
+
+  /* ---------- Ano no rodapé ---------- */
+  function initYear() {
+    var year = document.querySelector("[data-year]");
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  initLangSelect();
+  initMobileMenu();
+  initHeroVideo();
+  initParallaxFallback();
+  initYear();
+})();

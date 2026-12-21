@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Schaefer Yachts — componentes
+   Botões, cabeçalho, seletor de idioma, menu do celular, placeholders.
+   ========================================================================== */
+
+/* ---------- Botões (os únicos elementos arredondados) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  font: 600 15px/1 var(--f-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--icon {
+  padding-right: 7px;
+}
+
+.btn__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.btn__dot svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn--dark {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+.btn--dark:hover {
+  background: var(--c-navy);
+  color: var(--c-white);
+}
+.btn--dark .btn__dot {
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.btn--light {
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+.btn--light:hover {
+  color: var(--c-navy);
+}
+.btn--light .btn__dot {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.btn--yellow {
+  background: var(--c-yellow);
+  color: var(--c-ink);
+}
+.btn--yellow:hover {
+  color: var(--c-ink);
+}
+.btn--yellow .btn__dot {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.btn--outline {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+  background: transparent;
+}
+.btn--outline:hover {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.btn--outline-light {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: var(--c-white);
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn--outline-light:hover {
+  background: var(--c-white);
+  color: var(--c-ink);
+}
+
+.btn--whats {
+  background: var(--c-whats);
+  color: var(--c-white);
+}
+.btn--whats:hover {
+  background: #17603e;
+  color: var(--c-white);
+}
+
+.btn--sm {
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+/* Botão redondo só com ícone */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--c-white);
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px var(--gutter);
+  color: var(--c-white);
+}
+
+.brand {
+  font: 700 22px/1 var(--f-title);
+  letter-spacing: 0.24em;
+  color: var(--c-white);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--c-white);
+}
+
+.main-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.main-nav a {
+  color: var(--c-white);
+  font: 500 14px/1 var(--f-body);
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+  border-bottom-color: var(--c-yellow);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* ---------- Seletor de idioma ---------- */
+.lang {
+  position: relative;
+}
+
+.lang__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--r-btn);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--c-white);
+  font: 600 13px/1 var(--f-body);
+  cursor: pointer;
+}
+
+.lang__button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lang__chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+.lang__button[aria-expanded="true"] .lang__chevron {
+  transform: rotate(180deg);
+}
+
+.flag {
+  width: 22px;
+  height: 15px;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+.lang__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--c-white);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+  z-index: 30;
+}
+
+.lang__menu[hidden] {
+  display: none;
+}
+
+.lang__menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: var(--c-ink);
+  font: 500 14px/1 var(--f-body);
+  text-decoration: none;
+}
+
+.lang__menu a:hover,
+.lang__menu a:focus-visible {
+  background: #eef2f8;
+}
+
+.lang__menu a[aria-current="true"] {
+  background: #eef2f8;
+  font-weight: 600;
+}
+
+/* ---------- Placeholder de foto (até chegarem as imagens oficiais) ---------- */
+.ph {
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background: linear-gradient(160deg, #9fc3e3 0%, #3e79ad 45%, #12275c 100%);
+  color: rgba(255, 255, 255, 0.85);
+  font: 400 13px/1.4 var(--f-body);
+}
+
+/* ---------- Cabeçalho no celular ---------- */
+@media (max-width: 1099px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    padding: 24px var(--gutter) 32px;
+    background: var(--c-navy-deep);
+    overflow-y: auto;
+  }
+
+  .js .main-nav:not(.is-open) {
+    display: none;
+  }
+
+  /* Sem JavaScript, o menu fica visível no fluxo da página */
+  html:not(.js) .main-nav {
+    position: static;
+  }
+
+  .main-nav__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .main-nav__list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 14px 0;
+    font: 600 30px/1 var(--f-title);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .main-nav__cta {
+    margin-top: 32px;
+  }
+
+  .header-actions .btn--header {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .main-nav__top,
+  .main-nav__cta {
+    display: none;
+  }
+}

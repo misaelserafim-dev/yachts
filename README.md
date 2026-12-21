@@ -1,0 +1,78 @@
+# Schaefer Yachts — novo site (HTML estático)
+
+Proposta de novo site para a [Schaefer Yachts](https://www.schaeferyachts.com.br/).
+HTML, CSS e JavaScript puros, sem build e sem dependências, pronto para o Cloudflare Pages.
+
+## Estrutura
+
+```
+.
+├── index.html              Home
+├── 404.html                Página "em construção" (Cloudflare usa sozinho)
+├── assets/
+│   ├── css/
+│   │   ├── base.css        Cores, fontes, reset e utilitários
+│   │   ├── components.css  Botões, cabeçalho, seletor de idioma, menu do celular
+│   │   └── sections.css    Seções da Home, parallax e responsivo
+│   ├── js/
+│   │   └── main.js         Idiomas, menu do celular, pausa do vídeo, parallax
+│   └── img/
+│       ├── flags/          Bandeiras dos idiomas (SVG)
+│       └── icons/          Favicon
+├── _headers                Cabeçalhos de segurança e cache do Cloudflare
+├── robots.txt
+├── sitemap.xml
+└── site.webmanifest
+```
+
+## Rodar no computador
+
+Qualquer servidor estático serve. Na pasta do projeto:
+
+```bash
+npx serve .
+```
+
+ou, com Python:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra `http://localhost:8000`. Os caminhos começam com `/`, então abrir o `index.html` direto pelo arquivo não carrega o CSS.
+
+## Publicar no Cloudflare Pages
+
+1. Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Escolha o repositório `yachts`.
+3. Framework preset: **None**. Build command: vazio. Build output directory: `/`.
+4. **Save and Deploy**. Cada push na `main` publica de novo.
+
+## Regras de design
+
+- Nada arredondado, só os botões (pílula e círculo). O raio fica em `--r-btn` no `base.css`.
+- Fontes: DM Sans (texto), Rajdhani (títulos), Great Vibes (frase manuscrita).
+- Cores em variáveis no topo do `base.css`.
+
+## Acessibilidade
+
+- Link "Pular para o conteúdo", landmarks (`header`, `nav`, `main`, `footer`) e um único `h1`.
+- Seletor de idioma e menu do celular com `aria-expanded`, Esc para fechar e setas no menu de idiomas.
+- Vídeo de fundo sem som, com botão de pausa, e parado quando o sistema pede menos movimento.
+- Parallax só roda com movimento permitido (`prefers-reduced-motion`).
+- Foco visível em amarelo em todos os elementos clicáveis.
+
+## SEO
+
+- `title`, `description`, `canonical`, Open Graph e cartão do X.
+- `hreflang` para Español, English e United States.
+- Dados estruturados (`Organization` e `WebSite`) em JSON-LD.
+- `robots.txt` e `sitemap.xml`.
+
+## O que falta trocar antes de ir ao ar
+
+- **Imagens e vídeo**: hoje vêm direto do Wix da Schaefer (`static.wixstatic.com` e `video.wixstatic.com`). Pedir os arquivos originais e colocar em `assets/img` e `assets/video`.
+- **Recortes dos barcos**: a vitrine foi pensada com PNG sem fundo. Com o PNG, é só remover a classe `showcase__boat--photo` do `<figure>`.
+- **Fotos do estaleiro e das novidades**: estão como blocos azuis com legenda (classe `.ph`).
+- **Páginas internas**: modelos, seminovos, barcos especiais, novidades e representantes caem na 404 até serem criadas.
+- **Domínio**: `canonical`, `sitemap.xml` e `robots.txt` apontam para `www.schaeferyachts.com.br`.
