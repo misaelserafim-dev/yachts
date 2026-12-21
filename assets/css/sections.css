@@ -989,6 +989,27 @@ body > footer {
       animation-timeline: --card;
     }
 
+    .model-card__title {
+      animation: sy-card-title linear both;
+      animation-timeline: --card;
+    }
+
+    .model-card__cta {
+      animation: sy-card-cta linear both;
+      animation-timeline: --card;
+    }
+
+    .tile__title,
+    .tile__text,
+    .tile .btn {
+      animation: sy-tile-item linear both;
+      animation-timeline: --card;
+    }
+
+    .tile__title { --desce: 70px; }
+    .tile__text { --desce: 120px; }
+    .tile .btn { --desce: 180px; }
+
     .tile__media img {
       animation: sy-card-photo linear both;
       animation-timeline: --card;
@@ -1067,22 +1088,66 @@ body > footer {
   }
 }
 
+/* O nome sai de trás da lancha e sobe */
 @keyframes sy-card-name {
-  from {
-    transform: translateY(14%);
+  0% {
+    transform: translateY(75%);
   }
-  to {
-    transform: translateY(-4%);
+  50% {
+    transform: translateY(5%);
+  }
+  100% {
+    transform: translateY(-10%);
   }
 }
 
 /* Cards de modelo: a lancha vem de baixo e de perto e vai se afastando */
 @keyframes sy-card-boat {
-  from {
-    transform: scale(1.24);
+  0% {
+    transform: translateY(-14%) scale(1.34);
   }
-  to {
-    transform: scale(1.02);
+  50% {
+    transform: translateY(-1%) scale(1.14);
+  }
+  100% {
+    transform: translateY(0) scale(1.02);
+  }
+}
+
+/* Título e botão: percursos diferentes, alinhados no meio da tela */
+@keyframes sy-card-title {
+  0% {
+    transform: translateY(16cqw);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-7cqw);
+  }
+}
+
+@keyframes sy-card-cta {
+  0% {
+    transform: translateY(30cqw);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-3cqw);
+  }
+}
+
+@keyframes sy-tile-item {
+  0% {
+    transform: translateY(var(--desce));
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(calc(var(--desce) * -0.35));
   }
 }
 
@@ -1127,9 +1192,6 @@ body > footer {
     opacity: 1;
     transform: none;
   }
-
-  /* Cards da direita entram um pouco depois dos da esquerda */
-  .js .model-grid li:nth-child(even) .reveal { transition-delay: 0.12s; }
 
   .js .highlights__item.reveal:nth-child(2) { transition-delay: 0.1s; }
   .js .highlights__item.reveal:nth-child(3) { transition-delay: 0.2s; }

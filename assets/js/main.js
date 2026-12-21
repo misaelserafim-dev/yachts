@@ -182,14 +182,34 @@
       items.push({ panel: panel, name: name, boat: boat });
     });
 
+    // Camadas dos cards: posição em 0, 50 e 100% do percurso na tela.
+    // Mesmos valores dos @keyframes sy-card-* e sy-tile-item do sections.css
+    var layers = {
+      ".model-card__media img, .model-card__boat": { y: [-14, -1, 0], unit: "%", scale: [1.34, 1.14, 1.02] },
+      ".model-card__name": { y: [75, 5, -10], unit: "%" },
+      ".model-card__title": { y: [16, 0, -7], unit: "cqw" },
+      ".model-card__cta": { y: [30, 0, -3], unit: "cqw" },
+      ".tile__media img": { y: [-8.7, -2.3, 3.2], unit: "%", scale: [1.24, 1.16, 1.08] },
+      ".tile__title": { y: [70, 0, -24.5], unit: "px" },
+      ".tile__text": { y: [120, 0, -42], unit: "px" },
+      ".tile .btn": { y: [180, 0, -63], unit: "px" }
+    };
     var cards = [];
     document.querySelectorAll(".model-card, .tile").forEach(function (card) {
-      cards.push({
-        card: card,
-        photos: card.querySelectorAll("img"),
-        name: card.querySelector(".model-card__name")
+      var parts = [];
+      Object.keys(layers).forEach(function (selector) {
+        card.querySelectorAll(selector).forEach(function (el) {
+          parts.push({ el: el, layer: layers[selector] });
+        });
       });
+      cards.push({ card: card, parts: parts });
     });
+
+    function at(points, progress) {
+      return progress < 0.5
+        ? points[0] + (points[1] - points[0]) * progress * 2
+        : points[1] + (points[2] - points[1]) * (progress - 0.5) * 2;
+    }
 
     var titles = document.querySelectorAll(".js-parallax-title");
     var ticking = false;
@@ -228,18 +248,15 @@
         if (item.boat) item.boat.style.transform = "translateY(" + (60 - progress * 120) + "px)";
       });
 
-      // Mesmos valores de sy-card-boat, sy-card-photo e sy-card-name no sections.css
       cards.forEach(function (item) {
         var rect = item.card.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > vh) return;
         var progress = (vh - rect.top) / (vh + rect.height);
-        // Foto e recorte da lancha andam juntos
-        item.photos.forEach(function (photo) {
-          photo.style.transform = item.name
-            ? "scale(" + (1.24 - progress * 0.22) + ")"
-            : "scale(" + (1.24 - progress * 0.16) + ") translateY(" + (-7 + progress * 10) + "%)";
+        item.parts.forEach(function (part) {
+          var l = part.layer;
+          part.el.style.transform =
+            "translateY(" + at(l.y, progress) + l.unit + ")" + (l.scale ? " scale(" + at(l.scale, progress) + ")" : "");
         });
-        if (item.name) item.name.style.transform = "translateY(" + (14 - progress * 18) + "%)";
       });
 
       titles.forEach(function (title) {
