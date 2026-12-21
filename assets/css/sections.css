@@ -833,10 +833,22 @@ body > footer {
     letter-spacing: 0.1em;
   }
 
+  /* No celular: sem linha lateral e sem indicador de rolagem;
+     o botão de pausa fica no canto de baixo, alinhado ao botão do hero */
+  .hero__margin,
+  .scroll-cue {
+    display: none;
+  }
+
   .hero__pause {
-    top: 100px;
-    bottom: auto;
     right: 20px;
+    bottom: 32px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero__content {
+    padding-bottom: 32px;
   }
 
   .features,
