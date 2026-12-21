@@ -537,21 +537,40 @@ body > footer {
   font-size: 21cqw;
 }
 
-.model-card__sign {
+/* Rodapé do card: título do modelo à esquerda, botão Conhecer à direita */
+.model-card__foot {
   position: absolute;
   right: clamp(14px, 2vw, 24px);
-  bottom: clamp(10px, 1.6vw, 18px);
+  bottom: clamp(14px, 2vw, 24px);
+  left: clamp(14px, 2vw, 24px);
   z-index: 2;
   display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font: 700 clamp(12px, 1.1vw, 15px) / 1 var(--f-title);
-  letter-spacing: 0.02em;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.model-card__brand {
-  font: 400 clamp(24px, 2.4vw, 34px) / 1 var(--f-script);
-  letter-spacing: 0;
+.model-card__title {
+  font: 700 clamp(22px, 2.4vw, 34px) / 1 var(--f-title);
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(10, 22, 56, 0.35);
+}
+
+.model-card__cta {
+  flex: none;
+  min-height: 46px;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.model-card__cta .btn__dot {
+  width: 34px;
+  height: 34px;
+}
+
+.model-card:hover .model-card__cta {
+  color: var(--c-navy);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 767px) {
@@ -559,6 +578,21 @@ body > footer {
     grid-template-columns: 1fr;
     padding: 0 8px;
     gap: 8px;
+  }
+
+  .model-card__title {
+    font-size: 18px;
+  }
+
+  .model-card__cta {
+    min-height: 40px;
+    padding-left: 16px;
+    font-size: 13px;
+  }
+
+  .model-card__cta .btn__dot {
+    width: 30px;
+    height: 30px;
   }
 
 
