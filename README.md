@@ -79,3 +79,8 @@ Abra `http://localhost:8000`. Os caminhos começam com `/`, então abrir o `inde
 - **Fotos do estaleiro e das novidades**: estão como blocos azuis com legenda (classe `.ph`).
 - **Páginas internas**: modelos, seminovos, barcos especiais, novidades e representantes caem na 404 até serem criadas.
 - **Domínio**: `canonical`, `sitemap.xml` e `robots.txt` apontam para `www.schaeferyachts.com.br`.
+
+## Versão dos arquivos (cache)
+
+O `index.html` chama o CSS e o JS com `?v=` no fim. Ao mudar CSS ou JS, troque esse valor
+(por exemplo, pelo hash do commit) para o navegador baixar a versão nova.
