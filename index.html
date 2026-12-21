@@ -32,7 +32,9 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Ícones -->
-  <link rel="icon" href="/assets/img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" sizes="192x192" href="https://static.wixstatic.com/media/96e999_62e896b84fe64049bc63dfd650d74e5c.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/96e999_62e896b84fe64049bc63dfd650d74e5c.png" type="image/png">
+  <link rel="shortcut icon" href="https://static.wixstatic.com/media/96e999_62e896b84fe64049bc63dfd650d74e5c.png/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/96e999_62e896b84fe64049bc63dfd650d74e5c.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/96e999_62e896b84fe64049bc63dfd650d74e5c.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/96e999_62e896b84fe64049bc63dfd650d74e5c.png" type="image/png">
   <link rel="manifest" href="/site.webmanifest">
 
   <!-- Fontes -->
@@ -229,7 +231,7 @@
 
       <div class="showcase-list">
         <!-- Schaefer 26M -->
-        <article class="showcase showcase--sky" aria-labelledby="m-26m">
+        <article class="showcase showcase--sky showcase--full" aria-labelledby="m-26m">
           <div class="showcase__stage">
             <p class="showcase__name" aria-hidden="true">26M</p>
             <figure class="showcase__boat showcase__boat--photo">
@@ -260,9 +262,9 @@
         </article>
 
         <!-- Schaefer 510 GT -->
-        <article class="showcase showcase--paper" aria-labelledby="m-510gt">
+        <article class="showcase showcase--paper showcase--half" aria-labelledby="m-510gt">
           <div class="showcase__stage">
-            <p class="showcase__name" aria-hidden="true">510 GT</p>
+            <p class="showcase__name" aria-hidden="true">510</p>
             <figure class="showcase__boat showcase__boat--photo">
               <picture>
                 <source type="image/webp" srcset="/assets/img/barcos/imagem-07-800.webp 800w, /assets/img/barcos/imagem-07-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 760px">
@@ -288,9 +290,9 @@
         </article>
 
         <!-- Phantom 400 -->
-        <article class="showcase showcase--night" aria-labelledby="m-phantom400">
+        <article class="showcase showcase--night showcase--half" aria-labelledby="m-phantom400">
           <div class="showcase__stage">
-            <p class="showcase__name" aria-hidden="true">Phantom</p>
+            <p class="showcase__name" aria-hidden="true">400</p>
             <figure class="showcase__boat showcase__boat--photo">
               <picture>
                 <source type="image/webp" srcset="/assets/img/barcos/imagem-11-800.webp 800w, /assets/img/barcos/imagem-11-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 760px">
@@ -398,18 +400,42 @@
       </div>
     </section>
 
-    <!-- ================= SEMINOVOS E DEFESA ================= -->
-    <section class="section">
-      <div class="wrap duo">
-        <div class="reveal duo__card duo__card--sky" id="seminovos">
-          <h2 class="title">Seminovos com garantia de fábrica</h2>
-          <p class="lead">Barcos revisados pelo próprio estaleiro, com procedência Schaefer.</p>
-          <a class="btn btn--dark" href="/seminovos/">Ver seminovos</a>
+    <!-- ================= BARCOS, SEMINOVOS E BARCOS ESPECIAIS ================= -->
+    <section class="section" aria-labelledby="linhas-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="title js-parallax-title" id="linhas-title">Encontre o seu Schaefer</h2>
         </div>
-        <div class="reveal duo__card duo__card--dark" id="defesa">
-          <h2 class="title title--light">Divisão de defesa</h2>
-          <p class="lead">V33 Patrol, Interceptor 48 e 510 Patrol. Certificada como Empresa Estratégica de Defesa.</p>
-          <a class="btn btn--outline-light" href="/barcos-especiais/">Conheça a divisão</a>
+        <div class="tiles">
+          <article class="tile tile--big reveal" aria-labelledby="t-barcos">
+            <picture class="tile__media">
+            <source type="image/webp" srcset="/assets/img/barcos/imagem-03-800.webp 800w, /assets/img/barcos/imagem-03-1600.webp 1452w" sizes="(max-width: 767px) 100vw, 760px">
+            <img src="/assets/img/barcos/imagem-03-1600.jpg" width="1452" height="903" loading="lazy" decoding="async" alt="Iate Schaefer branco com flybridge navegando de lado em mar aberto">
+          </picture>
+            <div class="tile__body">
+              <h3 class="tile__title" id="t-barcos">Barcos</h3>
+              <p class="tile__text">14 modelos de 33 a 86 pés, das linhas Schaefer e Phantom.</p>
+              <a class="btn btn--light btn--icon" href="/modelos/">Ver os modelos <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </article>
+          <article class="tile tile--small reveal" id="seminovos" aria-labelledby="t-seminovos">
+            <picture class="tile__media">
+            <source type="image/webp" srcset="/assets/img/barcos/imagem-08-800.webp 800w, /assets/img/barcos/imagem-08-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 460px">
+            <img src="/assets/img/barcos/imagem-08-1600.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Iate Schaefer branco com plataforma de popa em madeira, navegando">
+          </picture>
+            <div class="tile__body">
+              <h3 class="tile__title" id="t-seminovos">Seminovos</h3>
+              <p class="tile__text">Revisados pelo estaleiro, com procedência Schaefer.</p>
+              <a class="btn btn--light btn--icon" href="/seminovos/">Ver seminovos <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </article>
+          <article class="tile tile--small tile--navy reveal" id="defesa" aria-labelledby="t-especiais">
+            <div class="tile__body">
+              <h3 class="tile__title" id="t-especiais">Barcos Especiais</h3>
+              <p class="tile__text">V33 Patrol, Interceptor 48 e 510 Patrol. Empresa Estratégica de Defesa.</p>
+              <a class="btn btn--outline-light btn--icon" href="/barcos-especiais/">Conhecer <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
