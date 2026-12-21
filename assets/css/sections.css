@@ -105,11 +105,17 @@
   pointer-events: none;
 }
 
-/* Tudo depois do banner rola por cima dele */
+/* Tudo depois do banner rola por cima dele. A faixa de números é
+   transparente; o resto do conteúdo tem fundo claro e cobre o banner. */
 main,
 body > footer {
   position: relative;
   z-index: 1;
+}
+
+main > :not(.highlights),
+body > footer {
+  position: relative;
   background: var(--c-bg);
 }
 
@@ -180,20 +186,19 @@ body > footer {
   }
 }
 
-/* ---------- Números: faixa branca que sobe por cima do banner ---------- */
+/* ---------- Números: faixa transparente que sobe por cima do banner escurecido ---------- */
 .highlights {
   position: relative;
-  padding-block: clamp(56px, 8vw, 96px);
-  background: var(--c-white);
-  color: var(--c-ink);
-  box-shadow: 0 -24px 48px rgba(10, 22, 56, 0.18);
+  padding-block: clamp(48px, 7vw, 88px);
+  background: transparent;
+  color: var(--c-white);
 }
 
 .highlights__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--c-ink);
-  border-bottom: 1px solid var(--c-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .highlights__item {
@@ -204,12 +209,12 @@ body > footer {
 }
 
 .highlights__item + .highlights__item {
-  border-left: 1px solid var(--c-line);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .highlights__item strong {
   font: 600 clamp(44px, 5vw, 68px) / 0.9 var(--f-title);
-  color: var(--c-navy);
+  color: var(--c-white);
   letter-spacing: -0.01em;
 }
 
@@ -217,7 +222,7 @@ body > footer {
   font: 500 12px/1.4 var(--f-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--c-muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* ---------- Diferenciais ---------- */
@@ -618,7 +623,7 @@ body > footer {
     .hero__titles {
       animation: sy-hero linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 80vh;
+      animation-range: 0 22vh;
     }
 
     .hero__media {
@@ -636,13 +641,14 @@ body > footer {
     .hero__dim {
       animation: sy-dim linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 100vh;
+      animation-range: 0 45vh;
     }
 
-    .scroll-cue {
+    .scroll-cue,
+    .hero__pause {
       animation: sy-fade linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 30vh;
+      animation-range: 0 12vh;
     }
 
     .gallery__row--a {
@@ -677,8 +683,9 @@ body > footer {
     transform: translateY(0);
   }
   to {
-    transform: translateY(160px);
-    opacity: 0.25;
+    transform: translateY(-60px);
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -699,13 +706,14 @@ body > footer {
 
 @keyframes sy-dim {
   to {
-    opacity: 0.88;
+    opacity: 0.9;
   }
 }
 
 @keyframes sy-fade {
   to {
     opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -802,7 +810,7 @@ body > footer {
   }
 
   .highlights__item:nth-child(n + 3) {
-    border-top: 1px solid var(--c-line);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
   }
 }
 

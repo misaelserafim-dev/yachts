@@ -189,16 +189,17 @@
       var vh = window.innerHeight;
 
       if (heroTitles) {
-        var p = Math.min(window.scrollY / (vh * 0.8), 1);
-        heroTitles.style.transform = "translateY(" + p * 160 + "px)";
-        heroTitles.style.opacity = String(1 - p * 0.75);
+        var p = Math.min(window.scrollY / (vh * 0.22), 1);
+        heroTitles.style.transform = "translateY(" + p * -60 + "px)";
+        heroTitles.style.opacity = String(1 - p);
+        heroTitles.style.visibility = p >= 1 ? "hidden" : "";
       }
 
       if (heroMedia) {
         var m = Math.min(window.scrollY / vh, 1);
         heroMedia.style.transform = "scale(" + (1.02 + m * 0.12) + ")";
-        if (heroDim) heroDim.style.opacity = String(m * 0.88);
-        if (scrollCue) scrollCue.style.opacity = String(Math.max(0, 1 - window.scrollY / (vh * 0.3)));
+        if (heroDim) heroDim.style.opacity = String(Math.min(window.scrollY / (vh * 0.45), 1) * 0.9);
+        if (scrollCue) scrollCue.style.opacity = String(Math.max(0, 1 - window.scrollY / (vh * 0.12)));
       }
 
       rows.forEach(function (row, i) {
