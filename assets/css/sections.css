@@ -6,7 +6,9 @@
 
 /* ---------- Hero (tela cheia, vídeo de fundo) ---------- */
 .hero {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 0;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -81,6 +83,36 @@
   z-index: 3;
 }
 
+/* Escurece o banner em azul profundo enquanto a faixa sobe por cima */
+.hero__dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--c-navy-deep);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Linha fina de margem, do topo ao fim do banner */
+.hero__margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) / 2);
+  z-index: 21;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+/* Tudo depois do banner rola por cima dele */
+main,
+body > footer {
+  position: relative;
+  z-index: 1;
+  background: var(--c-bg);
+}
+
 /* Indicador de rolagem no fim do hero */
 .scroll-cue {
   position: absolute;
@@ -97,7 +129,7 @@
 }
 
 .scroll-cue:hover {
-  color: var(--c-yellow);
+  color: var(--c-soft);
 }
 
 .scroll-cue__text {
@@ -148,32 +180,35 @@
   }
 }
 
-/* ---------- Números: faixa com linhas finas, sem fundo ---------- */
+/* ---------- Números: faixa azul que sobe por cima do banner ---------- */
 .highlights {
-  padding-top: clamp(40px, 6vw, 64px);
+  position: relative;
+  padding-block: clamp(56px, 8vw, 96px);
+  background: var(--c-navy-deep);
+  color: var(--c-white);
 }
 
 .highlights__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .highlights__item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 28px 28px 30px;
-  border-top: 1px solid var(--c-ink);
-  border-bottom: 1px solid var(--c-line);
+  gap: 12px;
+  padding: 32px 28px 34px;
 }
 
 .highlights__item + .highlights__item {
-  border-left: 1px solid var(--c-line);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .highlights__item strong {
-  font: 600 clamp(44px, 5vw, 64px) / 0.9 var(--f-title);
-  color: var(--c-ink);
+  font: 600 clamp(44px, 5vw, 68px) / 0.9 var(--f-title);
+  color: var(--c-white);
   letter-spacing: -0.01em;
 }
 
@@ -181,7 +216,7 @@
   font: 500 12px/1.4 var(--f-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--c-muted);
+  color: var(--c-soft);
 }
 
 /* ---------- Diferenciais ---------- */
@@ -515,7 +550,7 @@
 
 .contact__text .script {
   font-size: clamp(36px, 4vw, 48px);
-  color: var(--c-yellow);
+  color: var(--c-soft);
 }
 
 .contact__text .lead {
@@ -597,6 +632,18 @@
       animation-range: 0 100vh;
     }
 
+    .hero__dim {
+      animation: sy-dim linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .scroll-cue {
+      animation: sy-fade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 30vh;
+    }
+
     .gallery__row--a {
       animation: sy-row-a linear both;
       animation-timeline: view();
@@ -636,16 +683,28 @@
 
 @keyframes sy-video {
   from {
-    transform: translateY(0) scale(1.04);
+    transform: scale(1.02);
   }
   to {
-    transform: translateY(22%) scale(1.18);
+    transform: scale(1.14);
   }
 }
 
 @keyframes sy-shade {
   to {
     background-color: rgba(10, 22, 56, 0.45);
+  }
+}
+
+@keyframes sy-dim {
+  to {
+    opacity: 0.88;
+  }
+}
+
+@keyframes sy-fade {
+  to {
+    opacity: 0;
   }
 }
 
@@ -742,7 +801,7 @@
   }
 
   .highlights__item:nth-child(n + 3) {
-    border-top-color: var(--c-line);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 }
 

@@ -171,6 +171,8 @@
 
     var heroTitles = document.querySelector(".hero__titles");
     var heroMedia = document.querySelector(".hero__media");
+    var heroDim = document.querySelector(".hero__dim");
+    var scrollCue = document.querySelector(".scroll-cue");
     var rows = document.querySelectorAll(".gallery__row");
     var items = [];
 
@@ -194,7 +196,9 @@
 
       if (heroMedia) {
         var m = Math.min(window.scrollY / vh, 1);
-        heroMedia.style.transform = "translateY(" + m * 22 + "%) scale(" + (1.04 + m * 0.14) + ")";
+        heroMedia.style.transform = "scale(" + (1.02 + m * 0.12) + ")";
+        if (heroDim) heroDim.style.opacity = String(m * 0.88);
+        if (scrollCue) scrollCue.style.opacity = String(Math.max(0, 1 - window.scrollY / (vh * 0.3)));
       }
 
       rows.forEach(function (row, i) {

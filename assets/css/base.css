@@ -8,7 +8,7 @@
   /* Cores */
   --c-navy: #12275c;
   --c-navy-deep: #0a1638;
-  --c-blue: #1d4ed8;
+  --c-blue: #2f5597;
   --c-ink: #0f172a;
   --c-text: #334155;
   --c-muted: #4b5568;
@@ -16,7 +16,6 @@
   --c-line: #dce3ef;
   --c-bg: #f6f8fc;
   --c-white: #fff;
-  --c-yellow: #ffd93d;
   --c-sky: #d4e3ff;
   --c-whats: #1f7a4f;
 
@@ -106,8 +105,8 @@ button {
 
 /* Foco visível e consistente (WCAG 2.4.7) */
 :focus-visible {
-  outline: 3px solid var(--c-yellow);
-  outline-offset: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 /* Utilitários */
@@ -136,8 +135,8 @@ button {
   top: -100px;
   z-index: 100;
   padding: 12px 20px;
-  background: var(--c-yellow);
-  color: var(--c-ink);
+  background: var(--c-white);
+  color: var(--c-navy);
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--r-btn);
