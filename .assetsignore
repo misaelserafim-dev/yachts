@@ -1,0 +1,9 @@
+# Arquivos do projeto que não vão para o site
+.git
+.gitignore
+.editorconfig
+.assetsignore
+.wrangler
+node_modules
+README.md
+wrangler.jsonc
