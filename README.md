@@ -1,7 +1,7 @@
 # Schaefer Yachts — novo site (HTML estático)
 
 Proposta de novo site para a [Schaefer Yachts](https://www.schaeferyachts.com.br/).
-HTML, CSS e JavaScript puros, sem build e sem dependências, pronto para o Cloudflare Pages.
+HTML, CSS e JavaScript puros, sem build. A única biblioteca é o Embla Carousel (7 KB), baixado só no celular, pronto para o Cloudflare Pages.
 
 ## Estrutura
 
@@ -15,7 +15,8 @@ HTML, CSS e JavaScript puros, sem build e sem dependências, pronto para o Cloud
 │   │   ├── components.css  Botões, cabeçalho, seletor de idioma, menu do celular
 │   │   └── sections.css    Seções da Home, parallax e responsivo
 │   ├── js/
-│   │   └── main.js         Idiomas, menu do celular, pausa do vídeo, parallax
+│   │   ├── main.js         Idiomas, menu do celular, pausa do vídeo, parallax, carrossel
+│   │   └── vendor/         Embla Carousel 8.6.0 (MIT)
 │   └── img/
 │       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva) e recortes sem fundo (-recorte-)
 │       ├── flags/          Bandeiras dos idiomas (SVG)

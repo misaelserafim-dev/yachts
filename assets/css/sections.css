@@ -1079,6 +1079,80 @@ body > footer {
   text-decoration: underline;
 }
 
+/* ---------- Carrossel (só no celular) ----------
+   Usado por qualquer lista dentro de [data-carousel]. O main.js baixa o Embla
+   só no celular; sem ele, a lista rola de lado com scroll-snap. */
+.carousel__dots {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .section:has(> .wrap > .carousel) {
+    overflow-x: clip;
+  }
+
+  .carousel__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* Com o Embla, os cards vazam até a borda da tela */
+  .carousel.is-ready .carousel__viewport {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .carousel__viewport > ul {
+    display: flex;
+    gap: 14px;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .carousel:not(.is-ready) .carousel__viewport > ul {
+    touch-action: auto;
+  }
+
+  .carousel__viewport > ul > li {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .js .carousel .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .carousel.is-ready .carousel__dots {
+    display: flex;
+    margin: 12px 0 0 -4px;
+  }
+
+  .carousel__dot {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .carousel__dot::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: var(--c-soft);
+    transition: background-color 0.3s ease;
+  }
+
+  .carousel__dot[aria-current="true"]::before {
+    background: var(--c-ink);
+  }
+}
+
 /* ---------- Chamada de contato ---------- */
 /* Card no container que avança sobre a foto do rodapé (--avanco) */
 .contact {
@@ -1831,13 +1905,18 @@ body > footer {
     align-self: flex-start;
   }
 
+  /* Linhas de ponta a ponta; o texto segue alinhado ao container */
+  .highlights__list {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
   .highlights__item {
     padding-block: 22px 24px;
     padding-inline: 16px;
   }
 
   .highlights__item:nth-child(odd) {
-    padding-left: 0;
+    padding-left: var(--gutter);
   }
 
   .highlights__item span {

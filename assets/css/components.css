@@ -187,8 +187,7 @@
 }
 
 /* ==========================================================================
-   Linhas de projetista: régua no cabeçalho, marcas de canto na logo
-   e cotas no menu
+   Linhas de projetista: régua no cabeçalho e cotas no menu
    ========================================================================== */
 .site-header__rule {
   position: absolute;
@@ -207,73 +206,10 @@
   padding: 10px 14px;
 }
 
-/* Cada marca desenha duas linhas finas que passam do canto,
-   como linhas de construção de um desenho técnico */
-.draft-mark {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.draft-mark::before,
-.draft-mark::after {
-  content: "";
-  position: absolute;
-  background: rgba(255, 255, 255, 0.55);
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.draft-mark::before {
-  height: 1px;
-  width: 34px;
-}
-
-.draft-mark::after {
-  width: 1px;
-  height: 26px;
-}
-
-.draft-mark--tl {
-  top: 0;
-  left: 0;
-}
-
-.draft-mark--tl::before {
-  top: 0;
-  left: -10px;
-  transform-origin: left;
-}
-
-.draft-mark--tl::after {
-  left: 0;
-  top: -10px;
-  transform-origin: top;
-}
-
-.draft-mark--br {
-  right: 0;
-  bottom: 0;
-}
-
-.draft-mark--br::before {
-  bottom: 0;
-  right: -10px;
-  transform-origin: right;
-}
-
-.draft-mark--br::after {
-  right: 0;
-  bottom: -10px;
-  transform-origin: bottom;
-}
-
-.brand--drafted:hover .draft-mark::before {
-  transform: scaleX(1.6);
-}
-
-.brand--drafted:hover .draft-mark::after {
-  transform: scaleY(1.6);
+@media (max-width: 767px) {
+  .brand--drafted {
+    padding-inline: 0;
+  }
 }
 
 /* Menu no computador: divisões finas e sublinhado discreto no hover */

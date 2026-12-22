@@ -397,6 +397,95 @@
     observer.observe(list);
   }
 
+  /* ---------- Carrossel no celular ----------
+     Para usar em outra lista: [data-carousel] > [data-carousel-viewport] > ul > li,
+     com um [data-carousel-dots] vazio ao lado. A biblioteca só é baixada no
+     celular, quando o primeiro carrossel chega perto da tela. */
+  var EMBLA_SRC = "/assets/js/vendor/embla-carousel-8.6.0.umd.js";
+  var emblaPromise = null;
+
+  function loadEmbla() {
+    if (!emblaPromise) {
+      emblaPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = EMBLA_SRC;
+        script.onload = function () {
+          resolve(window.EmblaCarousel);
+        };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return emblaPromise;
+  }
+
+  function startCarousel(root, EmblaCarousel) {
+    var viewport = root.querySelector("[data-carousel-viewport]");
+    var dotsBox = root.querySelector("[data-carousel-dots]");
+    viewport.scrollLeft = 0;
+    root.classList.add("is-ready");
+
+    var embla = EmblaCarousel(viewport, {
+      active: false,
+      align: "start",
+      duration: reduceMotion.matches ? 0 : 25,
+      breakpoints: { "(max-width: 767px)": { active: true } }
+    });
+
+    function select() {
+      var current = embla.selectedScrollSnap();
+      Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
+        dot.setAttribute("aria-current", String(i === current));
+      });
+    }
+
+    function build() {
+      var total = embla.scrollSnapList().length;
+      dotsBox.textContent = "";
+      for (var i = 0; i < total; i++) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel__dot";
+        dot.setAttribute("aria-label", "Ir para o item " + (i + 1) + " de " + total);
+        dot.addEventListener("click", embla.scrollTo.bind(null, i, false));
+        dotsBox.appendChild(dot);
+      }
+      select();
+    }
+
+    embla.on("reInit", build).on("select", select);
+    build();
+  }
+
+  function initCarousels() {
+    var roots = document.querySelectorAll("[data-carousel]");
+    var mobile = window.matchMedia("(max-width: 767px)");
+    if (!roots.length || !("IntersectionObserver" in window)) return;
+
+    function watch() {
+      if (!mobile.matches) return;
+      mobile.removeEventListener("change", watch);
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            loadEmbla().then(startCarousel.bind(null, entry.target)).catch(function () {
+              // Sem a biblioteca, a lista continua rolando de lado
+            });
+          });
+        },
+        { rootMargin: "800px 0px" }
+      );
+      roots.forEach(function (root) {
+        observer.observe(root);
+      });
+    }
+
+    mobile.addEventListener("change", watch);
+    watch();
+  }
+
   /* ---------- Newsletter do rodapé ----------
      Para ativar, coloque o endereço que recebe o e-mail no action do form.
      Sem action, o site avisa que o cadastro ainda não funciona. */
@@ -440,6 +529,7 @@
 
   initLangSelect();
   initNumbers();
+  initCarousels();
   initNewsletter();
   initMobileMenu();
   initHeroVideo();

@@ -43,11 +43,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Rajdhani:wght@300;500;600;700&display=swap">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="/assets/css/base.css?v=392179d">
-  <link rel="stylesheet" href="/assets/css/components.css?v=392179d">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=392179d">
+  <link rel="stylesheet" href="/assets/css/base.css?v=ca9a80e">
+  <link rel="stylesheet" href="/assets/css/components.css?v=ca9a80e">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=ca9a80e">
 
-  <script src="/assets/js/main.js?v=392179d" defer></script>
+  <script src="/assets/js/main.js?v=ca9a80e" defer></script>
 
   <!-- Dados estruturados -->
   <script type="application/ld+json">
@@ -97,8 +97,6 @@
       <source type="image/webp" srcset="/assets/img/logo/schaefer-yachts-simbolo-branco.webp">
       <img src="/assets/img/logo/schaefer-yachts-simbolo-branco.png" width="720" height="301" alt="Schaefer Yachts, página inicial">
     </picture>
-    <span class="draft-mark draft-mark--tl" aria-hidden="true"></span>
-    <span class="draft-mark draft-mark--br" aria-hidden="true"></span>
   </a>
 
     <nav class="main-nav main-nav--drafted" id="menu-principal" data-nav aria-label="Principal">
@@ -407,20 +405,25 @@
           <h2 class="title js-parallax-title" id="novidades-title">Do estaleiro para o mundo</h2>
           <a class="btn btn--outline" href="/novidades/">Ver todas</a>
         </div>
-        <ul class="news">
-          <li class="news__item reveal">
-            <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
-            <h3 class="news__title">Schaefer Yachts no Cannes Yachting Festival: sofisticação brasileira navegando por águas europeias</h3>
-          </li>
-          <li class="news__item reveal">
-            <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
-            <h3 class="news__title">Schaefer Yachts anuncia evento de lançamento da lancha V44 em Florianópolis</h3>
-          </li>
-          <li class="news__item reveal">
-            <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
-            <h3 class="news__title">Bruno Fontes, patrocinado pela Schaefer, garante vaga do Brasil na vela nas Olimpíadas</h3>
-          </li>
-        </ul>
+        <div class="carousel" data-carousel role="group" aria-label="Novidades">
+          <div class="carousel__viewport" data-carousel-viewport>
+            <ul class="news">
+              <li class="news__item reveal">
+                <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
+                <h3 class="news__title">Schaefer Yachts no Cannes Yachting Festival: sofisticação brasileira navegando por águas europeias</h3>
+              </li>
+              <li class="news__item reveal">
+                <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
+                <h3 class="news__title">Schaefer Yachts anuncia evento de lançamento da lancha V44 em Florianópolis</h3>
+              </li>
+              <li class="news__item reveal">
+                <div class="news__media ph" role="img" aria-label="Foto do post">Foto do post</div>
+                <h3 class="news__title">Bruno Fontes, patrocinado pela Schaefer, garante vaga do Brasil na vela nas Olimpíadas</h3>
+              </li>
+            </ul>
+          </div>
+          <div class="carousel__dots" data-carousel-dots></div>
+        </div>
       </div>
     </section>
 
