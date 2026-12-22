@@ -330,13 +330,15 @@
     if (!header) return;
     var nav = document.querySelector("[data-nav]");
     var langMenu = document.querySelector("[data-lang-menu]");
+    var modelPage = document.querySelector(".model-hero");
     var lastY = window.scrollY;
     var ticking = false;
 
     function update() {
       ticking = false;
       var y = window.scrollY;
-      header.classList.toggle("is-solido", y > window.innerHeight * 0.6);
+      // Na página de modelo o banner sobe com a página: o fundo entra logo, para o menu ser lido sobre o céu
+      header.classList.toggle("is-solido", y > (modelPage ? 60 : window.innerHeight * 0.6));
 
       var d = y - lastY;
       if (Math.abs(d) < 6) return;
