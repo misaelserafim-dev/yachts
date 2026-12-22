@@ -43,11 +43,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Rajdhani:wght@300;500;600;700&display=swap">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="/assets/css/base.css?v=ca9a80e">
-  <link rel="stylesheet" href="/assets/css/components.css?v=ca9a80e">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=ca9a80e">
+  <link rel="stylesheet" href="/assets/css/base.css?v=aed0c93">
+  <link rel="stylesheet" href="/assets/css/components.css?v=aed0c93">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=aed0c93">
 
-  <script src="/assets/js/main.js?v=ca9a80e" defer></script>
+  <script src="/assets/js/main.js?v=aed0c93" defer></script>
 
   <!-- Dados estruturados -->
   <script type="application/ld+json">
@@ -148,9 +148,15 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-title">
-    <video class="hero__media" data-hero-video autoplay muted loop playsinline preload="metadata" poster="/assets/img/barcos/imagem-01-1600.jpg" aria-hidden="true">
-      <source src="https://video.wixstatic.com/video/96e999_f467c155dd364b47aff0690a3702205f/1080p/mp4/file.mp4" type="video/mp4">
-    </video>
+    <!-- A foto aparece sempre; o vídeo entra por cima só no computador (main.js) -->
+    <div class="hero__media" aria-hidden="true">
+      <picture class="hero__photo">
+        <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/barcos/schaefer-26m-celular-780.webp 780w, /assets/img/barcos/schaefer-26m-celular-1200.webp 1200w" sizes="110vw" width="1200" height="1507">
+        <source type="image/webp" srcset="/assets/img/barcos/imagem-01-1600.webp">
+        <img src="/assets/img/barcos/imagem-01-1600.jpg" width="1600" height="830" fetchpriority="high" decoding="async" alt="">
+      </picture>
+      <video class="hero__video" data-hero-video data-src="https://video.wixstatic.com/video/96e999_f467c155dd364b47aff0690a3702205f/1080p/mp4/file.mp4" muted loop playsinline preload="none"></video>
+    </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__dim" aria-hidden="true"></div>
     <span class="hero__margin" aria-hidden="true"></span>

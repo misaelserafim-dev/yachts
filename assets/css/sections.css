@@ -22,9 +22,25 @@
 .hero__media {
   position: absolute;
   inset: 0;
+}
+
+.hero__photo img,
+.hero__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* O vídeo surge sobre a foto quando começa a tocar */
+.hero__video {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.hero__video.is-playing {
+  opacity: 1;
 }
 
 /* Filtro leve sobre o vídeo, mais escuro em cima (menu) e embaixo (texto) */
@@ -1903,6 +1919,7 @@ body > footer {
   .hero__cta-mobile {
     display: inline-flex;
     align-self: flex-start;
+    margin-top: 12px;
   }
 
   /* Linhas de ponta a ponta; o texto segue alinhado ao container */
@@ -1923,18 +1940,40 @@ body > footer {
     letter-spacing: 0.1em;
   }
 
-  /* No celular: sem linha lateral e sem indicador de rolagem;
-     o botão de pausa fica no canto de baixo, alinhado ao botão do hero */
+  /* No celular: sem linha lateral e sem indicador de rolagem */
   .hero__margin,
   .scroll-cue {
     display: none;
   }
 
+  /* No celular o banner é uma foto: sem vídeo e sem botão de pausa */
+  .hero {
+    background: var(--c-navy-deep);
+  }
+
+  .hero__video,
   .hero__pause {
-    right: 20px;
-    bottom: 32px;
-    width: 46px;
-    height: 46px;
+    display: none;
+  }
+
+  /* Lancha em cima; embaixo a foto se dissolve no azul para ler o texto */
+  .hero__photo img {
+    bottom: auto;
+    height: 66svh;
+    min-height: 420px;
+    object-position: 50% 40%;
+  }
+
+  .hero__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: max(66svh, 420px);
+    background: linear-gradient(0deg, var(--c-navy-deep) 2%, rgba(10, 22, 56, 0.86) 16%, rgba(10, 22, 56, 0.45) 34%, rgba(10, 22, 56, 0) 56%);
+  }
+
+  .hero__shade {
+    background: linear-gradient(180deg, rgba(10, 22, 56, 0.6) 0%, rgba(10, 22, 56, 0) 22%);
   }
 
   .hero__content {

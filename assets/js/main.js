@@ -139,11 +139,12 @@
       iconPlay.style.display = isPlaying ? "none" : "";
     }
 
-    if (reduceMotion.matches) {
-      video.removeAttribute("autoplay");
-      video.pause();
-      render(false);
-    } else {
+    // No celular fica só a foto: o vídeo nem é baixado
+    var desktop = window.matchMedia("(min-width: 768px)");
+    var saveData = navigator.connection && navigator.connection.saveData;
+
+    function play() {
+      if (!video.src) video.src = video.dataset.src;
       var attempt = video.play();
       if (attempt && attempt.catch) {
         attempt.catch(function () {
@@ -153,15 +154,30 @@
       render(true);
     }
 
+    function sync() {
+      if (desktop.matches && !reduceMotion.matches && !saveData) {
+        play();
+      } else {
+        video.pause();
+        render(false);
+      }
+    }
+
+    video.addEventListener("playing", function () {
+      video.classList.add("is-playing");
+    });
+
     toggle.addEventListener("click", function () {
       if (video.paused) {
-        video.play();
-        render(true);
+        play();
       } else {
         video.pause();
         render(false);
       }
     });
+
+    desktop.addEventListener("change", sync);
+    sync();
   }
 
   /* ---------- Parallax: fallback para navegadores sem scroll-driven animations ---------- */

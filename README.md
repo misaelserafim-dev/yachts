@@ -68,7 +68,7 @@ Os arquivos listados no `.assetsignore` não vão para o site.
 
 - Link "Pular para o conteúdo", landmarks (`header`, `nav`, `main`, `footer`) e um único `h1`.
 - Seletor de idioma e menu do celular com `aria-expanded`, Esc para fechar e setas no menu de idiomas.
-- Vídeo de fundo sem som, com botão de pausa, e parado quando o sistema pede menos movimento.
+- Vídeo de fundo só no computador (no celular o banner é uma foto, e o vídeo nem é baixado), sem som, com botão de pausa, e parado quando o sistema pede menos movimento.
 - Parallax só roda com movimento permitido (`prefers-reduced-motion`).
 - Foco visível em amarelo em todos os elementos clicáveis.
 
