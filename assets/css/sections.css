@@ -714,11 +714,14 @@ body > footer {
 }
 
 /* ---------- Conheça nossos barcos: banners com nome gigante e o barco na frente ---------- */
+/* De ponta a ponta até 1920px; em telas maiores fica centralizada */
 .model-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7px;
   padding: 0 16px;
+  max-width: 1920px;
+  margin-inline: auto;
 }
 
 .models-more {
