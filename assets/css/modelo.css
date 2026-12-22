@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Schaefer Yachts — páginas internas de modelo
+   Usa os componentes da home (hero, números, carrossel, cards, contato).
+   ========================================================================== */
+
+/* ---------- Hero: o nome fica entre a foto e o recorte da lancha ---------- */
+.model-hero {
+  container-type: inline-size;
+}
+
+@media (min-width: 768px) {
+  .model-hero .hero__photo img,
+  .model-hero__boat {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+}
+
+.model-hero__name {
+  top: 13%;
+  z-index: auto;
+  animation: none;
+  font-size: min(21cqw, 44vh);
+}
+
+.model-hero__title {
+  font: 700 clamp(30px, 3.4vw, 48px) / 1 var(--f-title);
+  text-transform: uppercase;
+}
+
+/* Topo menos escuro que o da home, para o nome aparecer */
+@media (min-width: 768px) {
+  .model-hero .hero__shade {
+    background: linear-gradient(180deg, rgba(10, 22, 56, 0.42) 0%, rgba(10, 22, 56, 0) 20%, rgba(10, 22, 56, 0) 55%, rgba(10, 22, 56, 0.82) 100%);
+  }
+}
+
+.model-hero .hero__content {
+  padding-bottom: 56px;
+}
+
+.model-hero .hero__text {
+  margin-top: 6px;
+}
+
+/* Tablet em pé: banner mais baixo, para a lancha não ser cortada */
+@media (min-width: 768px) and (orientation: portrait) {
+  .model-hero {
+    min-height: 76vw;
+  }
+}
+
+/* ---------- Apresentação ---------- */
+.model-intro__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px clamp(32px, 7vw, 104px);
+  align-items: start;
+}
+
+.model-intro__lead {
+  font: 500 clamp(28px, 3.4vw, 44px) / 1.12 var(--f-title);
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+
+.model-intro__text,
+.aboard__text {
+  display: grid;
+  gap: 16px;
+}
+
+.model-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ---------- A bordo ---------- */
+.aboard {
+  padding-bottom: var(--space-section);
+}
+
+.aboard .title {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+
+.aboard__media,
+.shots__media {
+  display: block;
+}
+
+.aboard__media img {
+  width: 100%;
+}
+
+.aboard__split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+}
+
+.aboard__wide {
+  margin-top: var(--space-section);
+}
+
+.aboard__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+  margin-top: 28px;
+}
+
+.aboard__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(20px, 3vw, 40px);
+  margin-top: var(--space-section);
+}
+
+.aboard__pair .title {
+  margin: 28px 0 14px;
+}
+
+.aboard__pair p + p {
+  margin-top: 12px;
+}
+
+/* ---------- Tecnologia e desempenho ---------- */
+main > .power {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(860px, 100vh);
+  padding-block: clamp(200px, 26vw, 380px) clamp(48px, 6vw, 80px);
+  overflow: hidden;
+  background: var(--c-schaefer);
+  color: #e2e8f0;
+}
+
+.power__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3, 18, 29, 0.1) 0%, rgba(3, 18, 29, 0.35) 35%, rgba(3, 18, 29, 0.9) 72%, rgba(3, 18, 29, 0.96) 100%);
+}
+
+.power__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.power__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(32px, 6vw, 96px);
+}
+
+.power .title {
+  font-size: clamp(30px, 3.6vw, 44px);
+  margin-bottom: 16px;
+}
+
+.power p + p {
+  margin-top: 12px;
+}
+
+.power .power__stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.power__stat strong {
+  font: 600 clamp(38px, 4vw, 54px) / 0.9 var(--f-title);
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+.power__stat span {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- Fotos ---------- */
+.shots__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--c-line);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.shots__btn:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: -6px;
+}
+
+.shots__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .shots__btn:hover img {
+    scale: 1.04;
+  }
+}
+
+/* São muitas fotos: sem um traço para cada uma no celular */
+.carousel.shots.is-ready .carousel__dots {
+  display: none;
+}
+
+/* ---------- Plantas (as imagens têm fundo branco) ---------- */
+main > .plans {
+  background: var(--c-white);
+}
+
+.plans__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  padding-block: 16px;
+  border-block: 1px solid var(--c-line);
+}
+
+html:not(.js) .plans__nav {
+  display: none;
+}
+
+.plans__group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.plans__deck {
+  margin-right: 10px;
+  font: 600 18px/1 var(--f-title);
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+
+.plans__btn {
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-muted);
+  font: 500 14px/1 var(--f-body);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.plans__btn:hover {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.plans__btn[aria-pressed="true"] {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.plans__fig {
+  margin: 0;
+  padding-top: 24px;
+}
+
+.js .plans__fig:not(.is-active) {
+  display: none;
+}
+
+/* A planta ocupa só o meio do arquivo: corta a sobra e a legenda de cima e de baixo */
+.plans__fig img {
+  width: 100%;
+  aspect-ratio: 1192 / 400;
+  object-fit: cover;
+}
+
+.plans__fig figcaption {
+  font: 600 18px/1.2 var(--f-title);
+  text-align: center;
+  color: var(--c-ink);
+}
+
+.plans__note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+/* ---------- Especificações ---------- */
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 28px clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.ficha__list {
+  margin: 0;
+  border-top: 1px solid var(--c-soft);
+}
+
+.ficha__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--c-soft);
+}
+
+.ficha__row dd {
+  margin: 0;
+  font: 600 20px/1.2 var(--f-title);
+  text-align: right;
+  color: var(--c-ink);
+}
+
+/* ---------- Outros barcos ---------- */
+.others {
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+/* ---------- Foto ampliada ---------- */
+.viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 18, 29, 0.96);
+  color: var(--c-white);
+}
+
+.viewer__img {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: min(calc(100% - 176px), 1800px);
+  max-height: calc(100% - 112px);
+  margin: auto;
+  pointer-events: none;
+}
+
+.viewer__count {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  font: 500 14px/1 var(--f-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer__close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+}
+
+.viewer__prev,
+.viewer__next {
+  position: absolute;
+  top: calc(50% - 23px);
+}
+
+.viewer__prev {
+  left: 20px;
+}
+
+.viewer__next {
+  right: 20px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 767px) {
+  .model-hero__boat {
+    display: none;
+  }
+
+  /* A foto em pé não tem espaço atrás da lancha: o nome grande vai para o título */
+  .model-hero__name {
+    display: none;
+  }
+
+  .model-hero__title .model-card__brand {
+    font-size: 24px;
+  }
+
+  .model-hero__model {
+    display: block;
+    margin-top: 10px;
+    font-size: 112px;
+    line-height: 0.8;
+  }
+
+  .model-hero .hero__text {
+    margin-top: 16px;
+  }
+
+  main > .power {
+    padding-top: 300px;
+  }
+
+  .power__media img,
+  .power__media::after {
+    bottom: auto;
+    height: 380px;
+  }
+
+  .power__media::after {
+    background: linear-gradient(180deg, rgba(3, 18, 29, 0) 45%, var(--c-schaefer) 98%);
+  }
+
+  .model-intro__grid,
+  .aboard__split,
+  .aboard__row,
+  .aboard__pair,
+  .power__grid,
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plans__nav {
+    gap: 8px;
+  }
+
+  .plans__group {
+    width: 100%;
+  }
+
+  .plans__deck {
+    margin-right: auto;
+  }
+
+  .viewer__img {
+    max-width: 100%;
+    max-height: calc(100% - 200px);
+  }
+
+  .viewer__prev,
+  .viewer__next {
+    top: auto;
+    bottom: 24px;
+  }
+
+  .viewer__prev {
+    left: calc(50% - 56px);
+  }
+
+  .viewer__next {
+    right: calc(50% - 56px);
+  }
+}

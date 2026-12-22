@@ -9,4 +9,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.schaeferyachts.com/en"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.schaeferyachts.us/"/>
   </url>
+  <url>
+    <loc>https://www.schaeferyachts.com.br/modelos/schaefer-26m/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

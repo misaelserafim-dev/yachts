@@ -9,13 +9,17 @@ HTML, CSS e JavaScript puros, sem build. A única biblioteca é o Embla Carousel
 .
 ├── index.html              Home
 ├── 404.html                Página "em construção" (Cloudflare usa sozinho)
+├── modelos/
+│   └── schaefer-26m/       Página interna de modelo (a primeira; serve de base para as outras)
 ├── assets/
 │   ├── css/
 │   │   ├── base.css        Cores, fontes, reset e utilitários
 │   │   ├── components.css  Botões, cabeçalho, seletor de idioma, menu do celular
-│   │   └── sections.css    Seções da Home, parallax e responsivo
+│   │   ├── sections.css    Seções da Home, parallax e responsivo
+│   │   └── modelo.css      Páginas internas de modelo
 │   ├── js/
 │   │   ├── main.js         Idiomas, menu do celular, pausa do vídeo, parallax, carrossel
+│   │   ├── modelo.js       Páginas de modelo: plantas e foto ampliada
 │   │   └── vendor/         Embla Carousel 8.6.0 (MIT)
 │   └── img/
 │       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva) e recortes sem fundo (-recorte-)
@@ -88,7 +92,8 @@ Os arquivos listados no `.assetsignore` não vão para o site.
 - **Novidades**: as 4 últimas foram colocadas à mão, com fotos e links do site atual (Wix). Trazer as fotos para `assets/img` e trocar os links quando as páginas dos posts existirem aqui.
 - **Newsletter do rodapé**: falta o serviço que recebe os e-mails. Coloque o endereço no `action` do formulário no `index.html`; até lá, o site avisa que o cadastro não está ativo.
 - **Selo ACOBAR**: `acobar-broker-branco.png` foi recortado de um print. Trocar pelo arquivo original.
-- **Páginas internas**: modelos, seminovos, barcos especiais, novidades e representantes caem na 404 até serem criadas.
+- **Schaefer 26M**: fotos e plantas vêm do Wix. O site antigo diz "8 a 12 +3" pessoas nas especificações e "8 a 11" no texto; a página usa 8 a 12, confirmar com a Schaefer. Falta também o PDF do catálogo.
+- **Páginas internas**: outros modelos, seminovos, barcos especiais, novidades e representantes caem na 404 até serem criadas.
 - **Domínio**: `canonical`, `sitemap.xml` e `robots.txt` apontam para `www.schaeferyachts.com.br`.
 
 ## Versão dos arquivos (cache)
