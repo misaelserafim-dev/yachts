@@ -85,7 +85,7 @@ Os arquivos listados no `.assetsignore` não vão para o site.
 - **Nomes das fotos da galeria**: os textos alternativos descrevem a foto, sem o modelo. Quando a Schaefer confirmar qual barco é cada foto, vale pôr o nome do modelo no `alt`.
 - **Recortes dos barcos**: a vitrine foi pensada com PNG sem fundo. Com o PNG, é só remover a classe `showcase__boat--photo` do `<figure>`.
 - **Fotos do estaleiro**: a seção usa fotos de lanchas navegando; trocar por fotos da fábrica quando chegarem.
-- **Fotos das novidades**: estão como blocos azuis com legenda (classe `.ph`).
+- **Novidades**: as 4 últimas foram colocadas à mão, com fotos e links do site atual (Wix). Trazer as fotos para `assets/img` e trocar os links quando as páginas dos posts existirem aqui.
 - **Newsletter do rodapé**: falta o serviço que recebe os e-mails. Coloque o endereço no `action` do formulário no `index.html`; até lá, o site avisa que o cadastro não está ativo.
 - **Selo ACOBAR**: `acobar-broker-branco.png` foi recortado de um print. Trocar pelo arquivo original.
 - **Páginas internas**: modelos, seminovos, barcos especiais, novidades e representantes caem na 404 até serem criadas.

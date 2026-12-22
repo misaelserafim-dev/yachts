@@ -1081,28 +1081,51 @@ body > footer {
 /* ---------- Novidades ---------- */
 .news {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 20px;
 }
 
 .news__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .news__media {
+  display: block;
+  overflow: hidden;
   aspect-ratio: 16 / 10;
 }
 
+.news__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .news__item:hover .news__media img {
+    scale: 1.04;
+  }
+}
+
 .news__title {
-  font: 600 24px/1.15 var(--f-title);
+  font: 600 22px/1.2 var(--f-title);
   color: var(--c-ink);
 }
 
 .news__title a {
   color: inherit;
   text-decoration: none;
+}
+
+/* O card inteiro é clicável */
+.news__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .news__title a:hover {
