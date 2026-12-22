@@ -720,6 +720,12 @@ body > footer {
   padding: 0 16px;
 }
 
+.models-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 32px;
+}
+
 .model-card {
   position: relative;
   display: block;
