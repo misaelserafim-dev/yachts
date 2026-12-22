@@ -442,8 +442,9 @@
   function startCarousel(root, EmblaCarousel) {
     var viewport = root.querySelector("[data-carousel-viewport]");
     var dotsBox = root.querySelector("[data-carousel-dots]");
-    viewport.scrollLeft = 0;
+    // Primeiro desliga o scroll-snap (is-ready), senão ele puxa a rolagem de volta
     root.classList.add("is-ready");
+    viewport.scrollLeft = 0;
 
     // data-center: centraliza o grupo de itens que cabem inteiros na tela
     function centerVisible(viewSize, itemSize) {
