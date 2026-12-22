@@ -935,7 +935,7 @@ body > footer {
 
 /* ---------- Rodapé: foto com newsletter e grade de informações ---------- */
 .site-footer {
-  background: var(--c-navy-deep);
+  background: var(--c-schaefer);
   color: var(--c-white);
 }
 
@@ -964,7 +964,7 @@ body > footer {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--c-navy-deep);
+  background: var(--c-schaefer);
   opacity: 0;
   pointer-events: none;
 }
@@ -988,8 +988,8 @@ body > footer {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 22, 56, 0.6) 0%, rgba(10, 22, 56, 0) 36%),
-    linear-gradient(0deg, var(--c-navy-deep) 3%, rgba(10, 22, 56, 0.75) 14%, rgba(10, 22, 56, 0) 34%);
+    linear-gradient(180deg, rgba(0, 36, 64, 0.6) 0%, rgba(0, 36, 64, 0) 36%),
+    linear-gradient(0deg, var(--c-schaefer) 4%, rgba(0, 36, 64, 0.9) 14%, rgba(0, 36, 64, 0.68) 26%, rgba(0, 36, 64, 0.36) 42%, rgba(0, 36, 64, 0.12) 56%, rgba(0, 36, 64, 0) 68%);
 }
 
 /* Gruda na tela e desce pela foto até perto da grade */
@@ -1023,7 +1023,7 @@ body > footer {
 /* Sem animação por rolagem: sombra fixa atrás do texto */
 @supports not (animation-timeline: view()) {
   .footer-hero__content {
-    background: radial-gradient(closest-side, rgba(10, 22, 56, 0.75), rgba(10, 22, 56, 0));
+    background: radial-gradient(closest-side, rgba(0, 36, 64, 0.75), rgba(0, 36, 64, 0));
   }
 }
 
@@ -1064,7 +1064,7 @@ body > footer {
   padding: 5px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--r-btn);
-  background: rgba(10, 22, 56, 0.6);
+  background: rgba(0, 36, 64, 0.6);
   font-size: 15px;
   transition: border-color 0.2s ease;
 }
@@ -1294,8 +1294,8 @@ body > footer {
 
   .footer-hero__media::after {
     background:
-      linear-gradient(180deg, var(--c-navy-deep) 0%, rgba(10, 22, 56, 0) 30%),
-      linear-gradient(0deg, var(--c-navy-deep) 4%, rgba(10, 22, 56, 0) 30%);
+      linear-gradient(180deg, var(--c-schaefer) 0%, rgba(0, 36, 64, 0) 30%),
+      linear-gradient(0deg, var(--c-schaefer) 4%, rgba(0, 36, 64, 0.7) 20%, rgba(0, 36, 64, 0.25) 40%, rgba(0, 36, 64, 0) 58%);
   }
 
   .footer-hero__media img {
