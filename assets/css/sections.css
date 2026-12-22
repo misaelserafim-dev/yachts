@@ -522,13 +522,13 @@ body > footer {
   background: linear-gradient(180deg, rgba(10, 22, 56, 0.25) 0%, rgba(10, 22, 56, 0) 35%);
 }
 
-/* Sombra leve no rodapé do card para a assinatura */
+/* Sombra no rodapé do card, para ler o título e o link sobre a espuma */
 .model-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(10, 22, 56, 0) 70%, rgba(10, 22, 56, 0.45) 100%);
+  background: linear-gradient(180deg, rgba(10, 22, 56, 0) 48%, rgba(10, 22, 56, 0.55) 78%, rgba(10, 22, 56, 0.8) 100%);
   pointer-events: none;
 }
 
@@ -567,55 +567,20 @@ body > footer {
 /* Rodapé do card: título do modelo à esquerda, botão Conhecer à direita */
 .model-card__foot {
   position: absolute;
-  right: clamp(14px, 2vw, 24px);
-  bottom: clamp(14px, 2vw, 24px);
-  left: clamp(14px, 2vw, 24px);
+  right: clamp(28px, 3vw, 40px);
+  bottom: clamp(28px, 3vw, 40px);
+  left: clamp(28px, 3vw, 40px);
   z-index: 2;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
 }
 
 .model-card__title {
-  position: relative;
-  padding-bottom: 8px;
   font: 700 clamp(22px, 2.4vw, 34px) / 1 var(--f-title);
   text-transform: uppercase;
   text-shadow: 0 2px 12px rgba(10, 22, 56, 0.35);
-  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.model-card__title::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.model-card__cta {
-  flex: none;
-  min-height: 38px;
-  padding-left: 16px;
-  padding-right: 5px;
-  font-size: 13px;
-}
-
-.model-card__cta .btn__dot {
-  width: 26px;
-  height: 26px;
-}
-
-.model-card__cta .btn__dot svg {
-  width: 14px;
-  height: 14px;
-  transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* Hover só nos textos: a foto se move com a rolagem, não com o mouse */
@@ -624,26 +589,10 @@ body > footer {
   scale: 1.04;
 }
 
-.model-card:focus-visible .model-card__title::after {
-  transform: scaleX(1);
-}
-
 @media (hover: hover) {
   .model-card:hover .model-card__name {
     --name-base: 0.95;
     scale: 1.04;
-  }
-
-  .model-card:hover .model-card__title {
-    translate: 0 -4px;
-  }
-
-  .model-card:hover .model-card__title::after {
-    transform: scaleX(1);
-  }
-
-  .model-card:hover .btn__dot svg {
-    translate: 2px 0;
   }
 }
 
@@ -654,13 +603,14 @@ body > footer {
     gap: 8px;
   }
 
-  .model-card__title {
-    font-size: 18px;
+  .model-card__foot {
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
   }
 
-  .model-card__cta {
-    min-height: 36px;
-    padding-left: 14px;
+  .model-card__title {
+    font-size: 18px;
   }
 }
 
@@ -753,8 +703,8 @@ body > footer {
   text-transform: uppercase;
 }
 
-/* Link do card: só texto e seta fina, no canto direito */
-.tile__link {
+/* Link dos cards (modelos e "Encontre o seu Schaefer"): só texto e seta fina, no canto direito */
+.card-link {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -764,13 +714,14 @@ body > footer {
   color: var(--c-white);
   font: 500 16px/1.2 var(--f-body);
   text-decoration: none;
+  text-shadow: 0 1px 10px rgba(10, 22, 56, 0.5);
 }
 
-.tile__link:hover {
+.card-link:hover {
   color: var(--c-white);
 }
 
-.tile__arrow {
+.card-link__arrow {
   width: 28px;
   height: 19px;
   transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -778,13 +729,14 @@ body > footer {
 
 /* Linhas de projetista, como no banner: quatro linhas finas que se cruzam
    nos cantos e se desenham no hover, de cima/esquerda e de baixo/direita */
+.model-card::before,
 .tile::after {
   --recuo: clamp(14px, 1.5vw, 20px);
   --linha: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45));
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   background: var(--linha), var(--linha), var(--linha), var(--linha);
   background-repeat: no-repeat;
@@ -793,16 +745,19 @@ body > footer {
   transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.model-card:focus-visible::before,
 .tile:focus-within::after {
   background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
 }
 
 @media (hover: hover) {
+  .model-card:hover::before,
   .tile:hover::after {
     background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
   }
 
-  .tile:hover .tile__arrow {
+  .model-card:hover .card-link__arrow,
+  .tile:hover .card-link__arrow {
     translate: 5px 0;
   }
 }
@@ -819,7 +774,7 @@ body > footer {
     gap: 20px;
   }
 
-  .tile__link {
+  .card-link {
     font-size: 15px;
   }
 }
