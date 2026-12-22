@@ -43,11 +43,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Rajdhani:wght@500;600;700&display=swap">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="/assets/css/base.css?v=7fcfcfa">
-  <link rel="stylesheet" href="/assets/css/components.css?v=7fcfcfa">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=7fcfcfa">
+  <link rel="stylesheet" href="/assets/css/base.css?v=f591edd">
+  <link rel="stylesheet" href="/assets/css/components.css?v=f591edd">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=f591edd">
 
-  <script src="/assets/js/main.js?v=7fcfcfa" defer></script>
+  <script src="/assets/js/main.js?v=f591edd" defer></script>
 
   <!-- Dados estruturados -->
   <script type="application/ld+json">
@@ -429,47 +429,60 @@
   <!-- ================= RODAPÉ ================= -->
   <footer class="site-footer">
     <div class="wrap">
+      <div class="site-footer__top">
       <a class="brand brand--footer" href="/">
         <picture>
           <source type="image/webp" srcset="/assets/img/logo/schaefer-yachts-simbolo-branco.webp">
           <img src="/assets/img/logo/schaefer-yachts-simbolo-branco.png" width="720" height="301" loading="lazy" decoding="async" alt="Schaefer Yachts, página inicial">
         </picture>
       </a>
+      <img class="site-footer__seal" src="/assets/img/logo/acobar-broker-branco.png" width="92" height="89" loading="lazy" decoding="async" alt="Selo Broker ACOBAR">
+      </div>
       <div class="site-footer__main">
         <div class="site-footer__info">
           <h2 class="site-footer__label">Endereço</h2>
           <address>
             <span class="site-footer__address">Rua 14 de Julho, 519<br>Estreito, Florianópolis, SC</span>
+            <span class="site-footer__meta">CEP 88075-010</span>
             <a class="site-footer__phone" href="tel:+554821060001">(48) 2106-0001</a>
           </address>
-          <h2 class="site-footer__label">Fale com um especialista</h2>
-          <a class="footer-pill" href="https://wa.me/554891804003" target="_blank" rel="noopener">
-            <span class="footer-pill__text">WhatsApp comercial</span>
-            <span class="footer-pill__btn">Conversar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            <span class="sr-only"> (abre em nova aba)</span>
-          </a>
+          <form class="newsletter" method="post" data-newsletter novalidate>
+            <label class="site-footer__label" for="newsletter-email">Assine nossa newsletter</label>
+            <div class="footer-pill">
+              <input class="footer-pill__input" id="newsletter-email" name="email" type="email" placeholder="Seu e-mail" autocomplete="email" required aria-describedby="newsletter-msg">
+              <button class="footer-pill__btn" type="submit">Enviar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <p class="newsletter__msg" id="newsletter-msg" role="status"></p>
+          </form>
         </div>
         <div class="site-footer__links">
-        <nav aria-labelledby="f-modelos">
-          <h2 id="f-modelos">Modelos</h2>
-          <ul>
-            <li><a href="/modelos/#linha-schaefer">Linha Schaefer</a></li>
-            <li><a href="/modelos/#linha-phantom">Linha Phantom</a></li>
-            <li><a href="/seminovos/">Seminovos</a></li>
-            <li><a href="/barcos-especiais/">Barcos Especiais</a></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="f-empresa">
-          <h2 id="f-empresa">A empresa</h2>
-          <ul>
-            <li><a href="/o-estaleiro/">O Estaleiro</a></li>
-            <li><a href="/novidades/">Novidades e Eventos</a></li>
-            <li><a href="/representantes/">Onde comprar</a></li>
-            <li><a href="/trabalhe-conosco/">Trabalhe conosco</a></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="f-siga">
-          <h2 id="f-siga">Siga</h2>
+          <nav class="site-footer__models" aria-labelledby="f-schaefer">
+            <h2 id="f-schaefer">Linha Schaefer</h2>
+            <ul>
+              <li><a href="/modelos/schaefer-380/">Schaefer 380</a></li>
+              <li><a href="/modelos/schaefer-v33/">Schaefer V33</a></li>
+              <li><a href="/modelos/schaefer-v34/">Schaefer V34</a></li>
+              <li><a href="/modelos/schaefer-v44/">Schaefer V44</a></li>
+              <li><a href="/modelos/schaefer-450/">Schaefer 450</a></li>
+              <li><a href="/modelos/schaefer-510-gt/">Schaefer 510 GT</a></li>
+              <li><a href="/modelos/schaefer-510-gt-pininfarina/">Schaefer 510 GT Pininfarina</a></li>
+              <li><a href="/modelos/schaefer-510-gt-sport/">Schaefer 510 GT Sport</a></li>
+              <li><a href="/modelos/schaefer-510-sport-pininfarina/">Schaefer 510 Sport Pininfarina</a></li>
+              <li><a href="/modelos/schaefer-600/">Schaefer 600</a></li>
+              <li><a href="/modelos/schaefer-660/">Schaefer 660</a></li>
+              <li><a href="/modelos/schaefer-770/">Schaefer 770</a></li>
+              <li><a href="/modelos/schaefer-26m/">Schaefer 26M</a></li>
+            </ul>
+          </nav>
+          <div class="site-footer__stack">
+          <nav aria-labelledby="f-phantom">
+            <h2 id="f-phantom">Linha Phantom</h2>
+            <ul>
+              <li><a href="/modelos/phantom-400/">Phantom 400</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="f-siga">
+          <h2 id="f-siga">Conecte-se</h2>
           <ul>
             <li><a href="https://www.instagram.com/schaeferyachts/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a></li>
             <li><a href="https://www.facebook.com/SchaeferYachts/" target="_blank" rel="noopener">Facebook<span class="sr-only"> (abre em nova aba)</span></a></li>
@@ -477,17 +490,32 @@
             <li><a href="https://vimeo.com/schaeferyachts" target="_blank" rel="noopener">Vimeo<span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </nav>
+          </div>
+          <nav aria-labelledby="f-paginas">
+            <h2 id="f-paginas">Páginas</h2>
+            <ul>
+              <li><a href="/o-estaleiro/">A Schaefer Yachts</a></li>
+              <li><a href="/modelos/">Barcos</a></li>
+              <li><a href="/barcos-especiais/">Barcos Especiais</a></li>
+              <li><a href="/seminovos/">Seminovos</a></li>
+              <li><a href="/novidades/">Novidades</a></li>
+              <li><a href="/eventos/">Eventos</a></li>
+              <li><a href="/representantes/">Representantes</a></li>
+              <li><a href="#contato">Contato</a></li>
+              <li><a href="/trabalhe-conosco/">Trabalhe conosco</a></li>
+            </ul>
+          </nav>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="wrap footer-bottom__row">
-        <p>© <span data-year>2026</span> Schaefer Yachts. Todos os direitos reservados.</p>
-        <nav aria-label="Sites em outros idiomas">
+        <p>© <span data-year>2026</span> Schaefer Yachts. Todos os direitos reservados. <span class="footer-bottom__cnpj">CNPJ 03.178.348/0008-38</span></p>
+        <nav aria-label="Privacidade e transparência">
           <ul>
-            <li><a href="https://www.schaefer.com.es/" hreflang="es" lang="es">Español</a></li>
-            <li><a href="https://www.schaeferyachts.com/en" hreflang="en" lang="en">English</a></li>
-            <li><a href="https://www.schaeferyachts.us/" hreflang="en-US" lang="en-US">United States</a></li>
+            <li><a href="/sobre-cookies/">Sobre Cookies</a></li>
+            <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
+            <li><a href="/relatorio-de-transparencia/">Relatório de Transparência e Igualdade Salarial</a></li>
           </ul>
         </nav>
       </div>

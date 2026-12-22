@@ -356,7 +356,49 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
+  /* ---------- Newsletter do rodapé ----------
+     Para ativar, coloque o endereço que recebe o e-mail no action do form.
+     Sem action, o site avisa que o cadastro ainda não funciona. */
+  function initNewsletter() {
+    var form = document.querySelector("[data-newsletter]");
+    if (!form) return;
+    var input = form.querySelector("input");
+    var button = form.querySelector("button");
+    var msg = form.querySelector("[role=status]");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var valid = input.value.trim() !== "" && input.checkValidity();
+      input.setAttribute("aria-invalid", String(!valid));
+      if (!valid) {
+        msg.textContent = "Digite um e-mail válido, como nome@exemplo.com.";
+        input.focus();
+        return;
+      }
+      var url = form.getAttribute("action");
+      if (!url) {
+        msg.textContent = "O cadastro ainda não está ativo. Seu e-mail não foi enviado.";
+        return;
+      }
+      button.disabled = true;
+      msg.textContent = "Enviando…";
+      fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          msg.textContent = "Pronto! Você vai receber as novidades da Schaefer.";
+        })
+        .catch(function () {
+          msg.textContent = "Não deu para enviar agora. Tente de novo em instantes.";
+        })
+        .then(function () {
+          button.disabled = false;
+        });
+    });
+  }
+
   initLangSelect();
+  initNewsletter();
   initMobileMenu();
   initHeroVideo();
   initParallaxFallback();

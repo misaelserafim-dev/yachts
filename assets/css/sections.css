@@ -902,10 +902,21 @@ body > footer {
   list-style: none;
 }
 
+.site-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-footer__seal {
+  width: 62px;
+  height: auto;
+}
+
 .site-footer__main {
   display: flex;
   justify-content: space-between;
-  gap: 56px;
+  gap: 40px;
   margin-top: 40px;
 }
 
@@ -923,23 +934,43 @@ body > footer {
 
 .site-footer__address {
   display: block;
-  font: 600 clamp(28px, 3vw, 38px) / 1.12 var(--f-title);
+  font: 600 clamp(26px, 2.4vw, 34px) / 1.12 var(--f-title);
+}
+
+.site-footer__meta {
+  display: block;
+  margin-top: 12px;
+  color: var(--c-soft);
 }
 
 .site-footer__phone {
   display: inline-block;
-  margin-top: 12px;
+  margin-top: 4px;
   font-size: 16px;
 }
 
 .site-footer__links {
   display: flex;
-  gap: clamp(32px, 5vw, 72px);
+  gap: 40px;
+  font-size: 15px;
+}
+
+/* Muitos modelos: a lista se divide em duas colunas */
+.site-footer__links .site-footer__models ul {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  column-gap: 20px;
+}
+
+.site-footer__stack {
+  display: grid;
+  align-content: start;
+  gap: 40px;
 }
 
 .site-footer__links ul {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   margin-top: 16px;
 }
 
@@ -955,15 +986,36 @@ body > footer {
   text-underline-offset: 5px;
 }
 
-/* Pílula do WhatsApp */
+@media (min-width: 768px) {
+  .site-footer__info,
+  .site-footer__links {
+    flex: none;
+  }
+
+  .site-footer__links a {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1239px) {
+  .site-footer__main {
+    flex-direction: column;
+  }
+
+  .site-footer__links {
+    gap: clamp(24px, 3.2vw, 40px);
+  }
+}
+
+/* Newsletter: campo e botão na mesma pílula */
 .footer-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: min(380px, 100%);
+  width: min(356px, 100%);
   margin-top: 14px;
-  padding: 5px 5px 5px 22px;
+  padding: 5px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--r-btn);
   background: rgba(255, 255, 255, 0.07);
@@ -971,16 +1023,52 @@ body > footer {
   transition: border-color 0.2s ease;
 }
 
-.footer-pill:hover {
+.footer-pill:hover,
+.footer-pill:focus-within {
   border-color: var(--c-white);
+}
+
+.footer-pill__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0 0 18px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: none;
+  color: var(--c-white);
+  font: 400 16px/1 var(--f-body);
+}
+
+.footer-pill__input::placeholder {
+  color: var(--c-soft);
+  opacity: 1;
+}
+
+.footer-pill__input:focus-visible {
+  outline: 0;
+}
+
+.footer-pill:has(.footer-pill__input:focus-visible) {
+  box-shadow: 0 0 0 1px var(--c-white);
+}
+
+.newsletter__msg {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .footer-pill__btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: none;
   min-height: 44px;
   padding: 0 18px;
+  border: 0;
+  cursor: pointer;
   border-radius: var(--r-btn);
   background: var(--c-white);
   color: var(--c-ink);
@@ -1016,6 +1104,10 @@ body > footer {
 
 .footer-bottom p {
   margin: 0;
+}
+
+.footer-bottom__cnpj {
+  white-space: nowrap;
 }
 
 .footer-bottom ul {
@@ -1260,10 +1352,6 @@ body > footer {
     grid-template-columns: 1fr 1fr;
   }
 
-  .site-footer__main {
-    flex-direction: column;
-  }
-
   .highlights__list {
     grid-template-columns: 1fr 1fr;
   }
@@ -1398,5 +1486,14 @@ body > footer {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 36px 24px;
+  }
+
+  .site-footer__models {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__links .site-footer__models ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
   }
 }
