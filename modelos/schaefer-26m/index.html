@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/components.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/sections.css?v=f22deb9">
-  <link rel="stylesheet" href="/assets/css/modelo.css?v=f22deb9">
+  <link rel="stylesheet" href="/assets/css/modelo.css?v=banner2">
 
   <script src="/assets/js/main.js?v=f22deb9" defer></script>
   <script src="/assets/js/modelo.js?v=f22deb9" defer></script>
@@ -116,10 +116,10 @@
     </div>
   </header>
 
-  <!-- ================= HERO: foto, nome gigante e a lancha recortada na frente ================= -->
-  <section class="hero model-hero" aria-labelledby="hero-title">
-    <div class="hero__media" aria-hidden="true">
-      <picture class="hero__photo">
+  <!-- ================= BANNER: foto em moldura, nome gigante e a lancha recortada na frente ================= -->
+  <section class="model-hero" aria-labelledby="hero-title">
+    <div class="model-hero__media" aria-hidden="true">
+      <picture class="model-hero__photo">
         <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/barcos/schaefer-26m-celular-780.webp 780w, /assets/img/barcos/schaefer-26m-celular-1200.webp 1200w" sizes="110vw" width="1200" height="1507">
         <source type="image/webp" srcset="/assets/img/barcos/imagem-03-1600.webp">
         <img src="/assets/img/barcos/imagem-03-1600.jpg" width="1452" height="903" fetchpriority="high" decoding="async" alt="">
@@ -130,21 +130,10 @@
         <img class="model-hero__boat" src="/assets/img/barcos/imagem-03-recorte-1600.webp" width="1452" height="903" decoding="async" alt="">
       </picture>
     </div>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__dim" aria-hidden="true"></div>
-    <span class="hero__margin" aria-hidden="true"></span>
-
-    <div class="hero__content">
-      <div class="hero__titles">
-        <h1 class="model-hero__title" id="hero-title"><span class="model-card__brand">Schaefer</span> <span class="model-hero__model">26M</span></h1>
-        <p class="hero__text">Um novo padrão de estilo de vida no mar.</p>
-      </div>
+    <div class="wrap model-hero__titles">
+      <h1 class="model-hero__title" id="hero-title"><span class="model-card__brand">Schaefer</span> <span class="model-hero__model">26M</span></h1>
+      <p class="model-hero__text">Um novo padrão de estilo de vida no mar.</p>
     </div>
-
-    <a class="scroll-cue" href="#numeros">
-      <span class="scroll-cue__text">Role para descobrir</span>
-      <span class="scroll-cue__line" aria-hidden="true"></span>
-    </a>
   </section>
 
   <main id="conteudo">

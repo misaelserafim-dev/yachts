@@ -3,28 +3,56 @@
    Usa os componentes da home (hero, números, carrossel, cards, contato).
    ========================================================================== */
 
-/* ---------- Hero: o nome fica entre a foto e o recorte da lancha ---------- */
+/* ---------- Banner: foto em moldura, mais baixo que a tela.
+   O nome fica entre a foto e o recorte da lancha; o título vem embaixo. ---------- */
 .model-hero {
-  container-type: inline-size;
+  padding-top: 134px;
+  background: var(--c-navy-deep);
+  color: var(--c-white);
 }
 
-@media (min-width: 768px) {
-  .model-hero .hero__photo img,
-  .model-hero__boat {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
+.model-hero__media {
+  position: relative;
+  container-type: inline-size;
+  /* Em telas baixas a moldura estreita um pouco, para o título caber na primeira tela */
+  width: min(100% - 2 * var(--gutter), 1640px, max(1176px, 165svh));
+  aspect-ratio: 2.4;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.model-hero__photo img,
+.model-hero__boat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%;
+}
+
+/* Céu um pouco mais escuro, para o nome aparecer */
+.model-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 22, 56, 0.4) 0%, rgba(10, 22, 56, 0) 45%);
 }
 
 .model-hero__name {
-  top: 13%;
+  top: 5%;
   z-index: auto;
   animation: none;
-  font-size: min(21cqw, 44vh);
+  font-size: 21cqw;
+}
+
+.model-hero__titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: clamp(24px, 3vw, 40px);
 }
 
 .model-hero__title {
@@ -32,25 +60,22 @@
   text-transform: uppercase;
 }
 
-/* Topo menos escuro que o da home, para o nome aparecer */
-@media (min-width: 768px) {
-  .model-hero .hero__shade {
-    background: linear-gradient(180deg, rgba(10, 22, 56, 0.42) 0%, rgba(10, 22, 56, 0) 20%, rgba(10, 22, 56, 0) 55%, rgba(10, 22, 56, 0.82) 100%);
-  }
+.model-hero__text {
+  color: #e2e8f0;
+  font-size: clamp(16px, 1.6vw, 18px);
 }
 
-.model-hero .hero__content {
-  padding-bottom: 56px;
+/* Os números continuam o fundo do banner */
+.model-hero + main > .highlights {
+  padding-top: clamp(28px, 3vw, 40px);
+  background: var(--c-navy-deep);
 }
 
-.model-hero .hero__text {
-  margin-top: 6px;
-}
-
-/* Tablet em pé: banner mais baixo, para a lancha não ser cortada */
-@media (min-width: 768px) and (orientation: portrait) {
-  .model-hero {
-    min-height: 76vw;
+@media (prefers-reduced-motion: no-preference) {
+  .model-hero__name,
+  .model-hero__titles > * {
+    animation: sy-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-timeline: auto;
   }
 }
 
@@ -404,6 +429,34 @@ html:not(.js) .plans__nav {
 
 /* ---------- Celular ---------- */
 @media (max-width: 767px) {
+  /* Foto de ponta a ponta no topo, que se dissolve no azul atrás do título */
+  .model-hero {
+    padding-top: 0;
+  }
+
+  .model-hero__media {
+    width: 100%;
+    height: clamp(360px, 56svh, 520px);
+    aspect-ratio: auto;
+  }
+
+  .model-hero__photo img {
+    object-position: 50% 40%;
+  }
+
+  .model-hero__photo::after {
+    background:
+      linear-gradient(180deg, rgba(10, 22, 56, 0.6) 0%, rgba(10, 22, 56, 0) 26%),
+      linear-gradient(0deg, var(--c-navy-deep) 2%, rgba(10, 22, 56, 0.8) 14%, rgba(10, 22, 56, 0) 42%);
+  }
+
+  .model-hero__titles {
+    position: relative;
+    display: block;
+    margin-top: -56px;
+    padding-top: 0;
+  }
+
   .model-hero__boat {
     display: none;
   }
@@ -424,7 +477,7 @@ html:not(.js) .plans__nav {
     line-height: 0.8;
   }
 
-  .model-hero .hero__text {
+  .model-hero__text {
     margin-top: 16px;
   }
 
