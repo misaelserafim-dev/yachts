@@ -20,7 +20,7 @@ HTML, CSS e JavaScript puros, sem build e sem dependências, pronto para o Cloud
 │       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva) e recortes sem fundo (-recorte-)
 │       ├── flags/          Bandeiras dos idiomas (SVG)
 │       ├── icons/          Favicon
-│       └── logo/           Logo oficial em PNG/WebP, branca (cabeçalho) e azul (rodapé)
+│       └── logo/           Logo oficial em PNG/WebP, branca (cabeçalho e rodapé) e azul
 ├── _headers                Cabeçalhos de segurança e cache do Cloudflare
 ├── robots.txt
 ├── sitemap.xml
