@@ -81,7 +81,7 @@ Os arquivos listados no `.assetsignore` não vão para o site.
 
 ## O que falta trocar antes de ir ao ar
 
-- **Vídeo e foto do 26M**: ainda vêm direto do Wix da Schaefer (`video.wixstatic.com` e `static.wixstatic.com`). Pedir os arquivos originais e colocar em `assets/video` e `assets/img/barcos`.
+- **Vídeo, foto do 26M e foto da V33 Patrol** (card Barcos Especiais): ainda vêm direto do Wix da Schaefer (`video.wixstatic.com` e `static.wixstatic.com`). Pedir os arquivos originais e colocar em `assets/video` e `assets/img/barcos`.
 - **Nomes das fotos da galeria**: os textos alternativos descrevem a foto, sem o modelo. Quando a Schaefer confirmar qual barco é cada foto, vale pôr o nome do modelo no `alt`.
 - **Recortes dos barcos**: a vitrine foi pensada com PNG sem fundo. Com o PNG, é só remover a classe `showcase__boat--photo` do `<figure>`.
 - **Fotos do estaleiro**: a seção usa fotos de lanchas navegando; trocar por fotos da fábrica quando chegarem.

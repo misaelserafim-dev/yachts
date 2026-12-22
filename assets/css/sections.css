@@ -939,6 +939,11 @@ body > footer {
   object-fit: cover;
 }
 
+/* Na foto da V33 Patrol a lancha fica à direita: o corte acompanha */
+#defesa .tile__media img {
+  object-position: 82% 50%;
+}
+
 .tile__media::after {
   content: "";
   position: absolute;
