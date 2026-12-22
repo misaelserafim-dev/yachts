@@ -213,9 +213,10 @@
       var vh = window.innerHeight;
 
       if (heroTitles) {
-        var p = Math.min(window.scrollY / (vh * 0.22), 1);
-        heroTitles.style.transform = "translateY(" + p * -60 + "px)";
-        heroTitles.style.opacity = String(1 - p);
+        // Mesmos valores do @keyframes sy-hero
+        var p = Math.min(window.scrollY / vh, 1);
+        heroTitles.style.transform = "translateY(" + p * -94 + "vh)";
+        heroTitles.style.opacity = String(1 - Math.min(Math.max((p - 0.55) / 0.3, 0), 1));
         heroTitles.style.visibility = p >= 1 ? "hidden" : "";
       }
 

@@ -367,7 +367,7 @@ body > footer {
 }
 
 .craft__photo--main {
-  aspect-ratio: 5 / 6;
+  aspect-ratio: 5 / 7;
 }
 
 .craft__photo--main img {
@@ -1536,7 +1536,7 @@ body > footer {
     .hero__titles {
       animation: sy-hero linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 22vh;
+      animation-range: 0 100vh;
     }
 
     .hero__media {
@@ -1607,12 +1607,21 @@ body > footer {
   }
 }
 
+/* O texto do banner sobe com a rolagem, um pouco mais devagar que a página,
+   e só some perto do topo. A faixa de números vem logo atrás, sem encostar. */
 @keyframes sy-hero {
-  from {
+  0% {
     transform: translateY(0);
+    opacity: 1;
   }
-  to {
-    transform: translateY(-60px);
+  55% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-94vh);
     opacity: 0;
     visibility: hidden;
   }
