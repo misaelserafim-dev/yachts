@@ -39,10 +39,10 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/components.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/sections.css?v=f22deb9">
-  <link rel="stylesheet" href="/assets/css/modelo.css?v=30f353a">
+  <link rel="stylesheet" href="/assets/css/modelo.css?v=5a4d483">
 
   <script src="/assets/js/main.js?v=banner3" defer></script>
-  <script src="/assets/js/modelo.js?v=30f353a" defer></script>
+  <script src="/assets/js/modelo.js?v=5a4d483" defer></script>
 
   <!-- Dados estruturados -->
   <script type="application/ld+json">
@@ -217,22 +217,39 @@
     </section>
 
     <!-- ================= TECNOLOGIA E DESEMPENHO ================= -->
-    <section class="power" aria-label="Tecnologia e desempenho">
-      <picture class="power__media">
-            <source type="image/avif" srcset="https://static.wixstatic.com/media/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg/v1/fill/w_900%2Ch_506%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg 900w, https://static.wixstatic.com/media/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg/v1/fill/w_1500%2Ch_843%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg 1500w, https://static.wixstatic.com/media/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg/v1/fill/w_2200%2Ch_1236%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg 2200w" sizes="100vw">
-            <img src="https://static.wixstatic.com/media/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg/v1/fill/w_2200%2Ch_1236%2Cal_c%2Cq_85/96e999_1144b5c670494867b24dc0f522392d16~mv2.jpg" width="2200" height="1236" loading="lazy" decoding="async" alt="Schaefer 26M de casco escuro navegando ao entardecer">
-          </picture>
-      <div class="wrap power__grid">
-        <article>
-          <h2 class="title title--light">Tecnologia</h2>
+    <section class="power" aria-labelledby="tecnologia-title">
+      <div class="power__frame">
+        <picture class="power__media">
+          <source type="image/avif" srcset="https://static.wixstatic.com/media/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg/v1/fill/w_900%2Ch_506%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg 900w, https://static.wixstatic.com/media/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg/v1/fill/w_1500%2Ch_843%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg 1500w, https://static.wixstatic.com/media/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg/v1/fill/w_2200%2Ch_1236%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg 2200w" sizes="(max-width: 767px) 150vw, 100vw">
+          <img src="https://static.wixstatic.com/media/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg/v1/fill/w_2200%2Ch_1236%2Cal_c%2Cq_85/96e999_c2ad50205aad4a14a66542ebf6d616ae~mv2.jpg" width="2200" height="1236" loading="lazy" decoding="async" alt="Schaefer 26M branca vista do alto, de lado, em mar calmo">
+        </picture>
+        <h2 class="power__title" id="tecnologia-title">Tecnologia <br>e desempenho</h2>
+        <div class="power__intro">
           <p>Um barco pensado para o presente e o futuro. Ecológico desde sua construção até sua operação.</p>
-          <p>Construído em composite, com casaria, flybridge e hard top em carbono, garante um casco mais leve e com centro de gravidade mais baixo. Isso proporciona uma navegação mais estável e segura, além de ser uma solução ambientalmente mais sustentável.</p>
-        </article>
-        <article>
-          <h2 class="title title--light">Desempenho</h2>
-          <p>Equipada com três motores IPS 1350, a Schaefer 26M entrega desempenho excepcional navegando com ausência total de vibrações e ruídos.</p>
-          <p class="power__stat"><strong>20% a 25%</strong> <span>de economia de combustível em relação aos sistemas tradicionais de propulsão</span></p>
-        </article>
+          <a class="btn btn--light btn--icon" href="#especificacoes">Ver especificações <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+        <div class="power__card">
+          <details class="power__item" name="tecnologia">
+            <summary>Casco mais leve <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></summary>
+            <p>Construído em composite, com casaria, flybridge e hard top em carbono, garante um casco mais leve e com centro de gravidade mais baixo.</p>
+          </details>
+          <details class="power__item" name="tecnologia">
+            <summary>Navegação estável e segura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></summary>
+            <p>O peso menor e mais baixo proporciona uma navegação mais estável e segura, além de ser uma solução ambientalmente mais sustentável.</p>
+          </details>
+          <details class="power__item" name="tecnologia">
+            <summary>Três motores IPS 1350 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></summary>
+            <p>Desempenho excepcional com três motores IPS 1350.</p>
+          </details>
+          <details class="power__item" name="tecnologia">
+            <summary>Sem vibrações e ruídos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></summary>
+            <p>A Schaefer 26M navega com ausência total de vibrações e ruídos.</p>
+          </details>
+          <details class="power__item" name="tecnologia">
+            <summary>20% a 25% de economia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></summary>
+            <p>É a economia de combustível em relação aos sistemas tradicionais de propulsão.</p>
+          </details>
+        </div>
       </div>
     </section>
 

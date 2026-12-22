@@ -209,22 +209,27 @@
   margin-top: 12px;
 }
 
-/* ---------- Tecnologia e desempenho ---------- */
-main > .power {
-  display: flex;
-  align-items: flex-end;
-  min-height: min(860px, 100vh);
-  padding-block: clamp(200px, 26vw, 380px) clamp(48px, 6vw, 80px);
+/* ---------- Tecnologia e desempenho: foto em moldura, título em cima,
+   texto embaixo à esquerda e card de tópicos embaixo à direita ---------- */
+.power__frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  grid-template-rows: 1fr auto;
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: end;
+  width: min(100% - 2 * var(--gutter), 1640px);
+  min-height: clamp(620px, 52vw, 920px);
+  margin-inline: auto;
+  padding: clamp(28px, 3.6vw, 60px);
   overflow: hidden;
-  background: var(--c-schaefer);
-  color: #e2e8f0;
+  background: var(--c-navy-deep);
+  color: var(--c-white);
 }
 
-.power__media::after {
-  content: "";
+.power__media {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(3, 18, 29, 0.1) 0%, rgba(3, 18, 29, 0.35) 35%, rgba(3, 18, 29, 0.9) 72%, rgba(3, 18, 29, 0.96) 100%);
 }
 
 .power__media img {
@@ -233,44 +238,114 @@ main > .power {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0;
 }
 
-.power__grid {
+/* Escurece só os cantos onde há texto */
+.power__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 22, 56, 0.55) 0%, rgba(10, 22, 56, 0) 34%),
+    linear-gradient(0deg, rgba(10, 22, 56, 0.72) 0%, rgba(10, 22, 56, 0) 36%);
+}
+
+.power__title,
+.power__intro,
+.power__card {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px clamp(32px, 6vw, 96px);
 }
 
-.power .title {
-  font-size: clamp(30px, 3.6vw, 44px);
-  margin-bottom: 16px;
-}
-
-.power p + p {
-  margin-top: 12px;
-}
-
-.power .power__stat {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 20px;
-  align-items: center;
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.power__stat strong {
-  font: 600 clamp(38px, 4vw, 54px) / 0.9 var(--f-title);
+.power__title {
+  grid-column: 1 / -1;
+  align-self: start;
+  font: 500 clamp(34px, 3.8vw, 60px) / 1.06 var(--f-title);
   color: var(--c-white);
-  white-space: nowrap;
 }
 
-.power__stat span {
-  font-size: 14px;
-  line-height: 1.45;
+.power__intro {
+  max-width: 400px;
+}
+
+.power__intro p {
+  margin-bottom: 24px;
+}
+
+.power__card {
+  padding: 8px 24px;
+  border-radius: 8px;
+  background: var(--c-white);
+  color: var(--c-text);
+}
+
+.power__item + .power__item {
+  border-top: 1px solid var(--c-line);
+}
+
+.power__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 17px;
+  font: 500 16px/1.3 var(--f-body);
+  color: var(--c-ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.power__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.power__item summary:hover {
+  color: var(--c-blue);
+}
+
+.power__item svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: rotate 0.3s ease;
+}
+
+.power__item[open] svg {
+  rotate: 90deg;
+}
+
+.power__item p {
+  padding: 0 36px 18px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Abre e fecha com altura animada, onde o navegador suporta */
+@media (prefers-reduced-motion: no-preference) {
+  .power__item {
+    interpolate-size: allow-keywords;
+  }
+
+  .power__item::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+
+  .power__item[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (max-width: 1099px) {
+  .power__frame {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    min-height: 700px;
+  }
+
+  .power__item summary {
+    padding-block: 13px;
+    font-size: 15px;
+  }
 }
 
 /* ---------- Fotos ---------- */
@@ -520,25 +595,41 @@ html:not(.js) .plans__nav {
     line-height: 0.8;
   }
 
-  main > .power {
-    padding-top: 300px;
+  /* No celular a foto fica entre o título e o texto, sem nada por cima da lancha */
+  .power__frame {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    width: 100%;
+    min-height: 0;
+    padding: 56px var(--gutter);
   }
 
-  .power__media img,
-  .power__media::after {
-    bottom: auto;
-    height: 380px;
+  .power__title {
+    order: -1;
+  }
+
+  .power__media {
+    position: static;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .power__media img {
+    position: static;
+    display: block;
+    height: 270px;
+    object-position: 50% 50%;
   }
 
   .power__media::after {
-    background: linear-gradient(180deg, rgba(3, 18, 29, 0) 45%, var(--c-schaefer) 98%);
+    display: none;
   }
 
   .model-intro__grid,
   .aboard__split,
   .aboard__row,
   .aboard__pair,
-  .power__grid,
   .ficha {
     grid-template-columns: minmax(0, 1fr);
   }
