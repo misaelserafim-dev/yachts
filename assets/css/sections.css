@@ -906,7 +906,7 @@ body > footer {
   margin: 0 auto calc(-1 * var(--avanco));
   padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px);
   border-radius: 8px;
-  background: var(--c-navy);
+  background: var(--c-graphite);
   box-shadow: 0 24px 60px rgba(10, 22, 56, 0.35);
 }
 
@@ -922,9 +922,9 @@ body > footer {
   color: var(--c-soft);
 }
 
-.contact__text .lead {
-  margin-top: 10px;
-  color: var(--c-soft);
+/* Título na espessura mais fina da Rajdhani */
+.contact__text .title {
+  font-weight: 300;
 }
 
 .contact__actions {
@@ -1687,5 +1687,16 @@ body > footer {
   .contact__actions .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  /* Texto no centro e bolinha da seta na ponta */
+  .contact__actions .btn--icon {
+    position: relative;
+    padding-inline: 20px;
+  }
+
+  .contact__actions .btn__dot {
+    position: absolute;
+    right: 6px;
   }
 }
