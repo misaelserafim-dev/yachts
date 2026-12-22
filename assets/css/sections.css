@@ -510,7 +510,7 @@ body > footer {
 .model-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 7px;
   padding: 0 16px;
 }
 
@@ -643,7 +643,7 @@ body > footer {
   .model-grid {
     grid-template-columns: 1fr;
     padding: 0 8px;
-    gap: 8px;
+    gap: 7px;
   }
 
   .model-card__foot {
