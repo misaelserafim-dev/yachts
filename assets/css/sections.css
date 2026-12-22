@@ -113,6 +113,15 @@ body > footer {
   z-index: 1;
 }
 
+/* O card de contato passa por cima do rodapé */
+main {
+  z-index: 2;
+}
+
+body {
+  --avanco: clamp(90px, 10vw, 140px);
+}
+
 main > :not(.highlights),
 body > footer {
   position: relative;
@@ -881,8 +890,10 @@ body > footer {
 }
 
 /* ---------- Chamada de contato ---------- */
+/* Card no container que avança sobre a foto do rodapé (--avanco) */
 .contact {
-  padding: 32px 16px 16px;
+  display: flow-root; /* segura a margem negativa do card */
+  padding: 32px var(--gutter) 0;
 }
 
 .contact__box {
@@ -891,8 +902,12 @@ body > footer {
   align-items: center;
   justify-content: space-between;
   gap: 28px;
+  max-width: calc(var(--wrap) - 2 * var(--gutter));
+  margin: 0 auto calc(-1 * var(--avanco));
   padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px);
+  border-radius: 8px;
   background: var(--c-navy);
+  box-shadow: 0 24px 60px rgba(10, 22, 56, 0.35);
 }
 
 .contact__text {
@@ -937,7 +952,7 @@ body > footer {
 
 .footer-hero {
   position: relative;
-  height: clamp(860px, 78vw, 1280px);
+  height: calc(clamp(860px, 78vw, 1280px) + var(--avanco) * 0.8);
   padding-bottom: clamp(90px, 10vw, 150px);
   overflow: hidden;
   overflow: clip; /* hidden travaria o sticky do texto */
@@ -980,12 +995,12 @@ body > footer {
 /* Gruda na tela e desce pela foto até perto da grade */
 .footer-hero__content {
   position: sticky;
-  top: clamp(56px, 14vh, 150px);
+  top: calc(clamp(56px, 14vh, 150px) - var(--avanco));
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(56px, 6vw, 96px) var(--gutter) 0;
+  padding: calc(var(--avanco) + clamp(44px, 4vw, 64px)) var(--gutter) 0;
   text-align: center;
 }
 
@@ -1269,7 +1284,7 @@ body > footer {
 @media (max-width: 767px) {
   /* A foto fica embaixo do texto, com a lancha inteira */
   .footer-hero {
-    height: 670px;
+    height: calc(670px + var(--avanco));
   }
 
   .footer-hero__media {
@@ -1665,7 +1680,7 @@ body > footer {
   }
 
   .contact {
-    padding: 16px 8px 8px;
+    padding-top: 16px;
   }
 
   .contact__actions,

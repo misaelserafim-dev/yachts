@@ -88,6 +88,7 @@
 }
 
 .btn--whats {
+  gap: 0;
   background: var(--c-whats);
   color: var(--c-white);
 }

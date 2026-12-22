@@ -59,7 +59,7 @@ Os arquivos listados no `.assetsignore` não vão para o site.
 
 ## Regras de design
 
-- Nada arredondado, só os botões (pílula e círculo). O raio fica em `--r-btn` no `base.css`.
+- Nada arredondado, só os botões (pílula e círculo) e o card de contato (8px). O raio fica em `--r-btn` no `base.css`.
 - Fontes: DM Sans (texto), Rajdhani (títulos), Great Vibes (frase manuscrita).
 - Cores em variáveis no topo do `base.css`.
 
