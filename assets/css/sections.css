@@ -321,9 +321,10 @@ body > footer {
 }
 
 @media (max-width: 767px) {
+  /* Título + card comprido acima deles; em telas baixas, mostra os cards */
   #seminovos,
   #defesa {
-    scroll-margin-top: 104px;
+    scroll-margin-top: min(210px + 68.75vw, 100vh - 250px);
   }
 }
 
@@ -2001,19 +2002,53 @@ body > footer {
     min-height: 0;
   }
 
+  /* Sem parallax nos títulos: no celular eles encostavam no botão abaixo */
+  .js-parallax-title {
+    animation: none;
+  }
+
+  /* Um card comprido e dois lado a lado, quase de ponta a ponta */
   .tiles {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
+    gap: 7px;
     min-height: 0;
+    margin-inline: calc(8px - var(--gutter));
   }
 
   .tile--big {
     grid-row: auto;
-    min-height: 460px;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 11;
   }
 
   .tile--small {
-    min-height: 300px;
+    aspect-ratio: 9 / 10;
+  }
+
+  .tile__body {
+    padding: 20px;
+  }
+
+  .tile--small .tile__body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .tile--small .tile__title {
+    font-size: 22px;
+  }
+
+  .tile--small .card-link {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .tile--small .card-link__arrow {
+    width: 22px;
+    height: 15px;
   }
 
   .showcase {
