@@ -182,14 +182,6 @@ button {
     var(--g) var(--g), var(--n) var(--n), var(--g) var(--n), var(--n) var(--g);
 }
 
-/* A letra da marca é larga: no celular o título diminui para não quebrar demais */
-@media (max-width: 560px) {
-  .js-parallax-title {
-    font-size: 29px;
-    line-height: 1.1;
-  }
-}
-
 .lead {
   font-size: 16px;
   line-height: 1.65;
