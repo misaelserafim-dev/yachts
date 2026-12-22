@@ -230,6 +230,40 @@ body > footer {
   padding-block: var(--space-section);
 }
 
+/* Links do menu: onde a página para. Desconta o cabeçalho fixo (98px no
+   computador, 84px no celular) para o título nunca ficar cortado. */
+#estaleiro,
+#novidades {
+  scroll-margin-top: calc(146px - var(--space-section));
+}
+
+#modelos {
+  scroll-margin-top: 156px;
+}
+
+#contato {
+  scroll-margin-top: 86px;
+}
+
+/* Seminovos e Barcos Especiais ficam no meio da seção: para no título dela.
+   O min() garante que o card inteiro apareça em telas baixas. */
+@media (min-width: 768px) {
+  #seminovos {
+    scroll-margin-top: 236px;
+  }
+
+  #defesa {
+    scroll-margin-top: min(574px, 100vh - 346px);
+  }
+}
+
+@media (max-width: 767px) {
+  #seminovos,
+  #defesa {
+    scroll-margin-top: 104px;
+  }
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
