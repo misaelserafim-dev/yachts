@@ -938,7 +938,20 @@ body > footer {
 .footer-hero {
   position: relative;
   height: clamp(860px, 78vw, 1280px);
+  padding-bottom: clamp(90px, 10vw, 150px);
   overflow: hidden;
+  overflow: clip; /* hidden travaria o sticky do texto */
+  view-timeline: --rodape block;
+}
+
+/* Escurece a foto conforme o texto desce por cima da lancha */
+.footer-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-navy-deep);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .footer-hero__media,
@@ -964,14 +977,46 @@ body > footer {
     linear-gradient(0deg, var(--c-navy-deep) 3%, rgba(10, 22, 56, 0.75) 14%, rgba(10, 22, 56, 0) 34%);
 }
 
+/* Gruda na tela e desce pela foto até perto da grade */
 .footer-hero__content {
-  position: relative;
+  position: sticky;
+  top: clamp(56px, 14vh, 150px);
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: clamp(56px, 6vw, 96px) var(--gutter) 0;
   text-align: center;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-hero::after {
+      animation: sy-rodape-dim linear both;
+      animation-timeline: --rodape;
+      animation-range: exit-crossing -6% exit-crossing 16%;
+    }
+  }
+}
+
+@keyframes sy-rodape-dim {
+  to {
+    opacity: 0.66;
+  }
+}
+
+/* Sem animação por rolagem: sombra fixa atrás do texto */
+@supports not (animation-timeline: view()) {
+  .footer-hero__content {
+    background: radial-gradient(closest-side, rgba(10, 22, 56, 0.75), rgba(10, 22, 56, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-hero__content {
+    position: relative;
+    top: 0;
+  }
 }
 
 .footer-hero__title {
