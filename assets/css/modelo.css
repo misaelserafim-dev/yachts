@@ -16,6 +16,13 @@
   background: var(--c-navy-deep);
 }
 
+/* Foto e lancha andam juntas: a foto tem a mesma lancha por baixo do recorte */
+.model-hero__scene {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 60%;
+}
+
 .model-hero__photo img,
 .model-hero__boat {
   position: absolute;
@@ -33,7 +40,7 @@
   inset: 0;
   background:
     linear-gradient(180deg, rgba(10, 22, 56, 0.42) 0%, rgba(10, 22, 56, 0) 22%),
-    linear-gradient(0deg, var(--c-navy-deep) 0%, rgba(10, 22, 56, 0) 24%);
+    linear-gradient(0deg, var(--c-navy-deep) 0%, rgba(10, 22, 56, 0.78) 9%, rgba(10, 22, 56, 0) 26%);
   pointer-events: none;
 }
 
@@ -67,11 +74,26 @@
   text-transform: uppercase;
 }
 
-/* Parallax do nome: usa translate, e a entrada usa transform, para somarem.
-   Sem animation-timeline, o modelo.js faz o mesmo movimento. */
+/* Parallax: a lancha sobe mais devagar que a página, o nome gigante mais devagar
+   ainda, e o título e os números passam por cima dela.
+   As camadas usam translate, e as entradas usam transform, para somarem.
+   Sem animation-timeline, o modelo.js move a lancha e o nome. */
+@keyframes sy-model-scene {
+  to {
+    translate: 0 30vh;
+    scale: 1.08;
+  }
+}
+
 @keyframes sy-model-name {
   to {
-    translate: -50% 34vh;
+    translate: -50% 26vh;
+  }
+}
+
+@keyframes sy-model-number {
+  from {
+    translate: 0 var(--rise);
   }
 }
 
@@ -83,10 +105,28 @@
   }
 
   @supports (animation-timeline: scroll()) {
+    .model-hero__scene {
+      animation: sy-model-scene linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
     .model-hero__name {
       animation: sy-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both, sy-model-name linear both;
       animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 90vh;
+      animation-range: normal, 0 100vh;
+    }
+
+    /* Os números sobem um depois do outro, junto com a rolagem */
+    .model-hero + main .highlights__list {
+      view-timeline: --numeros;
+    }
+
+    .model-hero + main .highlights__item > * {
+      --rise: calc(70px + var(--i, 0) * 34px);
+      animation: sy-model-number ease-out both;
+      animation-timeline: --numeros;
+      animation-range: entry 0% cover 42%;
     }
   }
 }
@@ -448,6 +488,11 @@ html:not(.js) .plans__nav {
 
   .model-hero__photo img {
     object-position: 50% 40%;
+  }
+
+  /* Subida menor, para os números não cruzarem as linhas do quadro */
+  .model-hero + main .highlights__item > * {
+    --rise: calc(16px + var(--i, 0) * 6px);
   }
 
   .model-hero__titles {

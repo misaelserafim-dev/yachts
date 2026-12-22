@@ -39,10 +39,10 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/components.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/sections.css?v=f22deb9">
-  <link rel="stylesheet" href="/assets/css/modelo.css?v=banner4">
+  <link rel="stylesheet" href="/assets/css/modelo.css?v=banner5">
 
   <script src="/assets/js/main.js?v=banner3" defer></script>
-  <script src="/assets/js/modelo.js?v=banner3" defer></script>
+  <script src="/assets/js/modelo.js?v=banner5" defer></script>
 
   <!-- Dados estruturados -->
   <script type="application/ld+json">
@@ -119,16 +119,18 @@
   <!-- ================= BANNER: foto na altura da tela, nome gigante e a lancha recortada na frente ================= -->
   <section class="model-hero" aria-labelledby="hero-title">
     <div class="model-hero__media" aria-hidden="true">
-      <picture class="model-hero__photo">
-        <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/barcos/schaefer-26m-celular-780.webp 780w, /assets/img/barcos/schaefer-26m-celular-1200.webp 1200w" sizes="110vw" width="1200" height="1507">
-        <source type="image/webp" srcset="/assets/img/barcos/imagem-03-1600.webp">
-        <img src="/assets/img/barcos/imagem-03-1600.jpg" width="1452" height="903" fetchpriority="high" decoding="async" alt="">
-      </picture>
-      <span class="model-card__name model-hero__name">26M</span>
-      <picture>
-        <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-        <img class="model-hero__boat" src="/assets/img/barcos/imagem-03-recorte-1600.webp" width="1452" height="903" decoding="async" alt="">
-      </picture>
+      <div class="model-hero__scene">
+        <picture class="model-hero__photo">
+          <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/barcos/schaefer-26m-celular-780.webp 780w, /assets/img/barcos/schaefer-26m-celular-1200.webp 1200w" sizes="110vw" width="1200" height="1507">
+          <source type="image/webp" srcset="/assets/img/barcos/imagem-03-1600.webp">
+          <img src="/assets/img/barcos/imagem-03-1600.jpg" width="1452" height="903" fetchpriority="high" decoding="async" alt="">
+        </picture>
+        <span class="model-card__name model-hero__name">26M</span>
+        <picture>
+          <source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          <img class="model-hero__boat" src="/assets/img/barcos/imagem-03-recorte-1600.webp" width="1452" height="903" decoding="async" alt="">
+        </picture>
+      </div>
     </div>
   </section>
 

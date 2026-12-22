@@ -3,20 +3,23 @@
 (function () {
   "use strict";
 
-  /* ---------- Parallax do nome do banner, onde o CSS não faz sozinho ---------- */
+  /* ---------- Parallax do banner, onde o CSS não faz sozinho ---------- */
+  var scene = document.querySelector(".model-hero__scene");
   var heroName = document.querySelector(".model-hero__name");
   if (
-    heroName &&
+    scene && heroName &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
     !(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))
   ) {
-    // Mesmos valores do @keyframes sy-model-name
-    var moveName = function () {
-      var p = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.9), 0), 1);
-      heroName.style.translate = "-50% " + p * 34 + "vh";
+    // Mesmos valores dos @keyframes sy-model-scene e sy-model-name
+    var moveBanner = function () {
+      var p = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
+      scene.style.translate = "0 " + p * 30 + "vh";
+      scene.style.scale = String(1 + p * 0.08);
+      heroName.style.translate = "-50% " + p * 26 + "vh";
     };
-    window.addEventListener("scroll", function () { window.requestAnimationFrame(moveName); }, { passive: true });
-    moveName();
+    window.addEventListener("scroll", function () { window.requestAnimationFrame(moveBanner); }, { passive: true });
+    moveBanner();
   }
 
   /* ---------- Plantas ---------- */
