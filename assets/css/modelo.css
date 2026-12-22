@@ -566,10 +566,10 @@ html:not(.js) .plans__nav {
   margin-top: 28px;
 }
 
-/* Dentro do container: 3 cards inteiros no computador, 2 no tablet */
+/* Dentro do container: 2 cards inteiros e metade do terceiro, para mostrar que tem mais */
 .carousel--cards {
   --vao: 12px;
-  --card: calc((100% - 2 * var(--vao)) / 3);
+  --card: calc((100% - 2 * var(--vao)) / 2.5);
 }
 
 .carousel--cards .model-card__foot {
@@ -585,12 +585,6 @@ html:not(.js) .plans__nav {
 .carousel--cards .card-link {
   gap: 10px;
   font-size: 15px;
-}
-
-@media (max-width: 1099px) {
-  .carousel--cards {
-    --card: calc((100% - var(--vao)) / 2);
-  }
 }
 
 @media (max-width: 767px) {
