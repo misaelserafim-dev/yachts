@@ -1290,7 +1290,7 @@ body > footer {
   inset: 0;
   background:
     linear-gradient(180deg, rgba(3, 18, 29, 0.6) 0%, rgba(3, 18, 29, 0) 36%),
-    linear-gradient(0deg, var(--c-schaefer) 4%, rgba(3, 18, 29, 0.9) 14%, rgba(3, 18, 29, 0.68) 26%, rgba(3, 18, 29, 0.36) 42%, rgba(3, 18, 29, 0.12) 56%, rgba(3, 18, 29, 0) 68%);
+    linear-gradient(0deg, var(--c-schaefer) 4%, rgba(3, 18, 29, 0.88) 12%, rgba(3, 18, 29, 0.6) 21%, rgba(3, 18, 29, 0.3) 32%, rgba(3, 18, 29, 0.1) 44%, rgba(3, 18, 29, 0) 54%);
 }
 
 /* Gruda na tela e desce pela foto até perto da grade */
@@ -1585,12 +1585,12 @@ body > footer {
 @media (max-width: 767px) {
   /* A foto fica embaixo do texto, com a lancha inteira */
   .footer-hero {
-    height: calc(670px + var(--avanco));
+    height: calc(610px + var(--avanco));
   }
 
   .footer-hero__media {
     top: auto;
-    height: 430px;
+    height: 390px;
   }
 
   .footer-hero__media::after {
