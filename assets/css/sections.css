@@ -1123,8 +1123,7 @@ body > footer {
   display: grid;
   grid-template-columns: 1.1fr 1fr 1.5fr;
   grid-template-areas:
-    "info logo pages"
-    "info social pages"
+    "logo info pages"
     "models models phantom";
   gap: 1px;
   margin-top: -40px;
@@ -1133,13 +1132,12 @@ body > footer {
 
 /* Cada célula desenha a própria linha à direita e embaixo */
 .footer-grid__cell {
-  padding: clamp(24px, 2.6vw, 36px);
+  padding: clamp(22px, 2.2vw, 30px) clamp(24px, 2.6vw, 36px);
   box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .footer-grid__info { grid-area: info; }
 .footer-grid__logo { grid-area: logo; }
-.footer-grid__social { grid-area: social; }
 .footer-grid__pages { grid-area: pages; }
 .footer-grid__models { grid-area: models; }
 .footer-grid__phantom { grid-area: phantom; }
@@ -1150,12 +1148,6 @@ body > footer {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--c-soft);
-}
-
-.footer-grid__info {
-  display: grid;
-  align-content: start;
-  gap: 32px;
 }
 
 .footer-grid address {
@@ -1173,14 +1165,11 @@ body > footer {
   place-items: center;
 }
 
-.footer-grid__social {
-  text-align: center;
-}
-
+/* Ícones de 44px para o toque; a margem alinha o primeiro com o título */
 .footer-grid__social ul {
   display: flex;
-  justify-content: center;
-  gap: 4px;
+  gap: 2px;
+  margin: -10px 0 -10px -11px;
 }
 
 .footer-grid__social a {
@@ -1205,13 +1194,11 @@ body > footer {
   display: grid;
   grid-auto-flow: column;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 8px 24px;
 }
 
 .footer-grid__pages ul {
-  grid-template-rows: repeat(5, auto);
-  justify-content: start;
-  column-gap: clamp(32px, 5vw, 72px);
+  grid-template-rows: repeat(3, auto);
 }
 
 .footer-grid__models ul {
@@ -1219,14 +1206,15 @@ body > footer {
 }
 
 .footer-grid__phantom {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
   gap: 24px;
 }
 
 .site-footer__seal {
-  align-self: flex-end;
+  grid-area: 1 / 2 / span 2;
+  align-self: end;
   width: 62px;
   height: auto;
 }
@@ -1260,18 +1248,10 @@ body > footer {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
-      "logo social"
-      "info pages"
+      "logo info"
+      "pages pages"
       "models models"
       "phantom phantom";
-  }
-
-  .footer-grid__social {
-    align-content: center;
-  }
-
-  .footer-grid__pages ul {
-    column-gap: 28px;
   }
 
   .footer-bottom {
@@ -1309,14 +1289,18 @@ body > footer {
 
   .footer-grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "logo" "social" "info" "pages" "models" "phantom";
+    grid-template-areas: "logo" "info" "pages" "models" "phantom";
   }
 
   .footer-grid__pages ul,
   .footer-grid__models ul {
     grid-template-columns: 1fr 1fr;
     justify-content: stretch;
-    column-gap: 20px;
+    gap: 12px 20px;
+  }
+
+  .footer-grid__pages ul {
+    grid-template-rows: repeat(5, auto);
   }
 
   .footer-grid__models ul {
