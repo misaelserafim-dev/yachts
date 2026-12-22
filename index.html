@@ -43,11 +43,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Rajdhani:wght@300;500;600;700&display=swap">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="/assets/css/base.css?v=4ed21ec">
-  <link rel="stylesheet" href="/assets/css/components.css?v=4ed21ec">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=4ed21ec">
+  <link rel="stylesheet" href="/assets/css/base.css?v=31fb8ec">
+  <link rel="stylesheet" href="/assets/css/components.css?v=31fb8ec">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=31fb8ec">
 
-  <script src="/assets/js/main.js?v=4ed21ec" defer></script>
+  <script src="/assets/js/main.js?v=31fb8ec" defer></script>
 
   <!-- Dados estruturados -->
   <script type="application/ld+json">
@@ -193,30 +193,44 @@
     </section>
 
     <!-- ================= DIFERENCIAIS ================= -->
-    <section class="section" id="estaleiro" aria-labelledby="estaleiro-title">
+    <section class="section craft" id="estaleiro" aria-labelledby="estaleiro-title">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="title js-parallax-title" id="estaleiro-title">Construído para durar no mar</h2>
-          <p class="lead reveal">Maior estaleiro de iates do Brasil, com produção certificada pela NMMA, órgão de segurança em embarcações dos Estados Unidos.</p>
+        <p class="craft__eyebrow">Maior estaleiro de iates do Brasil</p>
+        <h2 class="title craft__title" id="estaleiro-title">Construído para durar no mar</h2>
+
+        <div class="craft__photos">
+          <div class="craft__photo craft__photo--side craft__photo--left">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-14-800.webp 800w, /assets/img/barcos/imagem-14-1600.webp 1600w" sizes="(max-width: 767px) 50vw, 480px">
+              <img src="/assets/img/barcos/imagem-14-1600.jpg" width="1600" height="884" loading="lazy" decoding="async" alt="Lancha Schaefer cinza com motores de popa, navegando perto da costa">
+            </picture>
+          </div>
+          <!-- As palavras aparecem duas vezes: escuras fora da foto e brancas dentro dela -->
+          <div class="craft__center">
+            <span class="craft__word craft__word--a script" aria-hidden="true">Precisão.</span>
+            <span class="craft__word craft__word--b script" aria-hidden="true">Tradição.</span>
+            <div class="craft__photo craft__photo--main">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-13-800.webp 800w, /assets/img/barcos/imagem-13-1600.webp 1600w" sizes="(max-width: 767px) 170vw, 1010px">
+              <img src="/assets/img/barcos/imagem-13-1600.jpg" width="1600" height="953" loading="lazy" decoding="async" alt="Lancha Schaefer com pessoas a bordo, navegando em mar azul">
+            </picture>
+            <span class="craft__word craft__word--a script" aria-hidden="true">Precisão.</span>
+            <span class="craft__word craft__word--b script" aria-hidden="true">Tradição.</span>
+            </div>
+          </div>
+          <div class="craft__photo craft__photo--side craft__photo--right">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/barcos/imagem-10-800.webp 800w, /assets/img/barcos/imagem-10-1600.webp 1600w" sizes="(max-width: 767px) 70vw, 640px">
+              <img src="/assets/img/barcos/imagem-10-1600.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Proa de um iate Schaefer branco e cinza cortando a água">
+            </picture>
+          </div>
         </div>
 
-        <ul class="features">
-          <li class="feature reveal">
-            <div class="feature__media ph" role="img" aria-label="Foto da laminação por infusão no estaleiro">Foto: laminação por infusão</div>
-            <h3 class="feature__title">Infusão a vácuo</h3>
-            <p>Em todas as peças, processo raro no setor que deixa o barco leve e resistente.</p>
-          </li>
-          <li class="feature reveal">
-            <div class="feature__media ph" role="img" aria-label="Foto da CNC de 5 eixos usinando um molde">Foto: CNC de 5 eixos usinando um molde</div>
-            <h3 class="feature__title">CNC de 5 eixos</h3>
-            <p>Exclusiva no mercado náutico, usina moldes de até 75 pés em um só bloco.</p>
-          </li>
-          <li class="feature reveal">
-            <div class="feature__media ph" role="img" aria-label="Foto de interior com acabamento à mão">Foto: interior com acabamento à mão</div>
-            <h3 class="feature__title">Feito à mão</h3>
-            <p>Marcenaria e estofaria próprias e o design do fundador Marcio Schaefer.</p>
-          </li>
-        </ul>
+        <p class="craft__text">Infusão a vácuo em todas as peças, CNC de 5 eixos e acabamento feito à mão, com produção certificada pela NMMA, órgão de segurança em embarcações dos Estados Unidos.</p>
+        <div class="craft__actions">
+          <a class="btn btn--dark btn--icon" href="/o-estaleiro/">Conhecer o estaleiro <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn btn--outline" href="#modelos">Ver os barcos</a>
+        </div>
       </div>
     </section>
 
