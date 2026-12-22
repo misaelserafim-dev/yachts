@@ -366,7 +366,7 @@
 
 .shots__media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -380,6 +380,58 @@
 /* São muitas fotos: sem um traço para cada uma no celular */
 .carousel.shots.is-ready .carousel__dots {
   display: none;
+}
+
+/* Largura toda: duas fotos inteiras no centro e um pedaço das vizinhas.
+   O vão é margem, e não gap, para o loop do Embla ficar certo na emenda. */
+.shots-section {
+  overflow-x: clip;
+}
+
+.carousel--full {
+  --vao: clamp(8px, 1.2vw, 24px);
+  --card: 38vw;
+  position: relative;
+}
+
+.carousel--full .carousel__viewport > ul {
+  gap: 0;
+}
+
+.carousel--full .carousel__viewport > ul > li {
+  margin-inline-end: var(--vao);
+}
+
+.carousel--full .carousel-nav__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  translate: -50% -50%;
+  border-color: transparent;
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: 0 6px 24px rgba(10, 22, 56, 0.22);
+}
+
+.carousel--full .carousel-nav__btn:hover {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.carousel--full [data-carousel-prev] {
+  left: calc(50% - var(--card) - var(--vao));
+}
+
+.carousel--full [data-carousel-next] {
+  left: calc(50% + var(--card) + var(--vao));
+}
+
+@media (max-width: 767px) {
+  .carousel--full {
+    --card: 84vw;
+  }
 }
 
 /* ---------- Plantas (as imagens têm fundo branco) ---------- */
@@ -499,6 +551,68 @@ html:not(.js) .plans__nav {
 /* ---------- Outros barcos ---------- */
 .others {
   padding-bottom: clamp(32px, 5vw, 64px);
+  overflow-x: clip;
+}
+
+.others__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.others__all {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.carousel--cards {
+  --vao: 7px;
+  --card: calc((100% - 3 * var(--vao)) / 3.4);
+}
+
+/* A margem lateral fica na lista e no último card, que é onde o Embla a considera */
+.carousel--cards .others__list {
+  padding-left: 16px;
+}
+
+.carousel--cards .others__list > li:last-child {
+  margin-right: 16px;
+}
+
+.carousel--cards .model-card__foot {
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+}
+
+.carousel--cards .model-card__title {
+  font-size: clamp(17px, 1.25vw, 24px);
+}
+
+.carousel--cards .card-link {
+  gap: 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 1099px) {
+  .carousel--cards {
+    --card: calc((100% - 2 * var(--vao)) / 2.3);
+  }
+}
+
+@media (max-width: 767px) {
+  .carousel--cards {
+    --card: 84%;
+  }
+
+  .carousel--cards .others__list {
+    padding-left: 8px;
+  }
+
+  .carousel--cards .carousel__dots {
+    padding-inline: 8px;
+  }
 }
 
 /* ---------- Foto ampliada ---------- */

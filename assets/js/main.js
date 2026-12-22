@@ -418,7 +418,8 @@
   /* ---------- Carrossel ----------
      Para usar em outra lista: [data-carousel] > [data-carousel-viewport] > ul > li,
      com um [data-carousel-dots] vazio ao lado (celular). Setas opcionais na mesma
-     seção: [data-carousel-prev] e [data-carousel-next]. A biblioteca só é
+     seção: [data-carousel-prev] e [data-carousel-next]. Opcionais no [data-carousel]:
+     data-center (centraliza os itens visíveis) e data-loop (volta ao começo). A biblioteca só é
      baixada quando o primeiro carrossel chega perto da tela. */
   var EMBLA_SRC = "/assets/js/vendor/embla-carousel-8.6.0.umd.js";
   var emblaPromise = null;
@@ -444,8 +445,16 @@
     viewport.scrollLeft = 0;
     root.classList.add("is-ready");
 
+    // data-center: centraliza o grupo de itens que cabem inteiros na tela
+    function centerVisible(viewSize, itemSize) {
+      var gap = parseFloat(window.getComputedStyle(viewport.querySelector("li")).marginInlineEnd) || 0;
+      var count = Math.max(1, Math.floor((viewSize + gap) / (itemSize + gap)));
+      return (viewSize - count * itemSize - (count - 1) * gap) / 2;
+    }
+
     var embla = EmblaCarousel(viewport, {
-      align: "start",
+      align: root.hasAttribute("data-center") ? centerVisible : "start",
+      loop: root.hasAttribute("data-loop"),
       duration: reduceMotion.matches ? 0 : 25
     });
 
