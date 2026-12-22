@@ -1536,7 +1536,7 @@ body > footer {
     .hero__titles {
       animation: sy-hero linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 55vh;
+      animation-range: 0 78vh;
     }
 
     .hero__media {
@@ -1607,7 +1607,7 @@ body > footer {
   }
 }
 
-/* O texto do banner sobe mais rápido que a página (80vh em 55vh de rolagem)
+/* O texto do banner sobe mais rápido que a página (86vh em 78vh de rolagem)
    e vai sumindo desde o começo */
 @keyframes sy-hero {
   0% {
@@ -1621,7 +1621,7 @@ body > footer {
     opacity: 0;
   }
   100% {
-    transform: translateY(-80vh);
+    transform: translateY(-86vh);
     opacity: 0;
     visibility: hidden;
   }

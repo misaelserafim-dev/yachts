@@ -214,8 +214,8 @@
 
       if (heroTitles) {
         // Mesmos valores do @keyframes sy-hero
-        var p = Math.min(window.scrollY / (vh * 0.55), 1);
-        heroTitles.style.transform = "translateY(" + p * -80 + "vh)";
+        var p = Math.min(window.scrollY / (vh * 0.78), 1);
+        heroTitles.style.transform = "translateY(" + p * -86 + "vh)";
         heroTitles.style.opacity = String(1 - Math.min(Math.max((p - 0.08) / 0.72, 0), 1));
         heroTitles.style.visibility = p >= 1 ? "hidden" : "";
       }
