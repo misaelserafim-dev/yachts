@@ -5,7 +5,7 @@
 
 /* ---------- Banner: foto de ponta a ponta, na altura da tela.
    O nome fica entre a foto e o recorte da lancha e desce atrás dela ao rolar.
-   O título abre o quadro dos números, logo abaixo. ---------- */
+   O título fica na base da foto, encostado nos números que entram ao rolar. ---------- */
 .model-hero__media {
   position: relative;
   container-type: inline-size;
@@ -44,31 +44,27 @@
   font-size: min(21cqw, 44vh);
 }
 
-/* Quadro: linha, título e frase, linha, números */
+/* O título pertence à faixa dos números, mas aparece sobre a base da foto */
 .model-hero + main > .highlights {
-  padding-top: clamp(24px, 3vw, 40px);
+  padding-top: 0;
   background: var(--c-navy-deep);
 }
 
+.model-hero + main > .highlights > .wrap {
+  position: relative;
+}
+
 .model-hero__titles {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 32px;
-  padding-block: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  position: absolute;
+  bottom: 100%;
+  left: var(--gutter);
+  padding-bottom: 32px;
 }
 
 .model-hero__title {
   font: 700 clamp(30px, 3.4vw, 48px) / 1 var(--f-title);
   color: var(--c-white);
   text-transform: uppercase;
-}
-
-.model-hero__text {
-  color: #e2e8f0;
-  font-size: clamp(16px, 1.6vw, 18px);
 }
 
 /* Parallax do nome: usa translate, e a entrada usa transform, para somarem.
@@ -80,7 +76,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .model-hero__name {
+  .model-hero__name,
+  .model-hero__title {
     animation: sy-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-timeline: auto;
   }
@@ -453,14 +450,9 @@ html:not(.js) .plans__nav {
     object-position: 50% 40%;
   }
 
-  .model-hero + main > .highlights {
-    padding-top: 0;
-  }
-
   .model-hero__titles {
-    display: block;
+    position: static;
     padding-block: 8px 28px;
-    border-top: 0;
   }
 
   .model-hero__boat {
@@ -481,10 +473,6 @@ html:not(.js) .plans__nav {
     margin-top: 10px;
     font-size: 112px;
     line-height: 0.8;
-  }
-
-  .model-hero__text {
-    margin-top: 16px;
   }
 
   main > .power {
