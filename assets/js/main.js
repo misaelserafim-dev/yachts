@@ -356,6 +356,46 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
+  /* ---------- Faixa de números: linhas se desenham e números contam ---------- */
+  function initNumbers() {
+    var list = document.querySelector("[data-numeros]");
+    if (!list) return;
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      list.classList.add("is-visible");
+      return;
+    }
+
+    var items = [];
+    list.querySelectorAll("strong").forEach(function (el, i) {
+      var match = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+      if (match) items.push({ el: el, full: el.textContent, before: match[1], end: Number(match[2]), after: match[3], delay: 250 + i * 150 });
+    });
+
+    function count() {
+      var start = performance.now();
+      (function frame(now) {
+        var running = false;
+        items.forEach(function (item) {
+          var t = Math.min(Math.max((now - start - item.delay) / 1500, 0), 1);
+          if (t < 1) running = true;
+          item.el.textContent = t === 1 ? item.full : item.before + Math.round(item.end * (1 - Math.pow(1 - t, 3))) + item.after;
+        });
+        if (running) window.requestAnimationFrame(frame);
+      })(start);
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        list.classList.add("is-visible");
+        count();
+      },
+      { rootMargin: "0px 0px -18% 0px", threshold: 0.3 }
+    );
+    observer.observe(list);
+  }
+
   /* ---------- Newsletter do rodapé ----------
      Para ativar, coloque o endereço que recebe o e-mail no action do form.
      Sem action, o site avisa que o cadastro ainda não funciona. */
@@ -398,6 +438,7 @@
   }
 
   initLangSelect();
+  initNumbers();
   initNewsletter();
   initMobileMenu();
   initHeroVideo();
