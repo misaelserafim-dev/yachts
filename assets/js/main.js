@@ -413,10 +413,11 @@
     observer.observe(list);
   }
 
-  /* ---------- Carrossel no celular ----------
+  /* ---------- Carrossel ----------
      Para usar em outra lista: [data-carousel] > [data-carousel-viewport] > ul > li,
-     com um [data-carousel-dots] vazio ao lado. A biblioteca só é baixada no
-     celular, quando o primeiro carrossel chega perto da tela. */
+     com um [data-carousel-dots] vazio ao lado (celular). Setas opcionais na mesma
+     seção: [data-carousel-prev] e [data-carousel-next]. A biblioteca só é
+     baixada quando o primeiro carrossel chega perto da tela. */
   var EMBLA_SRC = "/assets/js/vendor/embla-carousel-8.6.0.umd.js";
   var emblaPromise = null;
 
@@ -442,17 +443,28 @@
     root.classList.add("is-ready");
 
     var embla = EmblaCarousel(viewport, {
-      active: false,
       align: "start",
-      duration: reduceMotion.matches ? 0 : 25,
-      breakpoints: { "(max-width: 767px)": { active: true } }
+      duration: reduceMotion.matches ? 0 : 25
     });
+
+    var section = root.closest("section") || root;
+    var prev = section.querySelector("[data-carousel-prev]");
+    var next = section.querySelector("[data-carousel-next]");
+    if (prev && next) {
+      prev.addEventListener("click", function () { embla.scrollPrev(); });
+      next.addEventListener("click", function () { embla.scrollNext(); });
+    }
 
     function select() {
       var current = embla.selectedScrollSnap();
       Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
         dot.setAttribute("aria-current", String(i === current));
       });
+      if (prev && next) {
+        prev.disabled = !embla.canScrollPrev();
+        next.disabled = !embla.canScrollNext();
+        prev.hidden = next.hidden = prev.disabled && next.disabled;
+      }
     }
 
     function build() {
@@ -475,31 +487,23 @@
 
   function initCarousels() {
     var roots = document.querySelectorAll("[data-carousel]");
-    var mobile = window.matchMedia("(max-width: 767px)");
     if (!roots.length || !("IntersectionObserver" in window)) return;
 
-    function watch() {
-      if (!mobile.matches) return;
-      mobile.removeEventListener("change", watch);
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            observer.unobserve(entry.target);
-            loadEmbla().then(startCarousel.bind(null, entry.target)).catch(function () {
-              // Sem a biblioteca, a lista continua rolando de lado
-            });
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          loadEmbla().then(startCarousel.bind(null, entry.target)).catch(function () {
+            // Sem a biblioteca, a lista continua rolando de lado
           });
-        },
-        { rootMargin: "800px 0px" }
-      );
-      roots.forEach(function (root) {
-        observer.observe(root);
-      });
-    }
-
-    mobile.addEventListener("change", watch);
-    watch();
+        });
+      },
+      { rootMargin: "800px 0px" }
+    );
+    roots.forEach(function (root) {
+      observer.observe(root);
+    });
   }
 
   /* ---------- Newsletter do rodapé ----------

@@ -1079,12 +1079,6 @@ body > footer {
 }
 
 /* ---------- Novidades ---------- */
-.news {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px 20px;
-}
-
 .news__item {
   position: relative;
   display: flex;
@@ -1133,44 +1127,114 @@ body > footer {
   text-decoration: underline;
 }
 
-/* ---------- Carrossel (só no celular) ----------
-   Usado por qualquer lista dentro de [data-carousel]. O main.js baixa o Embla
-   só no celular; sem ele, a lista rola de lado com scroll-snap. */
+/* ---------- Carrossel ----------
+   Usado por qualquer lista dentro de [data-carousel]. O último card visível
+   fica cortado de propósito, para mostrar que tem mais: 3 e meio no computador,
+   2 e meio no tablet, 1 e uma ponta no celular. O main.js baixa o Embla;
+   sem ele, a lista rola de lado com scroll-snap. */
+.carousel {
+  --vao: 20px;
+  --card: calc((100% - 3 * var(--vao)) / 3.5);
+}
+
+@media (max-width: 1099px) {
+  .carousel {
+    --card: calc((100% - 2 * var(--vao)) / 2.5);
+  }
+}
+
+.carousel__viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel.is-ready .carousel__viewport {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+.carousel__viewport > ul {
+  display: flex;
+  gap: var(--vao);
+  touch-action: pan-y pinch-zoom;
+}
+
+.carousel:not(.is-ready) .carousel__viewport > ul {
+  touch-action: auto;
+}
+
+.carousel__viewport > ul > li {
+  flex: 0 0 var(--card);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carousel__viewport a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Setas ao lado do "Ver todas" (computador e tablet) */
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-nav__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--c-ink);
+  border-radius: 50%;
+  background: none;
+  color: var(--c-ink);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+.carousel-nav__btn[hidden] {
+  display: none;
+}
+
+.carousel-nav__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-nav__btn:not(:disabled):hover {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+.carousel-nav__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 .carousel__dots {
   display: none;
 }
 
 @media (max-width: 767px) {
-  .section:has(> .wrap > .carousel) {
-    overflow-x: clip;
+  .carousel {
+    --vao: 14px;
+    --card: 84%;
   }
 
-  .carousel__viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+  .carousel-nav__btn {
+    display: none;
+  }
+
+  .section:has(> .wrap > .carousel) {
+    overflow-x: clip;
   }
 
   /* Com o Embla, os cards vazam até a borda da tela */
   .carousel.is-ready .carousel__viewport {
     overflow: visible;
-    scroll-snap-type: none;
-  }
-
-  .carousel__viewport > ul {
-    display: flex;
-    gap: 14px;
-    touch-action: pan-y pinch-zoom;
-  }
-
-  .carousel:not(.is-ready) .carousel__viewport > ul {
-    touch-action: auto;
-  }
-
-  .carousel__viewport > ul > li {
-    flex: 0 0 84%;
-    min-width: 0;
-    scroll-snap-align: start;
   }
 
   .js .carousel .reveal {
@@ -1922,10 +1986,6 @@ body > footer {
    Responsivo
    ========================================================================== */
 @media (max-width: 1099px) {
-  .news {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .highlights__list {
     grid-template-columns: 1fr 1fr;
   }
@@ -2018,8 +2078,7 @@ body > footer {
     padding-bottom: 32px;
   }
 
-  .duo,
-  .news {
+  .duo {
     grid-template-columns: 1fr;
   }
 
