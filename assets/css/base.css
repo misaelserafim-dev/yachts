@@ -25,6 +25,7 @@
   --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-title: "Rajdhani", "Arial Narrow", sans-serif;
   --f-script: "Great Vibes", cursive;
+  --f-brand: "Michroma", "Rajdhani", sans-serif; /* parecida com a letra da logo */
 
   /* Layout */
   --wrap: 1240px;
@@ -158,6 +159,35 @@ button {
 
 .title--light {
   color: var(--c-white);
+}
+
+/* Título em duas fontes: começo fino e discreto, destaque na letra da marca */
+.title__lead {
+  font-weight: 500;
+  font-size: 0.72em;
+  letter-spacing: 0.03em;
+  color: #626b88;
+}
+
+/* A Michroma só tem um peso: a sombra sem desfoque engrossa o traço */
+.title__brand {
+  --g: 0.02em;
+  --n: calc(var(--g) * -1);
+  font-family: var(--f-brand);
+  font-weight: 400;
+  font-size: 0.64em;
+  letter-spacing: 0.06em;
+  text-shadow:
+    var(--g) 0, var(--n) 0, 0 var(--g), 0 var(--n),
+    var(--g) var(--g), var(--n) var(--n), var(--g) var(--n), var(--n) var(--g);
+}
+
+/* A letra da marca é larga: no celular o título diminui para não quebrar demais */
+@media (max-width: 560px) {
+  .js-parallax-title {
+    font-size: 29px;
+    line-height: 1.1;
+  }
 }
 
 .lead {
