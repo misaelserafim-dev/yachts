@@ -1,4 +1,4 @@
-/* Schaefer Yachts — páginas de modelo: linha dos destaques,
+/* Schaefer Yachts — páginas de modelo: linha dos destaques e desenho da planta,
    troca das plantas e foto ampliada.
    Sem JavaScript, as plantas aparecem todas, uma embaixo da outra. */
 (function () {
@@ -23,13 +23,9 @@
     moveBanner();
   }
 
-  /* ---------- Destaques: uma linha contínua, puxada por uma caneta-tinteiro ----------
-     Desce pela esquerda do primeiro item, cruza por baixo, desce pela direita do
-     segundo, e assim por diante. A caneta acompanha a rolagem e nunca volta; cada
-     item aparece enquanto ela desce ao lado dele.
-     Com movimento reduzido, a linha já vem pronta e sem caneta. */
+  /* ---------- Caneta-tinteiro ---------- */
   var PEN =
-    '<svg class="features__pen" viewBox="0 0 60 560" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+    '<svg class="pen" viewBox="0 0 60 560" preserveAspectRatio="none" aria-hidden="true"><defs>' +
     '<linearGradient id="cx-corpo"><stop offset="0" stop-color="#050506"/><stop offset=".2" stop-color="#1c1d21"/><stop offset=".3" stop-color="#8d9098"/><stop offset=".37" stop-color="#26272c"/><stop offset=".7" stop-color="#08080a"/><stop offset=".92" stop-color="#34363c"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>' +
     '<linearGradient id="cx-bico"><stop offset="0" stop-color="#0c0c0e"/><stop offset=".34" stop-color="#5d6068"/><stop offset=".5" stop-color="#1b1c20"/><stop offset=".78" stop-color="#b9bcc4"/><stop offset="1" stop-color="#2a2b30"/></linearGradient>' +
     '<linearGradient id="cx-aro"><stop offset="0" stop-color="#3b3d43"/><stop offset=".3" stop-color="#eceef2"/><stop offset=".55" stop-color="#6b6e76"/><stop offset="1" stop-color="#2a2b30"/></linearGradient>' +
@@ -46,162 +42,196 @@
     '<path fill="url(#cx-bico)" d="M18 454h24c1 22 2 32-1 44-4 18-9 34-10 60l-1 2-1-2c-1-26-6-42-10-60-3-12-2-22-1-44Z"/>' +
     '<path stroke="#050506" stroke-width="1" d="M30 502v56"/><circle cx="30" cy="500" r="2.6" fill="#050506"/></svg>';
 
-  function initFeatureLine() {
-    var section = document.querySelector(".features");
-    var list = section && section.querySelector(".features__list");
-    var cards = list ? Array.prototype.slice.call(list.querySelectorAll(".feature")) : [];
-    if (!cards.length) return;
+  var canAnimate = "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function addPen(parent) {
     var box = document.createElement("div");
-    box.innerHTML = '<svg class="features__line" aria-hidden="true"><path/></svg>' + PEN;
-    var line = box.children[0];
-    var pen = box.children[1];
-    var path = line.firstChild;
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Trechos da linha: { x1, y1, x2, y2, from, size, card }; card só nos que descem
-    var parts = [];
-    var total = 0;
-    var width = 0;
-    var lean = 0;
-    var done = 0;
-
-    function measure() {
-      var share = total ? done / total : 0;
-      var gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-      width = list.clientWidth;
-      var pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
-      // A linha corre por fora do conteúdo, sem sair da tela no celular
-      var margin = list.getBoundingClientRect().left + pad;
-      var off = Math.min(32, margin / 2);
-      var sides = [pad - off, width - pad + off];
-      parts = [];
-      total = 0;
-      var y = cards[0].offsetTop;
-      var d = "M" + sides[0] + " " + y;
-      function add(x1, y1, x2, y2, card) {
-        var size = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-        parts.push({ x1: x1, y1: y1, x2: x2, y2: y2, from: total, size: size, card: card, texts: card ? Array.prototype.slice.call(card.querySelectorAll(".feature__text > *")) : [] });
-        total += size;
-        d += "L" + x2 + " " + y2;
-      }
-      cards.forEach(function (card, i) {
-        var x = sides[i % 2];
-        var end = card.offsetTop + card.offsetHeight + gap / 2;
-        add(x, y, x, end, card);
-        add(x, end, sides[(i + 1) % 2], end, null);
-        y = end;
-      });
-      path.setAttribute("d", d);
-      path.style.strokeDasharray = total + " " + total;
-      done = share * total;
-      // Sem espaço à direita do conteúdo, a caneta deita para dentro da tela
-      var room = document.documentElement.clientWidth - (list.getBoundingClientRect().right - pad);
-      lean = room < 250 ? -1 : 1;
-    }
-
-    // Até onde a linha vai quando a rolagem está na altura y (dentro da lista)
-    function reach(y) {
-      var size = 0;
-      for (var i = 0; i < parts.length; i++) {
-        var part = parts[i];
-        if (y < part.y1) break;
-        size = part.from + part.size;
-        if (part.card) {
-          // Espera o item entrar na tela e então desce de uma vez: nunca para no meio da foto
-          var photo = part.card.querySelector(".feature__media") || part.card;
-          if (y < photo.offsetTop + photo.offsetHeight * 0.3) return part.from;
-          var stop = photo.offsetTop + photo.offsetHeight;
-          if (part.card.offsetHeight < window.innerHeight * 0.8) stop = part.card.offsetTop + part.card.offsetHeight;
-          size = part.from + Math.min(Math.max(y, stop) - part.y1, part.size);
-        }
-        if (y < part.y2) break;
-      }
-      return size;
-    }
-
-    var speed = 0;
-    var last = 0;
-    var running = false;
-    var rest = 0;
-
-    function paint() {
-      path.style.strokeDashoffset = String(total - done);
-      var tip = parts[0];
-      parts.forEach(function (part) {
-        if (done >= part.from) tip = part;
-        if (!part.card) return;
-        var photo = part.card.querySelector(".feature__media") || part.card;
-        var p = (part.y1 + done - part.from - photo.offsetTop) / photo.offsetHeight;
-        p = Math.min(Math.max(p, 0), 1);
-        part.card.style.setProperty("--p", p.toFixed(4));
-        // Cada título e parágrafo aparece quando a caneta passa na altura dele
-        part.texts.forEach(function (el) {
-          if (part.y1 + done - part.from > el.offsetTop + Math.min(el.offsetHeight / 2, 40)) el.classList.add("is-on");
-        });
-        if (p === 1) part.card.classList.add("is-done");
-      });
-      var k = tip.size ? Math.min((done - tip.from) / tip.size, 1) : 0;
-      var x = tip.x1 + (tip.x2 - tip.x1) * k;
-      var y = tip.y1 + (tip.y2 - tip.y1) * k;
-      var angle = lean > 0 ? 46 : 40 - 80 * (x / width);
-      pen.style.transform = "translate(" + (x - pen.clientWidth / 2) + "px," + (y - pen.clientHeight) + "px) rotate(" + angle + "deg)";
-    }
-
-    function frame(now) {
-      var dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      var top = list.getBoundingClientRect().top;
-      var target = reach(window.innerHeight * 0.74 - top);
-      // Quem pula para baixo não espera a linha do que já passou
-      done = Math.max(done, reach(-top - 120));
-      var left = target - done;
-      if (left > 0.5) {
-        var want = Math.min(Math.max(left * 2.6, 90), Math.max(1150, left * 0.8));
-        speed += (want - speed) * Math.min(dt * 7, 1);
-        done = Math.min(done + speed * dt, target);
-      } else {
-        speed = 0;
-      }
-      paint();
-      if (left > 0.5) {
+    box.innerHTML = PEN;
+    var pen = box.firstChild;
+    parent.append(pen);
+    return {
+      // Encosta a ponta do bico em x, y (dentro do elemento pai)
+      at: function (x, y, angle) {
+        pen.style.transform = "translate(" + (x - pen.clientWidth / 2) + "px," + (y - pen.clientHeight) + "px) rotate(" + angle + "deg)";
         pen.classList.add("is-on");
-        window.requestAnimationFrame(frame);
-        return;
+      },
+      leave: function () {
+        pen.classList.remove("is-on");
+        window.setTimeout(function () { pen.remove(); }, 400);
       }
-      running = false;
-      // Parada, a caneta sai de cima da foto e do texto; volta quando a linha andar
-      window.clearTimeout(rest);
-      rest = window.setTimeout(function () {
-        if (!running) pen.classList.remove("is-on");
-      }, done >= total ? 150 : 700);
-    }
-
-    function wake() {
-      if (running || done >= total) return;
-      running = true;
-      last = performance.now();
-      window.requestAnimationFrame(frame);
-    }
-
-    list.append(line);
-    measure();
-    if (still) return;
-
-    list.append(pen);
-    section.classList.add("is-live");
-    paint();
-    wake();
-    window.addEventListener("scroll", wake, { passive: true });
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(function () {
-        measure();
-        paint();
-        wake();
-      }).observe(list);
-    }
+    };
   }
-  initFeatureLine();
+
+  function ease(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  // Chama step(0..1) a cada quadro; step pode devolver false para parar
+  function play(ms, step, end) {
+    var start = null;
+    window.requestAnimationFrame(function frame(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / ms, 1);
+      if (step(t) === false) return;
+      if (t < 1) window.requestAnimationFrame(frame);
+      else if (end) end();
+    });
+  }
+
+  /* ---------- Destaques: a linha sai do lado do texto e, ao encostar na foto, a foto abre ---------- */
+  if (canAnimate) {
+    var featureObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var card = entry.target;
+          featureObserver.unobserve(card);
+          var title = card.querySelector(".title");
+          var pads = getComputedStyle(card.querySelector(".feature__text"));
+          var toLeft = !card.matches(":nth-child(even)");
+          var base = card.getBoundingClientRect();
+          var box = title.getBoundingClientRect();
+          var from = (toLeft ? box.right : box.left) - base.left;
+          var to = (toLeft ? box.left - parseFloat(pads.paddingLeft) : box.right + parseFloat(pads.paddingRight)) - base.left;
+          var y = box.bottom - base.top;
+          var pen = addPen(card);
+          play(1100, function (t) {
+            var e = ease(t);
+            title.style.setProperty("--l", e.toFixed(4));
+            // Inclinada para o lado de onde vem, para não cobrir a foto nem sair da tela
+            pen.at(from + (to - from) * e, y, toLeft ? 46 : -46);
+          }, function () {
+            card.classList.remove("is-waiting");
+            pen.leave();
+          });
+        });
+      },
+      { rootMargin: "0px 0px -28% 0px", threshold: 0.15 }
+    );
+    document.querySelectorAll(".feature").forEach(function (card) {
+      var title = card.querySelector(".title");
+      if (!title || card.getBoundingClientRect().bottom < 0) return;
+      title.style.setProperty("--l", "0");
+      card.classList.add("is-waiting");
+      featureObserver.observe(card);
+    });
+  }
+
+  /* ---------- Layout: a caneta desenha a planta ----------
+     Só na figura com data-traco (SVG com os traços na mesma moldura da imagem,
+     o contorno do casco primeiro). Sem o arquivo, a planta aparece normal. */
+  var traced = document.querySelector(".plans__fig[data-traco]");
+
+  function drawPlan(fig, svg) {
+    var layer = document.createElement("div");
+    layer.className = "plans__draw";
+    layer.setAttribute("aria-hidden", "true");
+    layer.append(svg);
+    var paths = Array.prototype.slice.call(svg.querySelectorAll("path"));
+    var strokes = paths.map(function (path) {
+      var size = path.getTotalLength();
+      path.setAttribute("pathLength", "1");
+      path.style.strokeDasharray = "1 1";
+      path.style.strokeDashoffset = "1";
+      path.style.visibility = "hidden";
+      return { path: path, size: size };
+    });
+    fig.append(layer);
+    fig.classList.add("is-drawing");
+
+    function finish() {
+      layer.remove();
+      fig.classList.remove("is-drawing", "is-colored");
+    }
+
+    function set(stroke, t) {
+      if (t <= 0) return;
+      stroke.path.style.visibility = "";
+      stroke.path.style.strokeDashoffset = String(1 - Math.min(t, 1));
+    }
+
+    return function start() {
+      var pen = addPen(layer);
+      var scale = layer.clientWidth / 1192;
+      // Traço fino em qualquer tamanho de tela
+      svg.style.strokeWidth = String((scale < 0.5 ? 0.6 : 1) / scale);
+      // A caneta faz o casco e as linhas principais; os detalhes surgem junto, da popa para a proa
+      var main = strokes.slice(1, 15);
+      var rest = strokes.slice(15);
+      var sum = main.reduce(function (all, stroke) { return all + stroke.size; }, 0);
+      var tip = null;
+
+      function hold(stroke, t, follow) {
+        var q = stroke.path.getPointAtLength(stroke.size * t);
+        // Suaviza os saltos entre um traço e outro
+        tip = tip ? [tip[0] + (q.x - tip[0]) * follow, tip[1] + (q.y - tip[1]) * follow] : [q.x, q.y];
+        pen.at(tip[0] * scale, tip[1] * scale, 40);
+      }
+
+      function active() {
+        if (fig.classList.contains("is-active")) return true;
+        finish(); // trocou de planta no meio do desenho
+        return false;
+      }
+
+      play(2600, function (t) {
+        if (!active()) return false;
+        set(strokes[0], ease(t));
+        hold(strokes[0], ease(t), 1);
+      }, function () {
+        play(3000, function (t) {
+          if (!active()) return false;
+          var done = t * sum;
+          main.forEach(function (stroke) {
+            var k = done / stroke.size;
+            if (k > 0) {
+              set(stroke, k);
+              if (k <= 1 || t === 1) hold(stroke, Math.min(k, 1), 0.75);
+            }
+            done -= stroke.size;
+          });
+          rest.forEach(function (stroke, i) {
+            set(stroke, (t - (i / rest.length) * 0.75) / 0.25);
+          });
+        }, function () {
+          pen.leave();
+          play(1500, function (t) {
+            if (!active()) return false;
+            fig.style.setProperty("--cor", ease(t).toFixed(4));
+          }, function () {
+            fig.classList.add("is-colored");
+            window.setTimeout(finish, 950);
+          });
+        });
+      });
+    };
+  }
+
+  if (traced && canAnimate && window.fetch) {
+    var loadPlan = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      loadPlan.disconnect();
+      fetch(traced.dataset.traco)
+        .then(function (response) {
+          if (!response.ok) throw new Error(response.status);
+          return response.text();
+        })
+        .then(function (text) {
+          var svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
+          // Se a planta já está à vista ou foi trocada, não esconde para desenhar
+          if (svg.nodeName !== "svg" || !traced.classList.contains("is-active") || traced.getBoundingClientRect().top < window.innerHeight * 0.6) return;
+          var start = drawPlan(traced, document.importNode(svg, true));
+          var seen = new IntersectionObserver(function (list) {
+            if (!list[0].isIntersecting) return;
+            seen.disconnect();
+            start();
+          }, { threshold: 0.6 });
+          seen.observe(traced);
+        })
+        .catch(function () {});
+    }, { rootMargin: "1200px 0px" });
+    loadPlan.observe(traced);
+  }
 
   /* ---------- Plantas ---------- */
   var plans = document.querySelector("[data-plans]");

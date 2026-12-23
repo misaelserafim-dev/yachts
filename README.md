@@ -70,13 +70,15 @@ As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os 
 | --- | --- | --- | --- |
 | Apresentação | Frase | sim | até 80 caracteres |
 | Apresentação | Texto | sim | até 300 caracteres |
-| Destaques (lista, quantos quiser) | Foto | não | mínimo 1200 × 800 px; o site corta em 4:3 pelo centro |
+| Destaques (lista, quantos quiser) | Foto | não | mínimo 1200 × 800 px; o site corta pelo centro, quase quadrado (588 × 500) |
 | Destaques | Descrição da foto | com foto | o que aparece na imagem |
 | Destaques | Título | sim | até 24 caracteres |
 | Destaques | Texto | sim | até 450 caracteres |
 
 O lado da foto alterna pela ordem dos itens, então não existe campo de layout. Os botões da apresentação são fixos.
-A linha que a caneta desenha entre os destaques fica no `modelo.js` e se ajusta a qualquer quantidade de itens, sem nada a cadastrar.
+A linha que a caneta puxa do texto até a foto fica no `modelo.js` e vale para qualquer quantidade de itens, sem nada a cadastrar.
+
+No Layout, a caneta desenha a planta que tiver `data-traco` com um SVG de traços (moldura 1192 × 400, contorno do casco primeiro). Sem esse arquivo, a planta aparece normal.
 
 ## Regras de design
 
