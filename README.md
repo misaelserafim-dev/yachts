@@ -70,7 +70,7 @@ As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os 
 | --- | --- | --- | --- |
 | Apresentação | Frase | sim | até 80 caracteres |
 | Apresentação | Texto | sim | até 300 caracteres |
-| Destaques (lista, quantos quiser) | Foto | não | mínimo 1200 × 800 px; o site corta pelo centro, quase quadrado (588 × 500) |
+| Destaques (lista, quantos quiser) | Foto | não | mínimo 1800 × 1200 px; vai até a borda da tela e o site corta pelo centro |
 | Destaques | Descrição da foto | com foto | o que aparece na imagem |
 | Destaques | Título | sim | até 24 caracteres |
 | Destaques | Texto | sim | até 450 caracteres |

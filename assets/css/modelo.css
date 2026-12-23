@@ -160,7 +160,7 @@
 
 /* ---------- Destaques ----------
    Grade de duas colunas iguais: foto e texto trocam de lado a cada item e as
-   fotos se encontram no eixo do meio. Vale para qualquer quantidade de itens.
+   fotos se encontram no eixo do meio e vão até a borda da tela. Vale para qualquer quantidade de itens.
    Uma linha vem da borda da tela, passa embaixo do título e encosta na foto. */
 .features {
   overflow-x: clip;
@@ -193,9 +193,19 @@
   display: block;
 }
 
+.feature__media {
+  margin-left: calc(-1 * var(--fora));
+  overflow: hidden;
+}
+
+.feature:nth-child(even) .feature__media {
+  margin-right: calc(-1 * var(--fora));
+  margin-left: 0;
+}
+
 .feature__media img {
   width: 100%;
-  aspect-ratio: 588 / 500;
+  height: clamp(440px, 40vw, 720px);
   object-fit: cover;
 }
 
@@ -243,21 +253,34 @@
   transform-origin: 0 50%;
 }
 
-/* Quando a linha encosta, a foto abre a partir daquele lado */
+/* A foto espera como uma faixa de poucos pixels no eixo. Quando a linha encosta,
+   ela cresce para o lado, e a imagem assenta junto, sem parar de repente */
 .feature__media {
   clip-path: inset(0);
 }
 
 .feature:not(.is-waiting) .feature__media {
-  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.65s;
+  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.12, 1) 0.6s;
+}
+
+.feature:not(.is-waiting) .feature__media img {
+  transition: transform 2.1s cubic-bezier(0.3, 0, 0.12, 1) 0.6s;
 }
 
 .feature.is-waiting .feature__media {
-  clip-path: inset(0 0 0 100%);
+  clip-path: inset(0 0 0 calc(100% - 5px));
 }
 
 .feature.is-waiting:nth-child(even) .feature__media {
-  clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 calc(100% - 5px) 0 0);
+}
+
+.feature.is-waiting .feature__media img {
+  transform: translateX(5%) scale(1.14);
+}
+
+.feature.is-waiting:nth-child(even) .feature__media img {
+  transform: translateX(-5%) scale(1.14);
 }
 
 .feature:not(.is-waiting) .feature__text > p {
@@ -885,8 +908,15 @@ html:not(.js) .plans__nav {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .feature .feature__media,
   .feature:nth-child(even) .feature__media {
     order: 0;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .feature__media img {
+    height: auto;
+    aspect-ratio: 5 / 4;
   }
 
   .feature__text {
