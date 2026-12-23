@@ -62,6 +62,21 @@ A branch `teste` fica sempre em <https://teste-yachts.misael-serafim95.workers.d
 
 Os arquivos listados no `.assetsignore` não vão para o site.
 
+## Cadastro do barco: textos com foto
+
+As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os campos são:
+
+| Bloco | Campo | Obrigatório | Sugestão |
+| --- | --- | --- | --- |
+| Apresentação | Frase | sim | até 80 caracteres |
+| Apresentação | Texto | sim | até 300 caracteres |
+| Destaques (lista, quantos quiser) | Foto | não | mínimo 1200 × 800 px; o site corta em 3:2 pelo centro |
+| Destaques | Descrição da foto | com foto | o que aparece na imagem |
+| Destaques | Título | sim | até 24 caracteres |
+| Destaques | Texto | sim | até 450 caracteres |
+
+O lado da foto alterna pela ordem dos itens, então não existe campo de layout. Os botões da apresentação são fixos.
+
 ## Regras de design
 
 - Nada arredondado, só os botões (pílula e círculo) e o card de contato (8px). O raio fica em `--r-btn` no `base.css`.

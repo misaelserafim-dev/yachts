@@ -134,8 +134,8 @@
 /* ---------- Apresentação ---------- */
 .model-intro__grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 32px clamp(32px, 7vw, 104px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(28px, 5vw, 72px);
   align-items: start;
 }
 
@@ -146,7 +146,7 @@
 }
 
 .model-intro__text,
-.aboard__text {
+.feature__text {
   display: grid;
   gap: 16px;
 }
@@ -158,55 +158,50 @@
   margin-top: 12px;
 }
 
-/* ---------- A bordo ---------- */
-.aboard {
+/* ---------- Destaques ----------
+   Mesmo bloco para qualquer barco e qualquer quantidade de itens: a foto é
+   sempre cortada em 3:2 e o lado alterna sozinho. Sem foto, fica só o texto. */
+.features {
   padding-bottom: var(--space-section);
 }
 
-.aboard .title {
-  font-size: clamp(30px, 3.6vw, 44px);
+.features__list {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
 }
 
-.aboard__media,
+.feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.feature:nth-child(even) .feature__media {
+  order: 1;
+}
+
+.feature:not(:has(.feature__media)) {
+  grid-template-columns: minmax(0, 720px);
+}
+
+.feature__media,
 .shots__media {
   display: block;
 }
 
-.aboard__media img {
+.feature__media img {
   width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
-.aboard__split {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: clamp(28px, 5vw, 72px);
-  align-items: end;
+.feature .title {
+  font-size: clamp(28px, 3.2vw, 40px);
 }
 
-.aboard__wide {
-  margin-top: var(--space-section);
-}
-
-.aboard__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 32px;
-  margin-top: 28px;
-}
-
-.aboard__pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px clamp(20px, 3vw, 40px);
-  margin-top: var(--space-section);
-}
-
-.aboard__pair .title {
-  margin: 28px 0 14px;
-}
-
-.aboard__pair p + p {
-  margin-top: 12px;
+.feature__text {
+  overflow-wrap: break-word;
 }
 
 /* ---------- Tecnologia e desempenho: foto em moldura, título em cima,
@@ -719,9 +714,7 @@ html:not(.js) .plans__nav {
   }
 
   .model-intro__grid,
-  .aboard__split,
-  .aboard__row,
-  .aboard__pair,
+  .feature,
   .ficha {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -755,5 +748,12 @@ html:not(.js) .plans__nav {
 
   .viewer__next {
     right: calc(50% - 56px);
+  }
+}
+
+/* Destaques no celular: a foto vem sempre antes do texto */
+@media (max-width: 767px) {
+  .feature:nth-child(even) .feature__media {
+    order: 0;
   }
 }
