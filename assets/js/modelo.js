@@ -29,14 +29,14 @@
      item aparece enquanto ela desce ao lado dele.
      Com movimento reduzido, a linha já vem pronta e sem caneta. */
   var PEN =
-    '<svg class="features__pen" viewBox="0 0 60 560" aria-hidden="true"><defs>' +
+    '<svg class="features__pen" viewBox="0 0 60 560" preserveAspectRatio="none" aria-hidden="true"><defs>' +
     '<linearGradient id="cx-corpo"><stop offset="0" stop-color="#050506"/><stop offset=".2" stop-color="#1c1d21"/><stop offset=".3" stop-color="#8d9098"/><stop offset=".37" stop-color="#26272c"/><stop offset=".7" stop-color="#08080a"/><stop offset=".92" stop-color="#34363c"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>' +
     '<linearGradient id="cx-bico"><stop offset="0" stop-color="#0c0c0e"/><stop offset=".34" stop-color="#5d6068"/><stop offset=".5" stop-color="#1b1c20"/><stop offset=".78" stop-color="#b9bcc4"/><stop offset="1" stop-color="#2a2b30"/></linearGradient>' +
     '<linearGradient id="cx-aro"><stop offset="0" stop-color="#3b3d43"/><stop offset=".3" stop-color="#eceef2"/><stop offset=".55" stop-color="#6b6e76"/><stop offset="1" stop-color="#2a2b30"/></linearGradient>' +
     '<clipPath id="cx-recorte"><path d="M8 20C8 6 18 0 30 0s22 6 22 20v352H8Z"/></clipPath></defs>' +
     // Corpo preto, com veios perolados discretos
     '<path fill="url(#cx-corpo)" d="M8 20C8 6 18 0 30 0s22 6 22 20v352H8Z"/>' +
-    '<g clip-path="url(#cx-recorte)" fill="none" stroke="#c9ccd6" stroke-linecap="round"><path stroke-opacity=".2" stroke-width="5" d="M4 60c18 8 16 30 34 34s20 26 8 40M50 170c-16 4-12 26-28 34S6 236 20 250M56 290c-14 0-14 20-30 26s-12 26-2 34"/><path stroke-opacity=".32" stroke-width="1.4" d="M40 30c-10 14 8 24-2 40s-22 18-18 34M12 130c14 4 10 22 26 30s6 28 14 38M44 226c-12 8 2 22-10 34s-20 12-16 28M46 330c-10 4-8 20-20 26"/></g>' +
+    '<g clip-path="url(#cx-recorte)" fill="none" stroke="#c9ccd6" stroke-linecap="round"><path stroke-opacity=".3" stroke-width="6" d="M4 60c18 8 16 30 34 34s20 26 8 40M50 170c-16 4-12 26-28 34S6 236 20 250M56 290c-14 0-14 20-30 26s-12 26-2 34"/><path stroke-opacity=".5" stroke-width="1.6" d="M40 30c-10 14 8 24-2 40s-22 18-18 34M12 130c14 4 10 22 26 30s6 28 14 38M44 226c-12 8 2 22-10 34s-20 12-16 28M46 330c-10 4-8 20-20 26"/></g>' +
     '<path fill="#fff" fill-opacity=".3" d="M17 20c0-6 2-10 5-12v358h-5Z"/>' +
     // Aro, empunhadura e anéis
     '<path fill="url(#cx-aro)" d="M7 370h46v5H7Z"/>' +
@@ -71,14 +71,17 @@
       var gap = parseFloat(getComputedStyle(list).rowGap) || 0;
       width = list.clientWidth;
       var pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
-      var sides = [pad, width - pad];
+      // A linha corre por fora do conteúdo, sem sair da tela no celular
+      var margin = list.getBoundingClientRect().left + pad;
+      var off = Math.min(32, margin / 2);
+      var sides = [pad - off, width - pad + off];
       parts = [];
       total = 0;
       var y = cards[0].offsetTop;
       var d = "M" + sides[0] + " " + y;
       function add(x1, y1, x2, y2, card) {
         var size = Math.abs(x2 - x1) + Math.abs(y2 - y1);
-        parts.push({ x1: x1, y1: y1, x2: x2, y2: y2, from: total, size: size, card: card });
+        parts.push({ x1: x1, y1: y1, x2: x2, y2: y2, from: total, size: size, card: card, texts: card ? Array.prototype.slice.call(card.querySelectorAll(".feature__text > *")) : [] });
         total += size;
         d += "L" + x2 + " " + y2;
       }
@@ -103,7 +106,15 @@
       for (var i = 0; i < parts.length; i++) {
         var part = parts[i];
         if (y < part.y1) break;
-        size = part.from + (part.card ? Math.min(y - part.y1, part.size) : part.size);
+        size = part.from + part.size;
+        if (part.card) {
+          // Espera o item entrar na tela e então desce de uma vez: nunca para no meio da foto
+          var photo = part.card.querySelector(".feature__media") || part.card;
+          if (y < photo.offsetTop + photo.offsetHeight * 0.3) return part.from;
+          var stop = photo.offsetTop + photo.offsetHeight;
+          if (part.card.offsetHeight < window.innerHeight * 0.8) stop = part.card.offsetTop + part.card.offsetHeight;
+          size = part.from + Math.min(Math.max(y, stop) - part.y1, part.size);
+        }
         if (y < part.y2) break;
       }
       return size;
@@ -124,7 +135,10 @@
         var p = (part.y1 + done - part.from - photo.offsetTop) / photo.offsetHeight;
         p = Math.min(Math.max(p, 0), 1);
         part.card.style.setProperty("--p", p.toFixed(4));
-        if (p > 0.12) part.card.classList.add("is-on");
+        // Cada título e parágrafo aparece quando a caneta passa na altura dele
+        part.texts.forEach(function (el) {
+          if (part.y1 + done - part.from > el.offsetTop + Math.min(el.offsetHeight / 2, 40)) el.classList.add("is-on");
+        });
         if (p === 1) part.card.classList.add("is-done");
       });
       var k = tip.size ? Math.min((done - tip.from) / tip.size, 1) : 0;
@@ -175,11 +189,6 @@
     if (still) return;
 
     list.append(pen);
-    cards.forEach(function (card) {
-      Array.prototype.forEach.call(card.querySelectorAll(".feature__text > *"), function (el, i) {
-        el.style.setProperty("--n", i);
-      });
-    });
     section.classList.add("is-live");
     paint();
     wake();

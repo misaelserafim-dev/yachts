@@ -160,7 +160,7 @@
 
 /* ---------- Destaques ----------
    Mesmo bloco para qualquer barco e qualquer quantidade de itens. Sem fundo e
-   sem borda: o que liga os itens é uma linha só, que o modelo.js desenha com
+   sem borda: fotos e textos encostam na margem do conteúdo, e o que liga os itens é uma linha só, que o modelo.js desenha com
    uma caneta. Ela desce ao lado da foto, cruza por baixo e desce do outro lado. */
 .features {
   padding-bottom: var(--space-section);
@@ -169,7 +169,6 @@
 
 .features__list {
   --vao: clamp(64px, 7vw, 96px); /* entre os itens; a linha cruza no meio */
-  --recuo: clamp(18px, 2.6vw, 32px); /* entre a linha e a foto */
   position: relative;
   display: grid;
   gap: var(--vao);
@@ -178,15 +177,11 @@
 .feature {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(28px, 4.6vw, 64px);
   align-items: center;
-  padding-left: var(--recuo);
 }
 
 .feature:nth-child(even) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  padding-right: var(--recuo);
-  padding-left: 0;
 }
 
 .feature:nth-child(even) .feature__media {
@@ -208,19 +203,23 @@
 
 .feature__media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 686 / 520;
   object-fit: cover;
 }
 
 .feature__text {
-  gap: 12px;
-  font-size: 15px;
-  line-height: 1.6;
+  padding-left: clamp(24px, 3.6vw, 48px);
+  font-size: 14px;
   overflow-wrap: break-word;
 }
 
+.feature:nth-child(even) .feature__text {
+  padding-right: clamp(24px, 3.6vw, 48px);
+  padding-left: 0;
+}
+
 .feature .title {
-  font-size: clamp(28px, 2.9vw, 36px);
+  font-size: clamp(36px, 4.2vw, 56px);
 }
 
 .features__line {
@@ -240,7 +239,7 @@
   top: 0;
   left: 0;
   z-index: 3;
-  width: 36px;
+  width: 46px;
   height: 336px;
   overflow: visible;
   opacity: 0;
@@ -257,18 +256,17 @@
 
 /* A foto aparece de cima para baixo, na altura em que a caneta está (--p) */
 .features.is-live .feature:not(.is-done) .feature__media {
-  -webkit-mask-image: linear-gradient(#000 calc(var(--p, 0) * 125% - 25%), transparent calc(var(--p, 0) * 125%));
-  mask-image: linear-gradient(#000 calc(var(--p, 0) * 125% - 25%), transparent calc(var(--p, 0) * 125%));
+  -webkit-mask-image: linear-gradient(#000 calc(var(--p, 0) * 112% - 12%), transparent calc(var(--p, 0) * 112%));
+  mask-image: linear-gradient(#000 calc(var(--p, 0) * 112% - 12%), transparent calc(var(--p, 0) * 112%));
 }
 
 .features.is-live .feature__text > * {
   opacity: 0;
   translate: 0 16px;
-  transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--n, 0) * 0.12s);
+  transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.features.is-live .feature.is-on .feature__text > * {
+.features.is-live .feature__text > .is-on {
   opacity: 1;
   translate: 0 0;
 }
@@ -843,12 +841,18 @@ html:not(.js) .plans__nav {
     gap: 22px;
   }
 
+  .feature__text,
+  .feature:nth-child(even) .feature__text {
+    padding-inline: 0;
+    font-size: 15px;
+  }
+
   .feature:nth-child(even) .feature__media {
     order: 0;
   }
 
   .features__pen {
-    width: 24px;
+    width: 30px;
     height: 224px;
   }
 }
