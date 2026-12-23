@@ -3,83 +3,132 @@
    Usa os componentes da home (cards .news, contato, rodapé).
    ========================================================================== */
 
-/* ---------- Lista: matéria em destaque, texto no azul da marca e foto até a borda ---------- */
-.blog-hero,
-main > .blog-hero {
+/* ---------- Banner (lista e matéria): foto em tela cheia com filtro azul,
+   título e dados na base ---------- */
+.blog-hero {
   position: relative;
-  background: var(--c-schaefer);
+  display: flex;
+  align-items: flex-end;
+  min-height: min(92vh, 1000px);
+  min-height: min(92svh, 1000px);
+  overflow: hidden;
+  isolation: isolate;
   color: var(--c-white);
 }
 
-.blog-hero--lista {
-  display: grid;
-  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
-  min-height: min(88vh, 820px);
-  min-height: min(88svh, 820px);
+.blog-hero,
+main > .blog-hero {
+  background: var(--c-navy-deep);
 }
 
-.blog-hero__text {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 56px;
-  /* Alinha com o container da página */
-  padding: 146px clamp(28px, 4vw, 64px) clamp(36px, 5vw, 64px)
-    max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
-}
-
-.blog-hero__page {
-  font-size: clamp(40px, 5vw, 68px);
-}
-
-.blog-hero__media {
-  position: relative;
-  overflow: hidden;
-}
-
+.blog-hero__media,
 .blog-hero__media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
-/* Topo mais escuro, para o menu ser lido sobre a foto */
+.blog-hero__media {
+  z-index: -1;
+}
+
+.blog-hero__media img {
+  object-fit: cover;
+  object-position: 50% 92%;
+}
+
+/* Filtro: puxa todas as cores da foto para o azul da marca */
+.blog-hero__media::before,
 .blog-hero__media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgb(3 18 29 / 0.72), rgb(3 18 29 / 0) 190px);
+  z-index: 1;
   pointer-events: none;
 }
 
-.blog-feat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
+.blog-hero__media::before {
+  background: #1b3f94;
+  mix-blend-mode: color;
+  opacity: 0.5;
 }
 
-.blog-feat__title {
-  font: 600 clamp(28px, 2.7vw, 42px) / 1.1 var(--f-title);
+/* Escurece o topo, para o menu, e a base, para o título */
+.blog-hero__media::after {
+  background:
+    linear-gradient(rgb(10 22 56 / 0.62), rgb(10 22 56 / 0) 24%),
+    linear-gradient(0deg, rgb(10 22 56 / 0.94), rgb(10 22 56 / 0.72) 26%, rgb(10 22 56 / 0) 62%),
+    rgb(18 39 92 / 0.22);
+}
+
+.blog-hero__content {
+  padding-top: 160px;
+  padding-bottom: clamp(28px, 3.4vw, 48px);
+}
+
+.blog-hero__title {
+  max-width: 34ch;
+  font: 600 clamp(32px, 4vw, 58px) / 1.06 var(--f-title);
   text-wrap: balance;
 }
 
-.blog-feat__title a {
+.blog-hero__title a {
   color: inherit;
   text-decoration: none;
 }
 
-.blog-feat__title a:hover {
+/* Na lista, o banner inteiro é clicável */
+.blog-hero__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.blog-hero__title a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
 }
 
-.blog-feat__text {
-  max-width: 46ch;
+.blog-hero__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: clamp(24px, 2.6vw, 36px);
+}
+
+.blog-hero__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin: 0;
+}
+
+.blog-hero__info dt {
+  font-size: 14px;
   color: var(--c-soft);
+}
+
+.blog-hero__info dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blog-tags li {
+  padding: 7px 15px;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--r-btn);
+  font-size: 14px;
+  line-height: 1.3;
 }
 
 /* Data e categoria */
@@ -90,10 +139,6 @@ main > .blog-hero {
   font-size: 14px;
   line-height: 1.4;
   color: var(--c-muted);
-}
-
-.blog-hero .post-meta {
-  color: var(--c-soft);
 }
 
 /* ---------- Filtro por categoria ---------- */
@@ -130,62 +175,6 @@ main > .blog-hero {
   margin-top: 56px;
 }
 
-/* ---------- Matéria: cabeçalho ---------- */
-.blog-hero--materia {
-  padding: 146px 0 clamp(120px, 17vw, 250px);
-}
-
-.crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  margin: 0 0 28px;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  color: var(--c-soft);
-}
-
-.crumbs li + li::before {
-  content: "/";
-  margin-right: 10px;
-  opacity: 0.5;
-}
-
-.crumbs a {
-  color: inherit;
-}
-
-.crumbs a:hover {
-  color: var(--c-white);
-}
-
-.post-title {
-  max-width: 28ch;
-  font: 600 clamp(36px, 5vw, 68px) / 1.03 var(--f-title);
-  text-wrap: balance;
-}
-
-.post-deck {
-  max-width: 62ch;
-  margin-top: 22px;
-  font-size: clamp(17px, 1.4vw, 19px);
-  color: var(--c-soft);
-}
-
-/* A foto de capa avança sobre o azul */
-.post-cover {
-  position: relative;
-  margin: calc(-1 * clamp(84px, 13vw, 190px)) auto 0;
-}
-
-.post-cover img {
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  object-position: 50% 62%;
-}
-
 /* ---------- Matéria: texto ---------- */
 .post-body {
   display: grid;
@@ -199,22 +188,11 @@ main > .blog-hero {
   top: 120px;
   align-self: start;
   display: grid;
-  gap: 24px;
+  gap: 14px;
   font-size: 14px;
 }
 
-.post-side dl {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-}
-
-.post-side dt {
-  color: var(--c-muted);
-}
-
-.post-side dd {
-  margin: 0;
+.post-side__label {
   font-weight: 600;
   color: var(--c-ink);
 }
@@ -372,16 +350,6 @@ main > .blog-hero {
     border-bottom: 1px solid var(--c-soft);
   }
 
-  .post-side dl {
-    grid-template-columns: auto auto;
-    justify-content: start;
-    gap: 0 28px;
-  }
-
-  .post-side dl > div:nth-child(3) {
-    display: none;
-  }
-
   .post-end {
     max-width: 680px;
     margin-inline: auto;
@@ -394,19 +362,9 @@ main > .blog-hero {
 }
 
 @media (max-width: 767px) {
-  .blog-hero--lista {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .blog-hero__media {
-    order: -1;
-    aspect-ratio: 1 / 1;
-  }
-
-  .blog-hero__text {
-    gap: 24px;
-    padding: 28px var(--gutter) 44px;
+  .blog-hero {
+    min-height: 86vh;
+    min-height: 86svh;
   }
 
   .blog-grid {
@@ -422,19 +380,6 @@ main > .blog-hero {
     padding: 4px var(--gutter);
     overflow-x: auto;
     scrollbar-width: none;
-  }
-
-  .blog-hero--materia {
-    padding-top: 116px;
-  }
-
-  .post-cover img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .post-side {
-    grid-template-columns: 1fr;
-    gap: 18px;
   }
 
   .post-boat {

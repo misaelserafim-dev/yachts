@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=5994135">
   <link rel="stylesheet" href="/assets/css/components.css?v=f22deb9">
   <link rel="stylesheet" href="/assets/css/sections.css?v=rodape2">
-  <link rel="stylesheet" href="/assets/css/blog.css?v=blog1">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=banner1">
 
   <script src="/assets/js/main.js?v=blog1" defer></script>
   <script src="/assets/js/blog.js?v=blog1" defer></script>
@@ -116,20 +116,25 @@
   <main id="conteudo">
 
     <!-- ================= DESTAQUE: a matéria mais recente ================= -->
-    <section class="blog-hero blog-hero--lista" aria-labelledby="blog-title">
-      <div class="blog-hero__text">
-        <h1 class="title title--light blog-hero__page" id="blog-title">Novidades</h1>
-        <article class="blog-feat">
-          <p class="post-meta"><time datetime="2025-07-18">18 de julho de 2025</time><span>Internacional, Feira náutica</span></p>
-          <h2 class="blog-feat__title"><a href="/novidades/schaefer-no-cannes-yachting-festival/">Schaefer Yachts no Cannes Yachting Festival: sofisticação brasileira navegando por águas europeias</a></h2>
-          <p class="blog-feat__text">Três barcos do estaleiro vão ao sul da França, em setembro, para um dos salões náuticos mais tradicionais do setor.</p>
-          <a class="btn btn--light btn--icon" href="/novidades/schaefer-no-cannes-yachting-festival/">Ler a matéria <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        </article>
-      </div>
+    <section class="blog-hero" aria-labelledby="destaque-title">
       <picture class="blog-hero__media">
-        <source type="image/avif" srcset="https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_900%2Ch_720%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg 900w, https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_1400%2Ch_1120%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg 1400w, https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_2000%2Ch_1600%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg 2000w" sizes="(max-width: 767px) 100vw, 58vw">
-        <img src="https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_2000%2Ch_1600%2Cal_c%2Cq_85/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg" width="2000" height="1600" fetchpriority="high" decoding="async" alt="Duas lanchas Schaefer V44, uma preta e uma branca, navegando lado a lado">
+        <source type="image/avif" srcset="https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_1200%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg 1200w, https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_1800%2Ch_1200%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg 1800w, https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_2600%2Ch_1733%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg 2600w" sizes="(max-width: 767px) 280vw, 100vw">
+        <img src="https://static.wixstatic.com/media/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg/v1/fill/w_2600%2Ch_1733%2Cal_c%2Cq_85/96e999_b0049cbcbf9e412bb4131a84bedd0744~mv2.jpg" width="2600" height="1733" fetchpriority="high" decoding="async" alt="Duas lanchas Schaefer V44, uma preta e uma branca, navegando lado a lado">
       </picture>
+      <div class="wrap blog-hero__content">
+        <h2 class="blog-hero__title" id="destaque-title"><a href="/novidades/schaefer-no-cannes-yachting-festival/">Schaefer Yachts no Cannes Yachting Festival: sofisticação brasileira navegando por águas europeias</a></h2>
+        <div class="blog-hero__base">
+          <dl class="blog-hero__info">
+            <div><dt>Escrito por</dt><dd>Schaefer Yachts</dd></div>
+            <div><dt>Publicado em</dt><dd><time datetime="2025-07-18">18 de julho de 2025</time></dd></div>
+          </dl>
+          <ul class="blog-tags" aria-label="Categorias e tempo de leitura">
+            <li>Internacional</li>
+            <li>Feira náutica</li>
+            <li>2 min de leitura</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ================= MATÉRIAS =================
@@ -138,7 +143,7 @@
     <section class="section" aria-labelledby="materias-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="title" id="materias-title">Todas as matérias</h2>
+          <h1 class="title" id="materias-title">Novidades</h1>
           <div class="blog-filter" data-filtro role="group" aria-label="Filtrar por categoria">
             <button class="btn btn--outline btn--sm" type="button" value="" aria-pressed="true">Todas</button>
             <button class="btn btn--outline btn--sm" type="button" value="Lançamento" aria-pressed="false">Lançamento</button>
@@ -154,7 +159,7 @@
               <img src="https://static.wixstatic.com/media/96e999_d8c5395ca2d1492bb5f1330f90943989~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_d8c5395ca2d1492bb5f1330f90943989~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Lancha Schaefer V44 navegando em alta velocidade, vista de cima">
             </picture>
             <p class="post-meta"><time datetime="2024-04-02">2 de abril de 2024</time><span>Lançamento</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-anuncia-evento-de-lan%C3%A7amento-da-lancha-v44-em-florian%C3%B3polis" target="_blank" rel="noopener">Schaefer Yachts anuncia evento de lançamento da lancha V44 em Florianópolis<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-anuncia-evento-de-lan%C3%A7amento-da-lancha-v44-em-florian%C3%B3polis" target="_blank" rel="noopener">Schaefer Yachts anuncia evento de lançamento da lancha V44 em Florianópolis<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">A walk around estreia em casa, no dia 5 de abril, e depois segue para o Rio Boat Show.</p>
           </li>
           <li class="news__item reveal" data-categorias="Internacional">
@@ -163,7 +168,7 @@
               <img src="https://static.wixstatic.com/media/96e999_8e06a13118d54ea7b6bc9d59f056ca93~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_8e06a13118d54ea7b6bc9d59f056ca93~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Velejador em regata, em barco com a marca Schaefer na vela">
             </picture>
             <p class="post-meta"><time datetime="2024-01-31">31 de janeiro de 2024</time><span>Internacional</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/bruno-fontes-patrocinado-pela-schaefer-garante-vaga-do-brasil-na-vela-nas-olimp%C3%ADadas" target="_blank" rel="noopener">Bruno Fontes, patrocinado pela Schaefer, garante vaga do Brasil na vela nas Olimpíadas<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/bruno-fontes-patrocinado-pela-schaefer-garante-vaga-do-brasil-na-vela-nas-olimp%C3%ADadas" target="_blank" rel="noopener">Bruno Fontes, patrocinado pela Schaefer, garante vaga do Brasil na vela nas Olimpíadas<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">Com o resultado, o país tem lugar na classe ILCA 7 nos Jogos de Paris 2024.</p>
           </li>
           <li class="news__item reveal" data-categorias="Lançamento">
@@ -172,7 +177,7 @@
               <img src="https://static.wixstatic.com/media/96e999_bf2736f9fab149e7b0193ac7ba1e5f96~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_bf2736f9fab149e7b0193ac7ba1e5f96~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Dois homens, um deles de farda, ao lado de uma lancha camuflada no estaleiro">
             </picture>
             <p class="post-meta"><time datetime="2024-01-26">26 de janeiro de 2024</time><span>Lançamento</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-recebe-certifica%C3%A7%C3%A3o-de-empresa-estrat%C3%A9gica-de-defesa" target="_blank" rel="noopener">Schaefer Yachts recebe certificação de Empresa Estratégica de Defesa<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-recebe-certifica%C3%A7%C3%A3o-de-empresa-estrat%C3%A9gica-de-defesa" target="_blank" rel="noopener">Schaefer Yachts recebe certificação de Empresa Estratégica de Defesa<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">O reconhecimento do Ministério da Defesa vale para o trabalho do estaleiro com segurança nacional.</p>
           </li>
           <li class="news__item reveal" data-categorias="Internacional,Feira náutica">
@@ -181,7 +186,7 @@
               <img src="https://static.wixstatic.com/media/96e999_e8ce401e2ca3471c98183ca4eebe40d9~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_e8ce401e2ca3471c98183ca4eebe40d9~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Iate Schaefer branco visto por trás, em mar verde">
             </picture>
             <p class="post-meta"><time datetime="2024-01-18">18 de janeiro de 2024</time><span>Internacional, Feira náutica</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-estar%C3%A1-presente-nos-principais-sal%C3%B5es-n%C3%A1uticos-do-mundo" target="_blank" rel="noopener">Schaefer Yachts estará presente nos principais salões náuticos do mundo<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-estar%C3%A1-presente-nos-principais-sal%C3%B5es-n%C3%A1uticos-do-mundo" target="_blank" rel="noopener">Schaefer Yachts estará presente nos principais salões náuticos do mundo<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">O ano começa com a marca em cinco grandes salões fora do Brasil.</p>
           </li>
           <li class="news__item reveal" data-categorias="Feira náutica,Internacional">
@@ -190,7 +195,7 @@
               <img src="https://static.wixstatic.com/media/96e999_668c57c855e94d4a8653445ca2cdebb0~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_668c57c855e94d4a8653445ca2cdebb0~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Lancha Schaefer branca exposta em um salão náutico">
             </picture>
             <p class="post-meta"><time datetime="2024-01-16">16 de janeiro de 2024</time><span>Feira náutica, Internacional</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/calend%C3%A1rio-cheio-schaefer-yachts-estar%C3%A1-em-3-feiras-internacionais-simult%C3%A2neas-em-janeiro" target="_blank" rel="noopener">Calendário cheio: Schaefer Yachts estará em 3 feiras internacionais simultâneas em janeiro<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/calend%C3%A1rio-cheio-schaefer-yachts-estar%C3%A1-em-3-feiras-internacionais-simult%C3%A2neas-em-janeiro" target="_blank" rel="noopener">Calendário cheio: Schaefer Yachts estará em 3 feiras internacionais simultâneas em janeiro<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">Estados Unidos, Canadá e Alemanha recebem os barcos da marca no mesmo mês.</p>
           </li>
           <li class="news__item reveal" data-categorias="Lançamento">
@@ -199,7 +204,7 @@
               <img src="https://static.wixstatic.com/media/96e999_0397feb7ee984266ac0bf0cb1f0333f9~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_0397feb7ee984266ac0bf0cb1f0333f9~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Lancha Schaefer V44 preta navegando com pessoas a bordo">
             </picture>
             <p class="post-meta"><time datetime="2023-12-27">27 de dezembro de 2023</time><span>Lançamento</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/nova-v44-da-schaefer-yachts-modelo-walk-around-promete-ser-um-sucesso-do-estaleiro" target="_blank" rel="noopener">Nova V44 da Schaefer Yachts, modelo walk around promete ser um sucesso do estaleiro<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/nova-v44-da-schaefer-yachts-modelo-walk-around-promete-ser-um-sucesso-do-estaleiro" target="_blank" rel="noopener">Nova V44 da Schaefer Yachts, modelo walk around promete ser um sucesso do estaleiro<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">O segundo barco da linha V amplia a aposta em lanchas para o dia a dia no mar.</p>
           </li>
           <li class="news__item reveal" data-categorias="Lançamento">
@@ -208,7 +213,7 @@
               <img src="https://static.wixstatic.com/media/96e999_41b9168c776c40f4a10d222aab5fd779~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_41b9168c776c40f4a10d222aab5fd779~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Lancha camuflada com a bandeira do Brasil, navegando em rio">
             </picture>
             <p class="post-meta"><time datetime="2023-12-22">22 de dezembro de 2023</time><span>Lançamento</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-constr%C3%B3i-lancha-especial-para-a-pol%C3%ADcia-ambiental-catarinense" target="_blank" rel="noopener">Schaefer Yachts constrói lancha especial para a Polícia Ambiental catarinense<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-constr%C3%B3i-lancha-especial-para-a-pol%C3%ADcia-ambiental-catarinense" target="_blank" rel="noopener">Schaefer Yachts constrói lancha especial para a Polícia Ambiental catarinense<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">Uma V33 com cabine, pintura camuflada e detalhes de barco militar.</p>
           </li>
           <li class="news__item reveal" data-categorias="Lançamento">
@@ -217,7 +222,7 @@
               <img src="https://static.wixstatic.com/media/96e999_c1454cb3b493463d820ac7f996d978cc~mv2.jpg/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_c1454cb3b493463d820ac7f996d978cc~mv2.jpg" width="768" height="480" loading="lazy" decoding="async" alt="Dois homens de terno se cumprimentam a bordo de um iate">
             </picture>
             <p class="post-meta"><time datetime="2023-12-10">10 de dezembro de 2023</time><span>Lançamento</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-fecha-parceria-com-grupo-n1-para-projeto-arquitet%C3%B4nico-de-luxo-em-itapema" target="_blank" rel="noopener">Schaefer Yachts fecha parceria com Grupo N1 para projeto arquitetônico de luxo em Itapema<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/schaefer-yachts-fecha-parceria-com-grupo-n1-para-projeto-arquitet%C3%B4nico-de-luxo-em-itapema" target="_blank" rel="noopener">Schaefer Yachts fecha parceria com Grupo N1 para projeto arquitetônico de luxo em Itapema<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">Estaleiro e construtora se juntam em um novo empreendimento no litoral catarinense.</p>
           </li>
           <li class="news__item reveal" data-categorias="Lançamento">
@@ -226,7 +231,7 @@
               <img src="https://static.wixstatic.com/media/96e999_50d7eade33f549a7a98b6fccd831c90f~mv2.webp/v1/fill/w_768%2Ch_480%2Cal_c%2Cq_85/96e999_50d7eade33f549a7a98b6fccd831c90f~mv2.webp" width="768" height="480" loading="lazy" decoding="async" alt="Dois homens se cumprimentam no palco, durante o anúncio da parceria">
             </picture>
             <p class="post-meta"><time datetime="2023-12-01">1 de dezembro de 2023</time><span>Lançamento</span></p>
-            <h3 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/itapema-erguer%C3%A1-novo-pr%C3%A9dio-de-luxo-em-parceria-com-fabricante-de-iates" target="_blank" rel="noopener">Itapema erguerá novo prédio de luxo em parceria com fabricante de iates<span class="sr-only"> (abre em nova aba)</span></a></h3>
+            <h2 class="news__title"><a href="https://www.schaeferyachts.com.br/single-post/itapema-erguer%C3%A1-novo-pr%C3%A9dio-de-luxo-em-parceria-com-fabricante-de-iates" target="_blank" rel="noopener">Itapema erguerá novo prédio de luxo em parceria com fabricante de iates<span class="sr-only"> (abre em nova aba)</span></a></h2>
             <p class="news__text">O empreendimento se chama N1 Supremacy by Schaefer Yachts.</p>
           </li>
         </ul>
