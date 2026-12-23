@@ -355,6 +355,19 @@ body > footer {
 
 .craft__photos {
   --vao: clamp(16px, 2.4vw, 28px);
+  /* Medidas das janelas, em partes da largura total */
+  --lado: 270;
+  --meio: 500;
+  --alto-meio: 700;
+  --alto-lado: 430;
+  --desce: 24px;
+  --u: calc((100cqw - 2 * var(--vao)) / (2 * var(--lado) + var(--meio)));
+  /* A foto inteira (3:2), atrás das três janelas */
+  --foto-l: 100cqw;
+  --foto-h: calc(var(--foto-l) / 1.5);
+  --foto-x: calc((100cqw - var(--foto-l)) * 0.66);
+  --foto-y: calc((var(--alto-meio) * var(--u) - var(--foto-h)) / 2);
+  container-type: inline-size;
   view-timeline: --fotos block;
   display: grid;
   grid-template-columns: 270fr 500fr 270fr;
@@ -375,42 +388,46 @@ body > footer {
   background: var(--c-soft);
 }
 
+/* Cada janela desconta a própria posição, e a foto continua de uma para a outra */
 .craft__photo img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.craft__photo--main {
-  aspect-ratio: 5 / 7;
-}
-
-.craft__photo--main img {
-  object-position: 43% 50%;
+  top: calc(var(--foto-y) - var(--janela-y));
+  left: calc(var(--foto-x) - var(--janela-x));
+  width: var(--foto-l);
+  max-width: none;
+  height: var(--foto-h);
 }
 
 /* Escurece o céu claro, para as palavras brancas aparecerem */
-.craft__photo--main picture::after {
+.craft__photo picture::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: calc(-1 * var(--janela-y));
+  left: 0;
+  width: 100%;
+  height: calc(var(--alto-meio) * var(--u));
   background: linear-gradient(rgb(3 18 29 / 0.68), rgb(3 18 29 / 0.5) 16%, rgb(3 18 29 / 0) 42%);
+}
+
+.craft__photo--main {
+  --janela-x: calc(var(--lado) * var(--u) + var(--vao));
+  --janela-y: 0px;
+  height: calc(var(--alto-meio) * var(--u));
 }
 
 /* Um pouco mais baixas que o centro, para sobrar lugar para as palavras */
 .craft__photo--side {
-  top: 24px;
-  aspect-ratio: 27 / 43;
+  --janela-y: calc((var(--alto-meio) - var(--alto-lado)) / 2 * var(--u) + var(--desce));
+  top: var(--desce);
+  height: calc(var(--alto-lado) * var(--u));
 }
 
-.craft__photo--left img {
-  object-position: 12% 50%;
+.craft__photo--left {
+  --janela-x: 0px;
 }
 
-.craft__photo--right img {
-  object-position: 80% 50%;
+.craft__photo--right {
+  --janela-x: calc((var(--lado) + var(--meio)) * var(--u) + 2 * var(--vao));
 }
 
 .craft__word {
@@ -494,40 +511,18 @@ body > footer {
 }
 
 @media (max-width: 767px) {
+  .craft {
+    --palavra: 10.5vw;
+  }
+
+  /* Janelas mais altas; a foto cresce até a altura da janela do meio */
   .craft__photos {
     --vao: 7px;
-    grid-template-columns: 1fr 1fr;
-    margin-top: 44px;
-  }
-
-  .craft__center {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .craft__photo--main {
-    aspect-ratio: 1;
-  }
-
-  .craft__photo--side {
-    --de: translateY(calc(-100% - var(--vao)));
-    top: 0;
-    aspect-ratio: 4 / 5;
-    animation-range: cover 34% cover 58%;
-  }
-
-  .craft__word {
-    top: -0.62em;
-  }
-
-  .craft__word--a {
-    right: auto;
-    left: 12px;
-  }
-
-  .craft__word--b {
-    right: 12px;
-    left: auto;
+    --lado: 230;
+    --alto-meio: 960;
+    --alto-lado: 620;
+    --foto-l: calc(var(--alto-meio) * var(--u) * 1.5);
+    grid-template-columns: 230fr 500fr 230fr;
   }
 }
 
