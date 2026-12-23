@@ -388,7 +388,15 @@ body > footer {
 }
 
 .craft__photo--main img {
-  object-position: 36% 50%;
+  object-position: 43% 50%;
+}
+
+/* Escurece o céu claro, para as palavras brancas aparecerem */
+.craft__photo--main picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(3 18 29 / 0.68), rgb(3 18 29 / 0.5) 16%, rgb(3 18 29 / 0) 42%);
 }
 
 /* Um pouco mais baixas que o centro, para sobrar lugar para as palavras */
