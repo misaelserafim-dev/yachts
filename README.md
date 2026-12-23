@@ -76,7 +76,7 @@ As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os 
 | Destaques | Texto | sim | até 450 caracteres |
 
 O lado da foto alterna pela ordem dos itens, então não existe campo de layout. Os botões da apresentação são fixos.
-A linha que a caneta puxa do texto até a foto fica no `modelo.js` e vale para qualquer quantidade de itens, sem nada a cadastrar.
+A linha que vem da borda da tela até a foto fica no `modelo.css` e vale para qualquer quantidade de itens, sem nada a cadastrar.
 
 No Layout, a caneta desenha a planta que tiver `data-traco` com um SVG de traços (moldura 1192 × 400, contorno do casco primeiro). Sem esse arquivo, a planta aparece normal.
 

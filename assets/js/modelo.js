@@ -78,40 +78,20 @@
     });
   }
 
-  /* ---------- Destaques: a linha sai do lado do texto e, ao encostar na foto, a foto abre ---------- */
+  /* ---------- Destaques: a linha vem da borda da tela e, ao encostar na foto, a foto abre (CSS) ---------- */
   if (canAnimate) {
     var featureObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          var card = entry.target;
-          featureObserver.unobserve(card);
-          var title = card.querySelector(".title");
-          var pads = getComputedStyle(card.querySelector(".feature__text"));
-          var toLeft = !card.matches(":nth-child(even)");
-          var base = card.getBoundingClientRect();
-          var box = title.getBoundingClientRect();
-          var from = (toLeft ? box.right : box.left) - base.left;
-          var to = (toLeft ? box.left - parseFloat(pads.paddingLeft) : box.right + parseFloat(pads.paddingRight)) - base.left;
-          var y = box.bottom - base.top;
-          var pen = addPen(card);
-          play(1100, function (t) {
-            var e = ease(t);
-            title.style.setProperty("--l", e.toFixed(4));
-            // Inclinada para o lado de onde vem, para não cobrir a foto nem sair da tela
-            pen.at(from + (to - from) * e, y, toLeft ? 46 : -46);
-          }, function () {
-            card.classList.remove("is-waiting");
-            pen.leave();
-          });
+          featureObserver.unobserve(entry.target);
+          entry.target.classList.remove("is-waiting");
         });
       },
       { rootMargin: "0px 0px -28% 0px", threshold: 0.15 }
     );
     document.querySelectorAll(".feature").forEach(function (card) {
-      var title = card.querySelector(".title");
-      if (!title || card.getBoundingClientRect().bottom < 0) return;
-      title.style.setProperty("--l", "0");
+      if (card.getBoundingClientRect().bottom < 0) return;
       card.classList.add("is-waiting");
       featureObserver.observe(card);
     });
@@ -174,12 +154,12 @@
         return false;
       }
 
-      play(2600, function (t) {
+      play(1100, function (t) {
         if (!active()) return false;
         set(strokes[0], ease(t));
         hold(strokes[0], ease(t), 1);
       }, function () {
-        play(3000, function (t) {
+        play(1200, function (t) {
           if (!active()) return false;
           var done = t * sum;
           main.forEach(function (stroke) {
@@ -195,12 +175,12 @@
           });
         }, function () {
           pen.leave();
-          play(1500, function (t) {
+          play(600, function (t) {
             if (!active()) return false;
             fig.style.setProperty("--cor", ease(t).toFixed(4));
           }, function () {
             fig.classList.add("is-colored");
-            window.setTimeout(finish, 950);
+            window.setTimeout(finish, 400);
           });
         });
       });
