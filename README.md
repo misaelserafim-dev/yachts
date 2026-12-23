@@ -62,6 +62,10 @@ A branch `teste` fica sempre em <https://teste-yachts.misael-serafim95.workers.d
 
 Os arquivos listados no `.assetsignore` não vão para o site.
 
+## Links dos modelos na home
+
+Card e nome no rodapé só são links quando a página do modelo existe (hoje, só o 26M). Ao criar uma página, troque o `<div class="model-card">` por `<a class="model-card" href="/modelos/...">`, inclua o "Conhecer" e refaça o link no rodapé.
+
 ## Cadastro do barco: textos com foto
 
 As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os campos são:

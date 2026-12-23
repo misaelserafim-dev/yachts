@@ -744,7 +744,7 @@ body > footer {
   text-decoration: none;
 }
 
-.model-card:hover {
+a.model-card:hover {
   color: var(--c-white);
 }
 
@@ -858,7 +858,7 @@ body > footer {
 }
 
 @media (hover: hover) {
-  .model-card:hover .model-card__name {
+  a.model-card:hover .model-card__name {
     --name-base: 0.95;
     scale: 1.04;
   }
@@ -1024,12 +1024,12 @@ body > footer {
 }
 
 @media (hover: hover) {
-  .model-card:hover::before,
+  a.model-card:hover::before,
   .tile:hover::after {
     background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
   }
 
-  .model-card:hover .card-link__arrow,
+  a.model-card:hover .card-link__arrow,
   .tile:hover .card-link__arrow {
     translate: 5px 0;
   }
