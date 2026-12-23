@@ -214,7 +214,10 @@
         if (sketch) sketch.style.opacity = String(1 - ease(color));
         paper.style.opacity = String(1 - Math.min(Math.max((t - t2) / 500, 0), 1));
       }
-      if (t >= t3) swashPath.style.strokeDashoffset = String(1 - ease(Math.min((t - t3) / T_SWASH, 1)));
+      if (t >= t3) {
+        swashPath.style.visibility = "";
+        swashPath.style.strokeDashoffset = String(1 - ease(Math.min((t - t3) / T_SWASH, 1)));
+      }
 
       // Inclina de leve para o lado do movimento, como a mão de quem escreve
       tilt += (Math.max(-9, Math.min(9, (next[0] - tip[0]) * 0.5)) - tilt) * 0.12;
@@ -250,6 +253,8 @@
         el.style.setProperty("--n", i);
       });
       card.querySelector(".feature__swash path").style.strokeDashoffset = "1";
+      // Escondido até a pena chegar: a ponta redonda do traço deixaria um pontinho
+      card.querySelector(".feature__swash path").style.visibility = "hidden";
       card.classList.add("is-waiting");
     });
 
