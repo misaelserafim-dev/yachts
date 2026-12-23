@@ -72,7 +72,7 @@ Para não cair na 404, esses links ficam sem `href` e guardam o endereço em `da
 
 ## Fotos do banner e do rodapé
 
-`schaefer-26m-banner-*` e `schaefer-600-rodape-amplo-*` são as fotos originais com mar e céu prolongados em volta, para a lancha ficar menor sem aparecer a borda da foto. O recorte (`-banner-recorte-`) tem a mesma moldura do banner: se trocar um, troque o outro.
+`schaefer-26m-banner-*` é a foto original com mar e céu prolongados em volta, para a lancha ficar menor sem aparecer a borda da foto. O recorte (`-banner-recorte-`) tem a mesma moldura do banner: se trocar um, troque o outro.
 
 ## Cadastro do barco: textos com foto
 
