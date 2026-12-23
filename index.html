@@ -43,9 +43,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Michroma&family=Rajdhani:wght@300;500;600;700&display=swap">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="/assets/css/base.css?v=f22deb9">
+  <link rel="stylesheet" href="/assets/css/base.css?v=5994135">
   <link rel="stylesheet" href="/assets/css/components.css?v=f22deb9">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=25cf398">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=ce42508">
 
   <script src="/assets/js/main.js?v=f22deb9" defer></script>
 
@@ -234,7 +234,7 @@
 
         <p class="craft__text">Infusão a vácuo em todas as peças, CNC de 5 eixos e acabamento feito à mão, com produção certificada pela NMMA, órgão de segurança em embarcações dos Estados Unidos.</p>
         <div class="craft__actions">
-          <a class="btn btn--dark btn--icon" href="/o-estaleiro/">Conhecer o estaleiro <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn btn--dark btn--icon" data-em-breve="/o-estaleiro/" role="link" aria-disabled="true">Conhecer o estaleiro <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a class="btn btn--outline" href="#modelos">Ver os barcos</a>
         </div>
       </div>
@@ -248,7 +248,7 @@
         </div>
       </div>
 
-      <!-- Só vira link o modelo que já tem página: troque o <div> por <a href> e inclua o "Conhecer", como no 26M -->
+      <!-- Link com data-em-breve="/endereco/" ainda não tem página: ao criar, troque por href -->
       <ul class="model-grid">
         <li>
           <a class="model-card" href="/modelos/schaefer-26m/">
@@ -265,7 +265,7 @@
           </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/schaefer-770/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-01-800.webp 800w, /assets/img/barcos/imagem-01-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-01-1600.jpg" width="1600" height="830" loading="lazy" decoding="async" alt="Schaefer 770 visto de cima, navegando em mar azul com rastro de espuma">
@@ -274,11 +274,12 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-01-recorte-800.webp" srcset="/assets/img/barcos/imagem-01-recorte-800.webp 800w, /assets/img/barcos/imagem-01-recorte-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1600" height="830" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Schaefer</span> 770</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/schaefer-660/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-05-800.webp 800w, /assets/img/barcos/imagem-05-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-05-1600.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Schaefer 660 navegando com flybridge e casco cinza">
@@ -287,11 +288,12 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-05-recorte-800.webp" srcset="/assets/img/barcos/imagem-05-recorte-800.webp 800w, /assets/img/barcos/imagem-05-recorte-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1600" height="1067" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Schaefer</span> 660</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/schaefer-600/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-06-800.webp 800w, /assets/img/barcos/imagem-06-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-06-1600.jpg" width="1600" height="1064" loading="lazy" decoding="async" alt="Schaefer 600 navegando com pessoas no flybridge">
@@ -300,11 +302,12 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-06-recorte-800.webp" srcset="/assets/img/barcos/imagem-06-recorte-800.webp 800w, /assets/img/barcos/imagem-06-recorte-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1600" height="1064" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Schaefer</span> 600</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/schaefer-510-gt/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-07-800.webp 800w, /assets/img/barcos/imagem-07-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-07-1600.jpg" width="1600" height="943" loading="lazy" decoding="async" alt="Schaefer 510 GT navegando em alta velocidade, casco cinza e flybridge branco">
@@ -313,11 +316,12 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-07-recorte-800.webp" srcset="/assets/img/barcos/imagem-07-recorte-800.webp 800w, /assets/img/barcos/imagem-07-recorte-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1600" height="943" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Schaefer</span> 510 GT</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/schaefer-510-gt-pininfarina/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-08-800.webp 800w, /assets/img/barcos/imagem-08-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-08-1600.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Schaefer 510 GT Pininfarina navegando, com plataforma de popa em madeira">
@@ -326,11 +330,12 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-08-recorte-800.webp" srcset="/assets/img/barcos/imagem-08-recorte-800.webp 800w, /assets/img/barcos/imagem-08-recorte-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1600" height="1066" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Schaefer</span> 510 GT Pininfarina</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/schaefer-510-gt-sport/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-09-800.webp 800w, /assets/img/barcos/imagem-09-1600.webp 1435w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-09-1600.jpg" width="1435" height="820" loading="lazy" decoding="async" alt="Schaefer 510 GT Sport de casco escuro navegando em mar verde">
@@ -339,11 +344,12 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-09-recorte-800.webp" srcset="/assets/img/barcos/imagem-09-recorte-800.webp 800w, /assets/img/barcos/imagem-09-recorte-1600.webp 1435w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1435" height="820" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Schaefer</span> 510 GT Sport</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
         <li>
-          <div class="model-card">
+          <a class="model-card" data-em-breve="/modelos/phantom-400/" role="link" aria-disabled="true">
             <picture class="model-card__media">
               <source type="image/webp" srcset="/assets/img/barcos/imagem-11-800.webp 800w, /assets/img/barcos/imagem-11-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px">
               <img src="/assets/img/barcos/imagem-11-1600.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Phantom 400 navegando de lado, casco branco com faixa azul e motores de popa">
@@ -352,10 +358,14 @@
             <img class="model-card__boat" src="/assets/img/barcos/imagem-11-recorte-800.webp" srcset="/assets/img/barcos/imagem-11-recorte-800.webp 800w, /assets/img/barcos/imagem-11-recorte-1600.webp 1600w" sizes="(max-width: 767px) 100vw, (max-width: 1920px) 50vw, 950px" width="1600" height="1066" loading="lazy" decoding="async" alt="">
             <span class="model-card__foot">
               <span class="model-card__title"><span class="model-card__brand">Phantom</span> 400</span>
+              <span class="card-link">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></span>
             </span>
-          </div>
+          </a>
         </li>
       </ul>
+      <div class="models-more">
+        <a class="btn btn--dark btn--icon" data-em-breve="/modelos/" role="link" aria-disabled="true" aria-label="Ver todos os barcos">Ver todos <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
     </section>
 
 
@@ -383,7 +393,7 @@
           </picture>
             <div class="tile__body">
               <h3 class="tile__title" id="t-seminovos">Seminovos</h3>
-              <a class="card-link" href="/seminovos/">Ver seminovos <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></a>
+              <a class="card-link" data-em-breve="/seminovos/" role="link" aria-disabled="true">Ver seminovos <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></a>
             </div>
           </article>
           <article class="tile tile--small tile--navy" id="defesa" aria-labelledby="t-especiais">
@@ -393,7 +403,7 @@
           </picture>
             <div class="tile__body">
               <h3 class="tile__title" id="t-especiais">Barcos Especiais</h3>
-              <a class="card-link" href="/barcos-especiais/">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></a>
+              <a class="card-link" data-em-breve="/barcos-especiais/" role="link" aria-disabled="true">Conhecer <svg class="card-link__arrow" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h29M19.5 .8 29 10l-9.5 9.2"/></svg></a>
             </div>
           </article>
         </div>
@@ -409,7 +419,7 @@
           <div class="carousel-nav">
             <button class="carousel-nav__btn" type="button" data-carousel-prev aria-label="Novidades anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
             <button class="carousel-nav__btn" type="button" data-carousel-next aria-label="Próximas novidades" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <a class="btn btn--outline" href="/novidades/">Ver todas</a>
+            <a class="btn btn--outline" data-em-breve="/novidades/" role="link" aria-disabled="true">Ver todas</a>
           </div>
         </div>
         <div class="carousel" data-carousel role="group" aria-label="Novidades">
@@ -460,7 +470,7 @@
           <a class="btn btn--whats" href="https://wa.me/554891804003" target="_blank" rel="noopener">
             Falar com especialista<span class="sr-only"> no WhatsApp (abre em nova aba)</span>
           </a>
-          <a class="btn btn--light btn--icon" href="/representantes/">Onde comprar <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn btn--light btn--icon" data-em-breve="/representantes/" role="link" aria-disabled="true">Onde comprar <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -506,32 +516,32 @@
         <nav class="footer-grid__cell footer-grid__pages" aria-labelledby="f-paginas">
           <h2 class="site-footer__label" id="f-paginas">Páginas</h2>
           <ul>
-            <li><a href="/o-estaleiro/">A Schaefer Yachts</a></li>
+            <li><a data-em-breve="/o-estaleiro/" role="link" aria-disabled="true">A Schaefer Yachts</a></li>
             <li><a href="#modelos">Barcos</a></li>
-            <li><a href="/barcos-especiais/">Barcos Especiais</a></li>
-            <li><a href="/seminovos/">Seminovos</a></li>
-            <li><a href="/novidades/">Novidades</a></li>
-            <li><a href="/eventos/">Eventos</a></li>
-            <li><a href="/representantes/">Representantes</a></li>
+            <li><a data-em-breve="/barcos-especiais/" role="link" aria-disabled="true">Barcos Especiais</a></li>
+            <li><a data-em-breve="/seminovos/" role="link" aria-disabled="true">Seminovos</a></li>
+            <li><a data-em-breve="/novidades/" role="link" aria-disabled="true">Novidades</a></li>
+            <li><a data-em-breve="/eventos/" role="link" aria-disabled="true">Eventos</a></li>
+            <li><a data-em-breve="/representantes/" role="link" aria-disabled="true">Representantes</a></li>
             <li><a href="#contato">Contato</a></li>
-            <li><a href="/trabalhe-conosco/">Trabalhe conosco</a></li>
+            <li><a data-em-breve="/trabalhe-conosco/" role="link" aria-disabled="true">Trabalhe conosco</a></li>
           </ul>
         </nav>
         <nav class="footer-grid__cell footer-grid__models" aria-labelledby="f-schaefer">
           <h2 class="site-footer__label" id="f-schaefer">Linha Schaefer</h2>
           <ul>
-            <li><span>Schaefer 380</span></li>
-            <li><span>Schaefer V33</span></li>
-            <li><span>Schaefer V34</span></li>
-            <li><span>Schaefer V44</span></li>
-            <li><span>Schaefer 450</span></li>
-            <li><span>Schaefer 510 GT</span></li>
-            <li><span>Schaefer 510 GT Pininfarina</span></li>
-            <li><span>Schaefer 510 GT Sport</span></li>
-            <li><span>Schaefer 510 Sport Pininfarina</span></li>
-            <li><span>Schaefer 600</span></li>
-            <li><span>Schaefer 660</span></li>
-            <li><span>Schaefer 770</span></li>
+            <li><a data-em-breve="/modelos/schaefer-380/" role="link" aria-disabled="true">Schaefer 380</a></li>
+            <li><a data-em-breve="/modelos/schaefer-v33/" role="link" aria-disabled="true">Schaefer V33</a></li>
+            <li><a data-em-breve="/modelos/schaefer-v34/" role="link" aria-disabled="true">Schaefer V34</a></li>
+            <li><a data-em-breve="/modelos/schaefer-v44/" role="link" aria-disabled="true">Schaefer V44</a></li>
+            <li><a data-em-breve="/modelos/schaefer-450/" role="link" aria-disabled="true">Schaefer 450</a></li>
+            <li><a data-em-breve="/modelos/schaefer-510-gt/" role="link" aria-disabled="true">Schaefer 510 GT</a></li>
+            <li><a data-em-breve="/modelos/schaefer-510-gt-pininfarina/" role="link" aria-disabled="true">Schaefer 510 GT Pininfarina</a></li>
+            <li><a data-em-breve="/modelos/schaefer-510-gt-sport/" role="link" aria-disabled="true">Schaefer 510 GT Sport</a></li>
+            <li><a data-em-breve="/modelos/schaefer-510-sport-pininfarina/" role="link" aria-disabled="true">Schaefer 510 Sport Pininfarina</a></li>
+            <li><a data-em-breve="/modelos/schaefer-600/" role="link" aria-disabled="true">Schaefer 600</a></li>
+            <li><a data-em-breve="/modelos/schaefer-660/" role="link" aria-disabled="true">Schaefer 660</a></li>
+            <li><a data-em-breve="/modelos/schaefer-770/" role="link" aria-disabled="true">Schaefer 770</a></li>
             <li><a href="/modelos/schaefer-26m/">Schaefer 26M</a></li>
           </ul>
         </nav>
@@ -539,7 +549,7 @@
           <nav aria-labelledby="f-phantom">
             <h2 class="site-footer__label" id="f-phantom">Linha Phantom</h2>
             <ul>
-              <li><span>Phantom 400</span></li>
+              <li><a data-em-breve="/modelos/phantom-400/" role="link" aria-disabled="true">Phantom 400</a></li>
             </ul>
           </nav>
           <nav class="footer-grid__social" aria-labelledby="f-siga">
@@ -556,12 +566,12 @@
       </div>
       <div class="footer-bottom">
         <ul>
-          <li><a href="/sobre-cookies/">Sobre Cookies</a></li>
-          <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
+          <li><a data-em-breve="/sobre-cookies/" role="link" aria-disabled="true">Sobre Cookies</a></li>
+          <li><a data-em-breve="/politica-de-privacidade/" role="link" aria-disabled="true">Política de Privacidade</a></li>
         </ul>
         <p>© <span data-year>2026</span> Schaefer Yachts. Todos os direitos reservados.<br>CNPJ 03.178.348/0008-38</p>
         <ul>
-          <li><a href="/relatorio-de-transparencia/">Relatório de Transparência e Igualdade Salarial</a></li>
+          <li><a data-em-breve="/relatorio-de-transparencia/" role="link" aria-disabled="true">Relatório de Transparência e Igualdade Salarial</a></li>
         </ul>
       </div>
     </div>

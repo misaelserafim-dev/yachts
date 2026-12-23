@@ -88,6 +88,11 @@ a:hover {
   color: var(--c-blue);
 }
 
+/* Link de página que ainda não existe: mesmo visual e hover, sem destino */
+a[data-em-breve] {
+  cursor: pointer;
+}
+
 h1,
 h2,
 h3,

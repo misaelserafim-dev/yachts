@@ -62,9 +62,9 @@ A branch `teste` fica sempre em <https://teste-yachts.misael-serafim95.workers.d
 
 Os arquivos listados no `.assetsignore` não vão para o site.
 
-## Links dos modelos na home
+## Links de páginas que ainda não existem
 
-Card e nome no rodapé só são links quando a página do modelo existe (hoje, só o 26M). Ao criar uma página, troque o `<div class="model-card">` por `<a class="model-card" href="/modelos/...">`, inclua o "Conhecer" e refaça o link no rodapé.
+Para não cair na 404, esses links ficam sem `href` e guardam o endereço em `data-em-breve="/modelos/..."`: mantêm o visual e o hover, mas o clique não faz nada. Ao criar a página, troque `data-em-breve` por `href` e apague `role` e `aria-disabled`.
 
 ## Cadastro do barco: textos com foto
 
