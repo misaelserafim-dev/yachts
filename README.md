@@ -11,15 +11,19 @@ HTML, CSS e JavaScript puros, sem build. A única biblioteca é o Embla Carousel
 ├── 404.html                Página "em construção" (Cloudflare usa sozinho)
 ├── modelos/
 │   └── schaefer-26m/       Página interna de modelo (a primeira; serve de base para as outras)
+├── novidades/              Blog: lista com filtro por categoria
+│   └── schaefer-no-cannes-yachting-festival/  Matéria (serve de base para as outras)
 ├── assets/
 │   ├── css/
 │   │   ├── base.css        Cores, fontes, reset e utilitários
 │   │   ├── components.css  Botões, cabeçalho, seletor de idioma, menu do celular
 │   │   ├── sections.css    Seções da Home, parallax e responsivo
-│   │   └── modelo.css      Páginas internas de modelo
+│   │   ├── modelo.css      Páginas internas de modelo
+│   │   └── blog.css        Lista de novidades e matéria
 │   ├── js/
 │   │   ├── main.js         Idiomas, menu do celular, pausa do vídeo, parallax, carrossel
 │   │   ├── modelo.js       Páginas de modelo: plantas e foto ampliada
+│   │   ├── blog.js         Filtro por categoria e copiar link
 │   │   └── vendor/         Embla Carousel 8.6.0 (MIT)
 │   └── img/
 │       ├── barcos/         Fotos dos barcos (WebP 800 e 1600, JPG de reserva) e recortes sem fundo (-recorte-)

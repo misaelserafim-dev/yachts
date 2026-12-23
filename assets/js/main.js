@@ -330,7 +330,7 @@
     if (!header) return;
     var nav = document.querySelector("[data-nav]");
     var langMenu = document.querySelector("[data-lang-menu]");
-    var modelPage = document.querySelector(".model-hero");
+    var modelPage = document.querySelector(".model-hero, .blog-hero");
     var lastY = window.scrollY;
     var ticking = false;
 
