@@ -65,11 +65,12 @@
   position: absolute;
   bottom: 100%;
   left: var(--gutter);
-  padding-bottom: 32px;
+  padding-bottom: clamp(28px, 2.4vw, 60px);
 }
 
 .model-hero__title {
-  font: 700 clamp(30px, 3.4vw, 48px) / 1 var(--f-title);
+  /* Proporcional à tela, como a foto e o nome grande */
+  font: 700 clamp(32px, 3.7vw, 104px) / 1 var(--f-title);
   color: var(--c-white);
   text-transform: uppercase;
 }
