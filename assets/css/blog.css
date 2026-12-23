@@ -3,7 +3,7 @@
    Usa os componentes da home (cards .news, contato, rodapé).
    ========================================================================== */
 
-/* ---------- Banner (lista e matéria): foto em tela cheia com filtro azul,
+/* ---------- Banner da lista: foto em tela cheia com filtro azul,
    título e dados na base ---------- */
 .blog-hero {
   position: relative;
@@ -175,6 +175,64 @@ main > .blog-hero {
   margin-top: 56px;
 }
 
+/* ---------- Matéria: cabeçalho ---------- */
+.post-hero {
+  background: var(--c-schaefer);
+  color: var(--c-white);
+  padding: 146px 0 clamp(120px, 17vw, 250px);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--c-soft);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 10px;
+  opacity: 0.5;
+}
+
+.crumbs a {
+  color: inherit;
+}
+
+.crumbs a:hover {
+  color: var(--c-white);
+}
+
+.post-title {
+  max-width: 28ch;
+  font: 600 clamp(36px, 5vw, 68px) / 1.03 var(--f-title);
+  text-wrap: balance;
+}
+
+.post-deck {
+  max-width: 62ch;
+  margin-top: 22px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: var(--c-soft);
+}
+
+/* A foto de capa avança sobre o azul */
+.post-cover {
+  position: relative;
+  margin: calc(-1 * clamp(84px, 13vw, 190px)) auto 0;
+}
+
+.post-cover img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
 /* ---------- Matéria: texto ---------- */
 .post-body {
   display: grid;
@@ -188,11 +246,22 @@ main > .blog-hero {
   top: 120px;
   align-self: start;
   display: grid;
-  gap: 14px;
+  gap: 24px;
   font-size: 14px;
 }
 
-.post-side__label {
+.post-side dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.post-side dt {
+  color: var(--c-muted);
+}
+
+.post-side dd {
+  margin: 0;
   font-weight: 600;
   color: var(--c-ink);
 }
@@ -350,6 +419,16 @@ main > .blog-hero {
     border-bottom: 1px solid var(--c-soft);
   }
 
+  .post-side dl {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0 28px;
+  }
+
+  .post-side dl > div:nth-child(3) {
+    display: none;
+  }
+
   .post-end {
     max-width: 680px;
     margin-inline: auto;
@@ -380,6 +459,19 @@ main > .blog-hero {
     padding: 4px var(--gutter);
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  .post-hero {
+    padding-top: 116px;
+  }
+
+  .post-cover img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .post-side {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .post-boat {
