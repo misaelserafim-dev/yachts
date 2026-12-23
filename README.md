@@ -66,6 +66,10 @@ Os arquivos listados no `.assetsignore` não vão para o site.
 
 Para não cair na 404, esses links ficam sem `href` e guardam o endereço em `data-em-breve="/modelos/..."`: mantêm o visual e o hover, mas o clique não faz nada. Ao criar a página, troque `data-em-breve` por `href` e apague `role` e `aria-disabled`.
 
+## Fotos do banner e do rodapé
+
+`schaefer-26m-banner-*` e `schaefer-600-rodape-amplo-*` são as fotos originais com mar e céu prolongados em volta, para a lancha ficar menor sem aparecer a borda da foto. O recorte (`-banner-recorte-`) tem a mesma moldura do banner: se trocar um, troque o outro.
+
 ## Cadastro do barco: textos com foto
 
 As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os campos são:
