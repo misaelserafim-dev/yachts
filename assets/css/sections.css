@@ -51,8 +51,9 @@
     180deg,
     rgba(10, 22, 56, 0.5) 0%,
     rgba(10, 22, 56, 0.12) 24%,
-    rgba(10, 22, 56, 0.12) 50%,
-    rgba(10, 22, 56, 0.82) 100%
+    rgba(10, 22, 56, 0.12) 46%,
+    rgb(5 11 28 / 0.66) 78%,
+    #000 100%
   );
 }
 
@@ -99,12 +100,12 @@
   z-index: 3;
 }
 
-/* Escurece o banner em azul profundo enquanto a faixa sobe por cima */
+/* Escurece o banner, do azul ao preto, enquanto a faixa sobe por cima */
 .hero__dim {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--c-navy-deep);
+  background: linear-gradient(var(--c-navy-deep), #000);
   opacity: 0;
   pointer-events: none;
 }
@@ -2091,7 +2092,9 @@ body > footer {
   }
 
   .hero__shade {
-    background: linear-gradient(180deg, rgba(10, 22, 56, 0.6) 0%, rgba(10, 22, 56, 0) 22%);
+    background:
+      linear-gradient(180deg, rgba(10, 22, 56, 0.6) 0%, rgba(10, 22, 56, 0) 22%),
+      linear-gradient(0deg, #000, rgb(0 0 0 / 0) 42%);
   }
 
   .hero__content {

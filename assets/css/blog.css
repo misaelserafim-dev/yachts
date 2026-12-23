@@ -58,7 +58,7 @@ main > .blog-hero {
 .blog-hero__media::after {
   background:
     linear-gradient(rgb(10 22 56 / 0.62), rgb(10 22 56 / 0) 24%),
-    linear-gradient(0deg, rgb(10 22 56 / 0.94), rgb(10 22 56 / 0.72) 26%, rgb(10 22 56 / 0) 62%),
+    linear-gradient(0deg, #000, rgb(3 7 19 / 0.86) 14%, rgb(10 22 56 / 0.68) 32%, rgb(10 22 56 / 0) 62%),
     rgb(18 39 92 / 0.22);
 }
 
