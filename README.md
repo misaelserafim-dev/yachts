@@ -70,12 +70,13 @@ As páginas de modelo usam os mesmos blocos para todos os barcos. No painel, os 
 | --- | --- | --- | --- |
 | Apresentação | Frase | sim | até 80 caracteres |
 | Apresentação | Texto | sim | até 300 caracteres |
-| Destaques (lista, quantos quiser) | Foto | não | mínimo 1200 × 800 px; o site corta em 3:2 pelo centro |
+| Destaques (lista, quantos quiser) | Foto | não | mínimo 1200 × 800 px; o site corta pelo centro para preencher o card |
 | Destaques | Descrição da foto | com foto | o que aparece na imagem |
 | Destaques | Título | sim | até 24 caracteres |
 | Destaques | Texto | sim | até 450 caracteres |
 
 O lado da foto alterna pela ordem dos itens, então não existe campo de layout. Os botões da apresentação são fixos.
+A pena que desenha cada card fica no `modelo.js` e vale para qualquer item da lista, sem nada a cadastrar.
 
 ## Regras de design
 
