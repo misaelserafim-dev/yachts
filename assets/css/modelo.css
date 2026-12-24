@@ -33,14 +33,14 @@
   object-position: 50% 30%;
 }
 
-/* Topo mais escuro para o menu; base se dissolve no azul dos números */
+/* Topo mais escuro para o menu; base escurece aos poucos, do azul ao quase preto */
 .model-hero__media::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
     linear-gradient(180deg, rgba(10, 22, 56, 0.42) 0%, rgba(10, 22, 56, 0) 22%),
-    linear-gradient(0deg, var(--c-navy-deep) 0%, rgba(10, 22, 56, 0.78) 9%, rgba(10, 22, 56, 0) 26%);
+    linear-gradient(0deg, #070f26 0%, rgb(8 17 43 / 0.86) 10%, rgb(9 20 50 / 0.55) 22%, rgb(10 22 56 / 0.2) 33%, rgb(10 22 56 / 0) 44%);
   pointer-events: none;
 }
 
@@ -54,7 +54,7 @@
 /* O título pertence à faixa dos números, mas aparece sobre a base da foto */
 .model-hero + main > .highlights {
   padding-top: 0;
-  background: var(--c-navy-deep);
+  background: linear-gradient(#070f26, #03060f); /* segue do azul ao quase preto */
 }
 
 .model-hero + main > .highlights > .wrap {
