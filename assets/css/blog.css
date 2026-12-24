@@ -399,6 +399,24 @@ main > .blog-hero {
   margin-top: 28px;
 }
 
+/* ---------- Leia também: mesmo carrossel de "Outros barcos" ----------
+   2 cards inteiros e metade do terceiro, para mostrar que tem mais */
+.carousel--posts {
+  --vao: 12px;
+  --card: calc((100% - 2 * var(--vao)) / 2.5);
+}
+
+.carousel--posts .news__text {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.posts__all {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
 @media (max-width: 1099px) {
   .blog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -441,6 +459,10 @@ main > .blog-hero {
 }
 
 @media (max-width: 767px) {
+  .carousel--posts {
+    --card: 84%;
+  }
+
   .blog-hero {
     min-height: 86vh;
     min-height: 86svh;
