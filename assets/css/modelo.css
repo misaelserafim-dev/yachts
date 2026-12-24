@@ -254,18 +254,18 @@
   transform-origin: 0 50%;
 }
 
-/* A foto espera como uma faixa de poucos pixels no eixo. Quando a linha encosta,
-   ela cresce para o lado, e a imagem assenta junto, sem parar de repente */
+/* No computador a foto abre do eixo para o lado assim que entra na tela.
+   No celular ela já aparece inteira e só assenta de leve (ver o bloco mobile) */
 .feature__media {
   clip-path: inset(0);
 }
 
 .feature:not(.is-waiting) .feature__media {
-  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.12, 1) 0.6s;
+  transition: clip-path 0.8s cubic-bezier(0.3, 0, 0.12, 1);
 }
 
 .feature:not(.is-waiting) .feature__media img {
-  transition: transform 2.1s cubic-bezier(0.3, 0, 0.12, 1) 0.6s;
+  transition: transform 1.1s cubic-bezier(0.3, 0, 0.12, 1);
 }
 
 .feature.is-waiting .feature__media {
@@ -285,7 +285,7 @@
 }
 
 .feature:not(.is-waiting) .feature__text > p {
-  transition: opacity 0.6s ease 0.35s, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+  transition: opacity 0.5s ease 0.1s, translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
 }
 
 .feature.is-waiting .feature__text > p {
@@ -917,6 +917,22 @@ html:not(.js) .plans__nav {
   .feature__media img {
     height: auto;
     aspect-ratio: 5 / 4;
+  }
+
+  /* Foto e texto sempre visíveis: ninguém espera a animação para ver */
+  .feature.is-waiting .feature__media,
+  .feature.is-waiting:nth-child(even) .feature__media {
+    clip-path: inset(0);
+  }
+
+  .feature.is-waiting .feature__media img,
+  .feature.is-waiting:nth-child(even) .feature__media img {
+    transform: scale(1.06);
+  }
+
+  .feature.is-waiting .feature__text > p {
+    opacity: 1;
+    translate: none;
   }
 
   .feature__text {

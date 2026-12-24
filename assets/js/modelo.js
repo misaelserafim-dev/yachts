@@ -78,7 +78,7 @@
     });
   }
 
-  /* ---------- Destaques: a linha vem da borda da tela e, ao encostar na foto, a foto abre (CSS) ---------- */
+  /* ---------- Destaques: assim que o bloco entra na tela, a linha se desenha e a foto abre (CSS) ---------- */
   if (canAnimate) {
     var featureObserver = new IntersectionObserver(
       function (entries) {
@@ -88,7 +88,7 @@
           entry.target.classList.remove("is-waiting");
         });
       },
-      { rootMargin: "0px 0px -28% 0px", threshold: 0.15 }
+      { rootMargin: "0px 0px -8% 0px" }
     );
     document.querySelectorAll(".feature").forEach(function (card) {
       if (card.getBoundingClientRect().bottom < 0) return;
