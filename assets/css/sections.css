@@ -4,7 +4,7 @@
    novidades, chamada de contato e rodapé.
    ========================================================================== */
 
-/* ---------- Hero (tela cheia, vídeo de fundo) ---------- */
+/* ---------- Hero (tela cheia, foto de fundo) ---------- */
 .hero {
   position: sticky;
   top: 0;
@@ -24,8 +24,7 @@
   inset: 0;
 }
 
-.hero__photo img,
-.hero__video {
+.hero__photo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -33,17 +32,20 @@
   object-fit: cover;
 }
 
-/* O vídeo surge sobre a foto quando começa a tocar */
-.hero__video {
-  opacity: 0;
-  transition: opacity 0.8s ease;
+/* Computador e tablet: mantém o barco abaixo do menu e dentro da tela */
+@media (min-width: 768px) {
+  .hero__photo img {
+    object-position: 50% 22%;
+  }
 }
 
-.hero__video.is-playing {
-  opacity: 1;
+@media (min-width: 768px) and (max-aspect-ratio: 1 / 1) {
+  .hero__photo img {
+    object-position: 82% 50%;
+  }
 }
 
-/* Filtro leve sobre o vídeo, mais escuro em cima (menu) e embaixo (texto) */
+/* Filtro leve sobre a foto, mais escuro em cima (menu) e embaixo (texto) */
 .hero__shade {
   position: absolute;
   inset: 0;
